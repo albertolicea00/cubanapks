@@ -95,7 +95,7 @@ ${form({ id: 'correo-boletin' })}
 <nav class="rail" aria-label="Redes sociales, acceso rápido">${site.social.filter((s) => s.url).map((s) => `<a class="is-${s.icon}" href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}">${icon(s.icon)}</a>`).join('')}</nav>
 <footer class="bottom"><div class="wrap foot">
 ${brand}
-<p>Apps Android desde Cuba y para Cuba.</p>
+<p>${site.slogan}.</p>
 <nav aria-label="Legal"><a href="/terminos">Términos y condiciones</a><a href="/privacidad">Privacidad</a></nav>
 </div></footer>
 ${analytics && clarity ? `<aside class="consent" aria-label="Aviso de analítica" hidden><div class="wrap">
@@ -135,7 +135,7 @@ const many = `+100`;
 const live = apps.filter(available).length;
 
 await page('/', {
-  title: `${site.name}: ${many} apps Android hechas en Cuba`,
+  title: `${site.name}: ${site.slogan}`,
   description: `${many} apps para resolver, casi todas sin internet. Gratis o de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
   body: `<section class="hero">
 ${tendedera}

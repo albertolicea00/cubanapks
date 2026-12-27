@@ -1,5 +1,6 @@
 export default {
   name: 'CubanApks',
+  slogan: 'Apps Android desde Cuba y para Cuba',
   url: 'https://cubanapks.vercel.app',
   email: 'albertolicea00@mail.com',
   telegram: 'https://t.me/albertolicea00',

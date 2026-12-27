@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import almendron from './data/almendron.mjs';
 import site from './data/site.mjs';
 import { appPrivacy, appTerms, sitePrivacy, siteTerms } from './data/legal.mjs';
 
@@ -218,7 +219,7 @@ await page('/ideas', {
 
 await page('/404', {
   title: `Página no encontrada | ${site.name}`, description: 'Esta página no existe.', index: false, analytics: false,
-  body: `<section class="message">${icon('search_off')}<div><h1>Esta página no existe</h1><p class="lead">El enlace puede estar incompleto o la app cambió de dirección.</p><a class="btn btn-main" href="/">Ver todas las apps</a></div></section>`,
+  body: `<section class="message">${almendron}<div><h1>Esta página no existe</h1><p class="lead">El enlace puede estar incompleto o la app cambió de dirección.</p><a class="btn btn-main" href="/">Ver todas las apps</a></div></section>`,
 });
 
 await writeFile(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);

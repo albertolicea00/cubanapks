@@ -90,13 +90,33 @@ input[type=search], input[type=email] { width: 100%; min-width: 0; min-height: 5
 .status { color: var(--muted); font-size: 13px; font-weight: 600; }
 .status.is-live { padding: 3px 8px; border-radius: 4px; background: var(--good-bg); color: var(--good-text); }
 .empty, .message { display: flex; gap: 16px; }
-.empty > .icon, .message > .icon { width: 32px; height: 32px; color: var(--muted); }
-.message > .icon { width: 56px; height: 56px; }
+.empty > .icon { width: 32px; height: 32px; color: var(--muted); }
 .empty-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 24px; text-align: center; }
 .more a { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; font-weight: 600; }
 .empty p { margin: 8px 0 16px; color: var(--muted); }
 .message { flex: 1; flex-direction: column; align-items: center; justify-content: center; padding-block: 48px; text-align: center; }
+.lost { width: 100%; max-width: 560px; height: auto; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
+.lost text { font: 700 190px 'Afacad Flux', system-ui, sans-serif; fill: var(--high); }
+@media (prefers-reduced-motion: no-preference) {
+  /* La calle avanza 600 en 4 s. El bache (x=492) llega a la rueda delantera al 30 % y a la trasera al 55 %. */
+  .lost .road { animation: road 4s linear infinite; }
+  .lost .palms { animation: road 9s linear infinite; }
+  .lost .spin { animation: spin .8s linear infinite; }
+  .lost .car { transform-origin: 236px 160px; animation: car 4s ease-in-out infinite; }
+  .lost .wheel-front { animation: dip-front 4s ease-out infinite; }
+  .lost .wheel-back { animation: dip-back 4s ease-out infinite; }
+  .lost .smoke circle { transform-origin: 106px 160px; opacity: 0; animation: smoke 1.5s ease-out infinite; }
+  .lost .smoke circle:nth-child(2) { animation-delay: .5s; }
+  .lost .smoke circle:nth-child(3) { animation-delay: 1s; }
+}
+@media (prefers-reduced-motion: reduce) { .lost .smoke { display: none; } }
+@keyframes road { to { transform: translateX(-600px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes car { 0%, 27%, 48%, 74%, 100% { transform: none; } 13%, 87% { transform: translateY(-1.5px); } 31% { transform: translateY(3px) rotate(3deg); } 36% { transform: translateY(-9px) rotate(-3deg); } 42% { transform: translateY(1px) rotate(1deg); } 56% { transform: translateY(3px) rotate(-3deg); } 61% { transform: translateY(-9px) rotate(3deg); } 67% { transform: translateY(1px) rotate(-1deg); } }
+@keyframes dip-front { 0%, 27%, 41%, 100% { transform: none; } 30% { transform: translateY(6px); } 35% { transform: translateY(-7px); } }
+@keyframes dip-back { 0%, 52%, 66%, 100% { transform: none; } 55% { transform: translateY(6px); } 60% { transform: translateY(-7px); } }
+@keyframes smoke { from { opacity: .7; transform: none; } to { opacity: 0; transform: translate(-60px, -26px) scale(3.2); } }
 .message .lead { margin: 12px auto 24px; }
 
 .ideas { display: grid; gap: 24px; width: 100%; max-width: 720px; margin-inline: auto; }

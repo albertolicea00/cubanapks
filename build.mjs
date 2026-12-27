@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import almendron from './data/almendron.mjs';
+import tendedera from './data/tendedera.mjs';
 import site from './data/site.mjs';
 import { appPrivacy, appTerms, sitePrivacy, siteTerms } from './data/legal.mjs';
 
@@ -123,6 +124,7 @@ await page('/', {
   title: `${site.name}: ${many} apps Android hechas en Cuba`,
   description: `${many} apps para resolver, casi todas sin internet. Gratis o de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
   body: `<section class="hero">
+${tendedera}
 <div><h1>${many} apps cubanas para resolver</h1>
 <p class="lead">Gratis o de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? '' : ' Las estoy preparando: elige la tuya y únete a su lista de espera.'}</p></div>
 <div class="search"><label class="only-reader" for="buscador">Encuentra lo que necesitas</label>

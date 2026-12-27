@@ -126,7 +126,7 @@ export const siteTerms = {
     ['Qué ofrece la web', ['CubanApks muestra apps publicadas o en preparación. Una app marcada como «Próximamente» todavía no se puede descargar. Sus funciones, precio y fecha pueden cambiar.']],
     ['Precios', ['Los precios en CUP son orientativos. El precio válido es el que muestre Apklis en el momento de la compra. En esta web no se cobra nada.']],
     ['Listas de espera', ['Apuntarte no te obliga a comprar ni reserva una copia. Escribe solo tu propio correo.']],
-    ['Independencia', ['CubanApks es un proyecto independiente. No es un sitio oficial de Apklis, Transfermóvil ni ETECSA, y sus nombres pertenecen a sus titulares.']],
+    ['Independencia', ['CubanApks es un proyecto independiente. No es un sitio oficial de Apklis, Transfermóvil ni ETECSA, y sus nombres pertenecen a sus titulares.', 'Los dibujos de la portada muestran los logotipos de Android, Samsung, Xiaomi y Huawei. Son marcas de sus titulares, que no patrocinan ni respaldan esta web. El robot de Android se reproduce o modifica a partir del trabajo creado y compartido por Google, y se usa según los términos de la licencia Creative Commons Atribución 3.0.']],
     ['Contenido', ['Los textos y diseños de la web son de CubanApks, salvo las fuentes y los iconos de terceros, que conservan sus licencias. Puedes compartir los enlaces libremente.']],
     ['Responsabilidad', ['Procuramos que la información sea correcta, pero puede contener errores. Nada de esto limita los derechos que la ley te reconoce.']],
     ['Términos de cada app', ['Cada app tiene sus propios términos, enlazados en su página.']],

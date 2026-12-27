@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,6 +25,19 @@ const store = (app) => `https://www.apklis.cu/application/${app.package}`;
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(join(root, 'static'), dist, { recursive: true });
+
+// Capturas de cada app: static/capturas/<slug>/1.webp, 2.webp… Sin carpeta, la sección no sale.
+// Las de .workspace/capturas son de prueba: solo se ven en local, porque Git ignora esa carpeta.
+const shots = {};
+for (const base of ['.workspace', 'static']) {
+  for (const { slug } of apps) {
+    const from = join(root, base, 'capturas', slug);
+    const files = (await readdir(from).catch(() => [])).filter((f) => /\.(webp|png|jpe?g)$/i.test(f));
+    if (!files.length) continue;
+    shots[slug] = files.sort((a, b) => a.localeCompare(b, 'es', { numeric: true })).map((f) => `/capturas/${slug}/${encodeURIComponent(f)}`);
+    if (base === '.workspace') await cp(from, join(dist, 'capturas', slug), { recursive: true });
+  }
+}
 
 const assets = {};
 for (const file of ['styles.css', 'app.js']) {
@@ -157,6 +170,8 @@ for (const app of apps) {
 <section class="app-head"><span class="app-icon big">${icon(app.icon)}</span>
 <div><h1>${esc(app.name)}</h1><p class="lead">${esc(app.summary)}</p>
 <p class="tags"><span class="price">${price(app)}</span><span class="status${available(app) ? ' is-live' : ''}">${status(app)}</span></p></div></section>
+${shots[app.slug] ? `<section class="shots" aria-labelledby="capturas"><h2 class="only-reader" id="capturas">Capturas de pantalla</h2>
+<ul style="--n:${Math.min(shots[app.slug].length, 4)}">${shots[app.slug].map((src, i, all) => `<li${i > 3 ? ' hidden' : ''}><a href="${src}" data-shot><img src="${src}" alt="Captura ${i + 1} de ${esc(app.name)}" loading="lazy" decoding="async">${i === 3 && all.length > 4 ? `<span class="shot-more">+${all.length - 4}<span class="only-reader"> capturas más</span></span>` : ''}</a></li>`).join('')}</ul></section>` : ''}
 <div class="about">
 ${available(app) ? '' : '<p class="note">Esto es lo previsto para la primera versión. Puede cambiar antes de publicarse.</p>'}
 <section class="panel"><h2>Lo que hace</h2>${list(app.does, 'check')}</section>

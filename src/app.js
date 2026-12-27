@@ -117,6 +117,119 @@ for (const form of $$('[data-signup]')) {
   });
 }
 
+// Capturas: sin JavaScript, el enlace abre la imagen.
+const shots = $$('[data-shot]');
+function openShot(index) {
+  const view = document.createElement('dialog');
+  view.className = 'shot-view';
+  // Un mazo: en reposo solo se ve la de arriba; las vecinas esperan justo detrás.
+  const stack = document.createElement('div');
+  stack.className = 'shot-stack';
+  const small = $('img', shots[index]);
+  if (small.naturalWidth) stack.style.aspectRatio = `${small.naturalWidth} / ${small.naturalHeight}`;
+  const cards = shots.map((link) => {
+    const card = new Image();
+    card.alt = $('img', link).alt;
+    card.draggable = false;
+    stack.append(card);
+    return card;
+  });
+  const count = document.createElement('span');
+  count.setAttribute('role', 'status');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const flights = new Map();
+  const layout = () => {
+    cards.forEach((card, i) => {
+      let place = (i - index + shots.length) % shots.length;
+      if (place > shots.length / 2) place -= shots.length;
+      const depth = Math.abs(place);
+      if (depth < 2) card.src ||= shots[i].href; // Las demás se descargan al acercarse.
+      card.ariaHidden = String(place !== 0);
+      if (flights.has(card)) return;
+      card.style.cssText = `transform: scale(${depth ? .94 : 1}); z-index: ${50 - depth * 10 + (place > 0)}; opacity: ${depth < 2 ? 1 : 0}`;
+    });
+    count.textContent = `${index + 1} de ${shots.length}`;
+  };
+  const go = (step) => {
+    if (shots.length < 2) return;
+    const top = cards[index];
+    index = (index + step + shots.length) % shots.length;
+    const land = (card) => { clearTimeout(flights.get(card)); flights.delete(card); };
+    land(cards[index]);
+    if (!still) {
+      // La de arriba sale volando y luego vuelve al fondo del mazo.
+      top.style.cssText = `transform: translate(${step * -520}px, 60px) rotate(${step * -28}deg); z-index: 60; opacity: 0`;
+      flights.set(top, setTimeout(() => {
+        land(top);
+        top.style.transition = 'none';
+        layout();
+        top.style.transition = 'opacity .2s, transform 0s';
+        top.style.opacity = 0;
+        top.getBoundingClientRect();
+        layout();
+      }, 350));
+    }
+    layout();
+  };
+  const button = (icon, label, action) => {
+    const element = document.createElement('button');
+    element.className = 'btn';
+    element.type = 'button';
+    element.innerHTML = `<svg class="icon" aria-hidden="true"><use href="/icons.svg#${icon}"/></svg>`;
+    element.setAttribute('aria-label', label);
+    element.addEventListener('click', action);
+    return element;
+  };
+  const bar = document.createElement('div');
+  bar.className = 'shot-bar';
+  const close = button('close', 'Cerrar', () => view.close());
+  close.removeAttribute('aria-label');
+  close.append('Cerrar');
+  close.classList.add('shot-close');
+  close.autofocus = true;
+  bar.append(close);
+  if (shots.length > 1) bar.append(count, button('arrow_back', 'Captura anterior', () => go(-1)), button('arrow_forward', 'Captura siguiente', () => go(1)));
+  view.append(stack, bar);
+  // Con el dedo o el ratón: la carta gira al arrastrarla; si el gesto es corto, vuelve a su sitio.
+  let from = null;
+  stack.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || shots.length < 2) return;
+    from = { x: event.clientX, y: event.clientY };
+    stack.setPointerCapture(event.pointerId);
+  });
+  stack.addEventListener('pointermove', (event) => {
+    if (!from || !event.isPrimary) return;
+    const x = event.clientX - from.x;
+    const y = event.clientY - from.y;
+    cards[index].style.cssText = `transform: translate(${x}px, ${y * .35}px) rotate(${x * .07}deg); z-index: 60; transition: none`;
+    // Debajo queda la que va a salir: la siguiente o la anterior.
+    if (shots.length > 2) cards[(index + (x < 0 ? 1 : -1) + shots.length) % shots.length].style.zIndex = 45;
+    if (shots.length > 2) cards[(index + (x < 0 ? -1 : 1) + shots.length) % shots.length].style.zIndex = 40;
+  });
+  const release = (event) => {
+    if (!from || !event.isPrimary) return;
+    const x = event.clientX - from.x;
+    from = null;
+    if (event.type === 'pointerup' && Math.abs(x) > 60) go(x < 0 ? 1 : -1);
+    else layout();
+  };
+  stack.addEventListener('pointerup', release);
+  stack.addEventListener('pointercancel', release);
+  view.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') go(-1);
+    if (event.key === 'ArrowRight') go(1);
+  });
+  view.addEventListener('close', () => view.remove());
+  layout();
+  document.body.append(view);
+  view.showModal();
+}
+shots.forEach((link, index) => link.addEventListener('click', (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  openShot(index);
+}));
+
 // Ideas: la web no recibe nada, solo abre Telegram o el correo con el texto escrito.
 const idea = $('[data-idea]');
 if (idea) {

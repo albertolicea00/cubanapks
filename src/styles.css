@@ -169,6 +169,23 @@ input[type=search], input[type=email] { width: 100%; min-width: 0; min-height: 5
 .detail { display: grid; gap: 24px; }
 .col { display: contents; }
 .about, .side { order: 1; }
+/* Capturas: todas a la vista, sin deslizar. Se ven 4; si hay más, la cuarta dice cuántas faltan. */
+.shots ul { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 168px)); gap: clamp(8px, 2vw, 12px); }
+.shots a { position: relative; display: block; text-decoration: none; border-radius: clamp(8px, 2vw, 16px); }
+.shots img { display: block; width: 100%; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: inherit; background: var(--card); }
+.shot-more { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; background: rgb(0 0 0 / .6); color: #FFF; font: 700 clamp(22px, 5vw, 32px) 'Afacad Flux', system-ui, sans-serif; }
+.shots a:hover img { border-color: var(--accent); }
+.shot-view { overflow: visible; user-select: none; -webkit-user-select: none; width: min(100vw - 16px, 480px); max-width: none; max-height: none; padding: 0; border: 0; background: none; }
+.shot-view::backdrop { background: rgb(0 0 0 / .85); }
+.shot-stack { position: relative; height: calc(100vh - 76px); height: calc(100dvh - 76px); max-width: 100%; aspect-ratio: 9 / 20; margin-inline: auto; cursor: grab; touch-action: pinch-zoom; }
+.shot-stack:active { cursor: grabbing; }
+.shot-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 16px; background: var(--card); box-shadow: 0 8px 28px rgb(0 0 0 / .45); transition: transform .35s cubic-bezier(.34, 1.4, .64, 1), opacity .3s; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .shot-stack img { transition: none; } }
+.shot-bar { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: #FFF; font-weight: 600; }
+.shot-bar .btn { flex: none; width: 48px; padding: 0; border-radius: 24px; }
+.shot-bar .shot-close { width: auto; padding-inline: 12px 16px; }
+.shot-bar :focus-visible { outline: 3px solid var(--text); outline-offset: -6px; }
+.shot-bar span { margin-inline: auto; white-space: nowrap; }
 .app-head { display: flex; flex-wrap: wrap; gap: 20px; }
 .app-head > div { flex: 1 1 260px; }
 .app-head .lead { margin-top: 8px; }

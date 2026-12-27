@@ -6,7 +6,7 @@ import '../build.mjs';
 import { POST } from '../api/subscribe.js';
 
 const root = new URL('../dist/', import.meta.url).pathname;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.png': 'image/png', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain' };
 const port = Number(process.env.PORT || 4321);
 const { headers: rules } = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url)));
 const common = Object.fromEntries(rules[0].headers.map((h) => [h.key, h.value]));

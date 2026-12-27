@@ -30,6 +30,7 @@ Los filtros de la portada van en la dirección, por ejemplo `/?categoria=juegos`
 - Campos opcionales de `data/apps.json`: `online` describe una función que usa internet (para qué sirve, cómo se llama y qué envía), y `freeFor` y `paidFor` separan la parte gratis de la de pago, como en Elvira. Los textos legales se adaptan solos. Ningún servidor de esas funciones existe todavía: antes de publicar una, completa su privacidad.
 - `data/legal.mjs`: términos y privacidad. Si cambia el texto, actualiza la fecha en `data/site.mjs`.
 - `data/site.mjs`: dominio, contacto, redes sociales y proyecto de Clarity.
+- `static/capturas/<slug>/1.webp`, `2.webp`…: capturas de cada app, verticales 9:20. Salen en su página en ese orden: se ven 4 y el resto se pasa al abrir una; sin carpeta, la sección no aparece. En `.workspace/capturas/` se pueden probar sin publicarlas.
 - `static/og.png`: imagen para redes. Tiene escrito «+100 apps», igual que la portada.
 
 Fuentes: Afacad Flux y Commissioner (SIL OFL 1.1). Iconos: Material Symbols (Apache 2.0).

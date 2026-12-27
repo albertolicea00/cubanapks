@@ -2,9 +2,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import almendron from './data/almendron.mjs';
-import { balance, chismosas } from './data/escenas.mjs';
-import tendedera from './data/tendedera.mjs';
+import { almendron, balance, chismosas, styles as sceneStyles, tendedera } from './escenas/index.mjs';
 import site from './data/site.mjs';
 import { appPrivacy, appTerms, sitePrivacy, siteTerms } from './data/legal.mjs';
 
@@ -42,7 +40,7 @@ for (const base of ['.workspace', 'static']) {
 
 const assets = {};
 for (const file of ['styles.css', 'app.js']) {
-  const text = await readFile(join(root, 'src', file), 'utf8');
+  const text = await readFile(join(root, 'src', file), 'utf8') + (file === 'styles.css' ? sceneStyles : '');
   assets[file] = `/${file}?v=${createHash('sha256').update(text).digest('hex').slice(0, 8)}`;
   await writeFile(join(dist, file), text);
 }

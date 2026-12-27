@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="sky is-bird" viewBox="240 -178 160 296">
+  <g transform="translate(262 28.5)">
+    <g class="bird">
+      <path d="M-3-1V-6M4-1V-6" stroke="#8A4B08" stroke-width="2"/>
+      <path d="M-13-12L-29-7-27-14-14-19Z" fill="#6B4226" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-16-13Q-14-25 2-27 5-36 13-36 22-35 22-26 21-6 2-5-12-5-16-13Z" fill="#A8744A" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M21-23Q20-7 4-6 9-14 14-19Z" fill="#F6E3D0"/>
+      <path d="M-13-14Q-6-24 6-19 0-9-13-14Z" fill="#6B4226"/>
+      <path d="M22-29L30-26 21-23Z" fill="#E0A030" stroke="#261816" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="15.500" cy="-28.500" r="1.900" fill="#261816"/>
+    </g>
+  </g>
+</svg>

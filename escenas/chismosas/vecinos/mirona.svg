@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 210 196">
+  <path d="M80 58H168V180H80Z" fill="#3A2723" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g class="ojos-puerta">
+    <circle cx="119" cy="104" r="6" fill="#FFFFFF"/>
+    <circle cx="131" cy="104" r="6" fill="#FFFFFF"/>
+    <circle cx="121" cy="104" r="2.800" fill="#261816"/>
+    <circle cx="133" cy="104" r="2.800" fill="#261816"/>
+  </g>
+  <path d="M80 58H112V180H80ZM138 58H168V180H138Z" fill="#7A5BA8" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M87 72H105M87 86H105M87 100H105M87 114H105M145 72H161M145 86H161M145 100H161M145 114H161" stroke="#261816" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 210 196">
+  <g transform="translate(124 134)">
+    <path d="M-20 12Q-24-26 0-30 24-26 20 12Z" fill="#C98A4B" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g class="cabeza is-perro">
+      <path d="M-14-44Q-18-66 4-66 18-66 20-54L36-50Q40-40 30-36L12-32Q-12-30-14-44Z" fill="#C98A4B" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M22-37Q24-22 30-26 34-30 30-37Z" fill="#F07C8B" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path class="oreja" d="M-4-62Q-22-60-20-38-10-36-4-48Z" fill="#7A4A25" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="10" cy="-54" r="2.600" fill="#261816"/>
+      <ellipse cx="35" cy="-48" rx="4" ry="3.500" fill="#261816"/>
+    </g>
+    <path d="M-10 0V4" fill="none" stroke="#261816" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-10 0V4" fill="none" stroke="#C98A4B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 0V4" fill="none" stroke="#261816" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12 0V4" fill="none" stroke="#C98A4B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

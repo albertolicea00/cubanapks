@@ -29,6 +29,7 @@ Los filtros de la portada van en la dirección, por ejemplo `/?categoria=juegos`
 - `data/apps.json`: textos, precio, permisos y avisos de cada app. Al publicar una en Apklis, cambia `"status": "soon"` por `"available"`: la página mostrará el enlace a Apklis en lugar de la lista de espera.
 - Campos opcionales de `data/apps.json`: `online` describe una función que usa internet (para qué sirve, cómo se llama y qué envía), y `freeFor` y `paidFor` separan la parte gratis de la de pago, como en Elvira. Los textos legales se adaptan solos. Ningún servidor de esas funciones existe todavía: antes de publicar una, completa su privacidad.
 - `data/legal.mjs`: términos y privacidad. Si cambia el texto, actualiza la fecha en `data/site.mjs`.
+- `escenas/`: una carpeta por animación, con sus dibujos en `.svg` y su movimiento en `estilo.css`. Se incrustan al generar el sitio. Al editar un dibujo, conserva sus `class`: sin ellas deja de moverse. Para sumar un vecino, crea su `.svg` en `escenas/chismosas/vecinos/` y añádelo a la lista `cuadra` de `escenas/index.mjs`.
 - `data/site.mjs`: dominio, contacto, redes sociales y proyecto de Clarity.
 - `static/capturas/<slug>/1.webp`, `2.webp`…: capturas de cada app, verticales 9:20. Salen en su página en ese orden: se ven 4 y el resto se pasa al abrir una; sin carpeta, la sección no aparece. En `.workspace/capturas/` se pueden probar sin publicarlas.
 

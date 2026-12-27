@@ -1,0 +1,22 @@
+/* Un almendrón que cae en un bache. */
+.lost { width: 100%; max-width: 560px; height: auto; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
+.lost text { font: 700 190px 'Afacad Flux', system-ui, sans-serif; fill: var(--high); }
+@media (prefers-reduced-motion: no-preference) {
+  /* La calle avanza 600 en 4 s. El bache (x=492) llega a la rueda delantera al 30 % y a la trasera al 55 %. */
+  .lost .road { animation: road 4s linear infinite; }
+  .lost .palms { animation: road 9s linear infinite; }
+  .lost .spin { animation: spin .8s linear infinite; }
+  .lost .car { transform-origin: 236px 160px; animation: car 4s ease-in-out infinite; }
+  .lost .wheel-front { animation: dip-front 4s ease-out infinite; }
+  .lost .wheel-back { animation: dip-back 4s ease-out infinite; }
+  .lost .smoke circle { transform-origin: 106px 160px; opacity: 0; animation: smoke 1.5s ease-out infinite; }
+  .lost .smoke circle:nth-child(2) { animation-delay: .5s; }
+  .lost .smoke circle:nth-child(3) { animation-delay: 1s; }
+}
+@media (prefers-reduced-motion: reduce) { .lost .smoke { display: none; } }
+@keyframes road { to { transform: translateX(-600px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes car { 0%, 27%, 48%, 74%, 100% { transform: none; } 13%, 87% { transform: translateY(-1.5px); } 31% { transform: translateY(3px) rotate(3deg); } 36% { transform: translateY(-9px) rotate(-3deg); } 42% { transform: translateY(1px) rotate(1deg); } 56% { transform: translateY(3px) rotate(-3deg); } 61% { transform: translateY(-9px) rotate(3deg); } 67% { transform: translateY(1px) rotate(-1deg); } }
+@keyframes dip-front { 0%, 27%, 41%, 100% { transform: none; } 30% { transform: translateY(6px); } 35% { transform: translateY(-7px); } }
+@keyframes dip-back { 0%, 52%, 66%, 100% { transform: none; } 55% { transform: translateY(6px); } 60% { transform: translateY(-7px); } }
+@keyframes smoke { from { opacity: .7; transform: none; } to { opacity: 0; transform: translate(-60px, -26px) scale(3.2); } }

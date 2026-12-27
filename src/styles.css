@@ -58,27 +58,6 @@ main { flex: 1; display: flex; flex-direction: column; gap: 32px; padding-block:
 .hero { --resto: calc(236px + var(--aviso, 0px)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; min-height: calc(100vh - var(--resto)); min-height: calc(100svh - var(--resto)); text-align: center; }
 .hero.is-searching { min-height: 0; }
 .hero.is-searching .lead { display: none; }
-.hero.is-searching .line-box { display: none; }
-/* Toda la tendedera pasa sobre la barra. Mientras la cruza (.is-over, src/app.js) deja pasar los clics al menú. */
-.line-box { position: relative; z-index: 25; align-self: stretch; margin: -20px -16px -14px; }
-.line-box.is-over { pointer-events: none; }
-/* El papalote y el gorrión van en capas propias, sin ocupar alto. */
-.sky { position: absolute; left: 50%; bottom: 0; width: 26vw; max-width: 160px; overflow: visible; transform: translateX(-50%); pointer-events: none; }
-.line-clip { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 2% 98%, transparent); mask-image: linear-gradient(90deg, transparent, #000 2% 98%, transparent); }
-.line { display: block; position: relative; left: 50%; width: 104vw; max-width: 640px; overflow: visible; transform: translateX(-50%); }
-@media (prefers-reduced-motion: no-preference) {
-  /* La ropa con dos palitos se inclina; lo que cuelga de uno gira. --i retrasa la racha de viento de izquierda a derecha. */
-  .cloth { animation: cloth 9s ease-in-out calc(var(--i) * .22s) infinite backwards; }
-  .hang { animation: hang 9s ease-in-out calc(var(--i) * .22s) infinite backwards; }
-  .item:hover .shake { animation: shake .5s ease-in-out infinite; }
-  .kite { animation: kite 9s ease-in-out infinite; }
-  .bird { animation: bird 9s ease-in-out infinite; }
-}
-@keyframes cloth { 0%, 30%, 60%, 100% { transform: skewX(-2deg); } 15%, 45% { transform: skewX(3deg); } 70% { transform: skewX(20deg) scaleY(.94); } 77% { transform: skewX(12deg); } 84% { transform: skewX(17deg) scaleY(.96); } 92% { transform: skewX(-6deg); } }
-@keyframes hang { 0%, 30%, 60%, 100% { transform: rotate(3deg); } 15%, 45% { transform: rotate(-3deg); } 70% { transform: rotate(-28deg); } 77% { transform: rotate(-16deg); } 84% { transform: rotate(-24deg); } 92% { transform: rotate(9deg); } }
-@keyframes shake { 0%, 100% { transform: none; } 25% { transform: rotate(4deg); } 75% { transform: rotate(-4deg); } }
-@keyframes kite { 0%, 36%, 100% { transform: rotate(2deg); } 18%, 54% { transform: rotate(-3deg); } 70% { transform: rotate(-6deg); } 78% { transform: rotate(-2deg); } 86% { transform: rotate(-5deg); } }
-@keyframes bird { 0%, 20%, 26%, 32%, 66%, 74%, 100% { transform: none; } 23% { transform: translate(5px, -9px); } 29% { transform: translate(2px, -6px); } 70% { transform: translateY(-16px) rotate(-8deg); } }
 .hero h1 { font-size: clamp(36px, 6vw, 64px); }
 .hero .lead { margin: 16px auto 0; }
 .search { width: 100%; max-width: 640px; }
@@ -111,61 +90,14 @@ input[type=search], input[type=email] { width: 100%; min-width: 0; min-height: 5
 .status.is-live { padding: 3px 8px; border-radius: 4px; background: var(--good-bg); color: var(--good-text); }
 .empty, .message { display: flex; gap: 16px; }
 .empty { align-items: center; gap: 24px; }
-/* El señor del balance: se mece, da una chupada, suelta el humo y niega con la cabeza. */
-.balance { flex: none; width: 210px; max-width: 100%; overflow: visible; }
-/* Rueda sobre la curva de las patas: el centro es el de ese arco y avanza lo mismo que gira. */
-.mece { transform-origin: 87px -22px; }
-.brazo { transform: rotate(62deg); transform-origin: 97px 80px; }
-.niega { transform-origin: 77px 50px; }
-.brasa { opacity: .6; }
-/* Humo: cada nubecita sale pequeña, sube, gira, se abre y se desvanece. */
-.humo use { transform-origin: 0 0; opacity: 0; }
-/* A la derecha y mirando al texto; en el móvil, arriba. */
-@media (min-width: 600px) { .empty { flex-direction: row-reverse; justify-content: space-between; } .balance { scale: -1 1; } }
+/* El señor del balance va a la derecha; en el móvil, arriba. */
+@media (min-width: 600px) { .empty { flex-direction: row-reverse; justify-content: space-between; } }
 @media (max-width: 599px) { .empty { flex-direction: column; gap: 12px; text-align: center; } .empty-actions { justify-content: center; } }
-@media (prefers-reduced-motion: no-preference) {
-  .mece { animation: mece 1.6s ease-in-out infinite alternate; }
-  .brazo { animation: brazo 10.8s ease-in-out infinite; }
-  .brasa { animation: brasa 10.8s linear infinite; }
-  .niega { animation: niega 10.8s ease-in-out infinite; }
-  .humo use { animation: humo 4.8s linear calc(var(--i) * -.4s) infinite; }
-  .humo:not(.is-boca) { animation: apaga 10.8s linear infinite; }
-  .humo.is-boca use { animation: bocanada 10.8s linear calc(var(--i) * .11s) infinite; }
-}
-@media (prefers-reduced-motion: reduce) { .humo:not(.is-boca) use { opacity: calc(.75 - var(--i) * .05); transform: translate(calc(var(--dx) * var(--i) / 12), calc(var(--dy) * var(--i) / 12)) rotate(var(--giro)) scale(calc(.2 + var(--i) * .06)); } }
-@keyframes mece { from { transform: translateX(-21.3px) rotate(-7deg); } to { transform: translateX(15.2px) rotate(5deg); } }
-@keyframes brazo { 0%, 6%, 32%, 100% { transform: rotate(62deg); } 13%, 25% { transform: none; } }
-@keyframes brasa { 0%, 13%, 28%, 100% { opacity: .5; } 17%, 23% { opacity: 1; } }
-@keyframes niega { 0%, 62%, 86%, 100% { transform: none; } 66%, 78% { transform: translateX(-2px) rotate(-5deg); } 72%, 84% { transform: translateX(2px) rotate(4deg); } }
-@keyframes humo { 0% { opacity: 0; transform: scale(.1); } 8% { opacity: .9; } 35% { opacity: .7; transform: translate(calc(var(--dx) * -.25), calc(var(--dy) * .4)) rotate(calc(var(--giro) * .4)) scale(.32); } 70% { opacity: .35; transform: translate(calc(var(--dx) * .45), calc(var(--dy) * .75)) rotate(calc(var(--giro) * .75)) scale(.62); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--giro)) scale(.95); } }
-@keyframes apaga { 0%, 5%, 40%, 100% { opacity: 1; } 11%, 32% { opacity: 0; } }
-@keyframes bocanada { 0%, 28% { opacity: 0; transform: scale(.12); } 30% { opacity: .65; } 36% { opacity: .5; transform: translate(calc(var(--dx) * .55), calc(var(--dy) * .25)) rotate(calc(var(--giro) * .35)) scale(.55); } 46% { opacity: .28; transform: translate(calc(var(--dx) * .85), calc(var(--dy) * .65)) rotate(calc(var(--giro) * .7)) scale(.95); } 60%, 100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) * 1.4)) rotate(var(--giro)) scale(1.35); } }
 .empty-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 24px; text-align: center; }
 .more a { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; font-weight: 600; }
 .empty p { margin: 8px 0 16px; color: var(--muted); }
 .message { flex: 1; flex-direction: column; align-items: center; justify-content: center; padding-block: 48px; text-align: center; }
-.lost { width: 100%; max-width: 560px; height: auto; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
-.lost text { font: 700 190px 'Afacad Flux', system-ui, sans-serif; fill: var(--high); }
-@media (prefers-reduced-motion: no-preference) {
-  /* La calle avanza 600 en 4 s. El bache (x=492) llega a la rueda delantera al 30 % y a la trasera al 55 %. */
-  .lost .road { animation: road 4s linear infinite; }
-  .lost .palms { animation: road 9s linear infinite; }
-  .lost .spin { animation: spin .8s linear infinite; }
-  .lost .car { transform-origin: 236px 160px; animation: car 4s ease-in-out infinite; }
-  .lost .wheel-front { animation: dip-front 4s ease-out infinite; }
-  .lost .wheel-back { animation: dip-back 4s ease-out infinite; }
-  .lost .smoke circle { transform-origin: 106px 160px; opacity: 0; animation: smoke 1.5s ease-out infinite; }
-  .lost .smoke circle:nth-child(2) { animation-delay: .5s; }
-  .lost .smoke circle:nth-child(3) { animation-delay: 1s; }
-}
-@media (prefers-reduced-motion: reduce) { .lost .smoke { display: none; } }
-@keyframes road { to { transform: translateX(-600px); } }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes car { 0%, 27%, 48%, 74%, 100% { transform: none; } 13%, 87% { transform: translateY(-1.5px); } 31% { transform: translateY(3px) rotate(3deg); } 36% { transform: translateY(-9px) rotate(-3deg); } 42% { transform: translateY(1px) rotate(1deg); } 56% { transform: translateY(3px) rotate(-3deg); } 61% { transform: translateY(-9px) rotate(3deg); } 67% { transform: translateY(1px) rotate(-1deg); } }
-@keyframes dip-front { 0%, 27%, 41%, 100% { transform: none; } 30% { transform: translateY(6px); } 35% { transform: translateY(-7px); } }
-@keyframes dip-back { 0%, 52%, 66%, 100% { transform: none; } 55% { transform: translateY(6px); } 60% { transform: translateY(-7px); } }
-@keyframes smoke { from { opacity: .7; transform: none; } to { opacity: 0; transform: translate(-60px, -26px) scale(3.2); } }
 .message .lead { margin: 12px auto 24px; }
 
 .ideas { display: grid; gap: 24px; width: 100%; max-width: 720px; margin-inline: auto; }
@@ -257,55 +189,6 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
 .band { --accent: var(--brand); border-top: 1px solid var(--line); background: var(--low); }
 .bottom { background: var(--low); }
 .follow { padding-block: 30px 0; overflow: hidden; text-align: center; }
-/* Las vecinas se turnan: una se inclina y habla mientras la otra escucha. */
-.chismosas { display: block; overflow: visible; width: 100%; max-width: 520px; margin: 0 auto; } /* Los balcones se apoyan en el pie. */
-.vecina { transform-origin: 0 10px; }
-.cabeza { transform-origin: 4px -42px; }
-.boca, .ojos { transform-box: fill-box; transform-origin: center; }
-.boca { transform: scaleY(.5); }
-.abanico { transform-origin: 42px -14px; }
-.cola { transform-origin: -9px -3px; }
-.chisme { opacity: 0; }
-/* Solo hablan los dos del centro; los demás oyen. */
-.piso:not(.is-habla) .boca, .is-habla .risa { display: none; }
-/* La cuadra se sale por los lados y se repite si sobra ancho. En el móvil se achica para que asomen los de al lado. */
-@media (max-width: 599px) { .chismosas { max-width: 300px; } }
-@media (max-width: 1839px) { .vecinos-mas { display: none; } }
-.tendida { transform-origin: 38px 134px; }
-.tendida.is-otra { transform-origin: 140px 134px; }
-.oreja { transform-origin: -4px -60px; }
-@media (prefers-reduced-motion: no-preference) {
-  .vecina { animation: oye 8s ease-in-out infinite; }
-  .is-habla .vecina { animation-name: vecina; }
-  .vecina .cabeza { animation: asiente 8s ease-in-out infinite; }
-  .vecina .boca { animation: boca 8s linear infinite; }
-  .ojos { animation: ojos 5s linear infinite; }
-  .chisme { animation: chisme 8s linear infinite; }
-  .vecina .cabeza { animation-delay: -1.5s; }
-  .is-habla .cabeza { animation-delay: 0s; }
-  .chisme.is-otra, .is-otra .vecina, .is-otra .cabeza, .is-otra .boca { animation-delay: -4s; }
-  .abanico { animation: abanico .5s ease-in-out infinite alternate; }
-  .is-perro { animation: asiente 5s ease-in-out infinite; }
-  .oreja { animation: abanico 1.6s ease-in-out infinite alternate; }
-  .vapor { animation: vapor 2.6s linear infinite; }
-  .canario { animation: canario 4s ease-in-out infinite; }
-  .tendida { animation: tendida 3s ease-in-out infinite alternate; }
-  .tendida.is-otra { animation-delay: -1.4s; }
-  .ojos-puerta { animation: mirona 7s ease-in-out infinite; }
-  .cola { animation: cola 2s ease-in-out infinite alternate; }
-}
-@keyframes vecina { 0%, 50%, 100% { transform: none; } 8%, 42% { transform: rotate(8deg); } }
-@keyframes asiente { 0%, 50%, 66%, 82%, 100% { transform: none; } 58%, 74%, 90% { transform: rotate(6deg); } }
-@keyframes boca { 0%, 8%, 14%, 20%, 26%, 32%, 38%, 44%, 100% { transform: scaleY(.35); } 11%, 17%, 23%, 29%, 35%, 41% { transform: scaleY(1.2); } }
-@keyframes ojos { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
-@keyframes chisme { 0%, 9%, 16%, 21%, 28%, 33%, 41%, 100% { opacity: 0; } 11%, 14%, 23%, 26%, 35%, 38% { opacity: 1; } }
-@keyframes abanico { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
-@keyframes oye { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(5deg); } }
-@keyframes vapor { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .8; } 100% { opacity: 0; transform: translateY(-8px); } }
-@keyframes canario { 0%, 20%, 32%, 70%, 82%, 100% { transform: none; } 26% { transform: translate(3px, -6px); } 76% { transform: translate(-2px, -6px); } }
-@keyframes tendida { from { transform: skewX(-3deg); } to { transform: skewX(4deg); } }
-@keyframes mirona { 0%, 12%, 88%, 100% { opacity: 0; } 18%, 80% { opacity: 1; } 18%, 40% { transform: translateX(-2px); } 50%, 80% { transform: translateX(3px); } }
-@keyframes cola { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
 .follow h2 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; }
 .follow p { margin-top: 8px; color: var(--muted); text-wrap: balance; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; margin-block: 16px; }
@@ -351,8 +234,6 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
   .social a { gap: .4em; font-size: clamp(13px, 4.2vw, 17px); white-space: nowrap; }
   .social .icon { width: 1.3em; height: 1.3em; }
   .hero { --resto: calc(261px + var(--aviso, 0px)); }
-  /* El papalote vuela más bajo para no tapar «Redes». */
-  .sky:not(.is-bird) { transform-origin: 45% 69.6%; transform: translateX(-50%) scale(.7); }
 }
 /* Pantallas diminutas: la marca se achica con el ancho para seguir en una línea y los iconos van sobre el texto. */
 @media (max-width: 299px) {
@@ -369,7 +250,6 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
   .related .app-icon { grid-row: span 2; }
 }
 @media (min-width: 600px) { .row { grid-template-columns: 1fr auto; } .wrap { padding-inline: 24px; } .chips { flex-wrap: wrap; justify-content: center; margin: -12px 0 0; padding: 0; overflow: visible; } .panel { padding: 24px; } }
-@media (min-width: 1100px) { .line-clip { -webkit-mask-image: linear-gradient(90deg, transparent, #000 25% 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 25% 75%, transparent); } }
 @media (min-width: 900px) {
   .foot { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
   .foot .brand { justify-self: start; }

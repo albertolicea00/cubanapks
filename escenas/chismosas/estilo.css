@@ -1,0 +1,49 @@
+/* Las vecinas se turnan: una se inclina y habla mientras la otra escucha. */
+.chismosas { display: block; overflow: visible; width: 100%; max-width: 520px; margin: 0 auto; } /* Los balcones se apoyan en el pie. */
+.vecina { transform-origin: 0 10px; }
+.cabeza { transform-origin: 4px -42px; }
+.boca, .ojos { transform-box: fill-box; transform-origin: center; }
+.boca { transform: scaleY(.5); }
+.abanico { transform-origin: 42px -14px; }
+.cola { transform-origin: -9px -3px; }
+.chisme { opacity: 0; }
+/* Solo hablan los dos del centro; los demás oyen. */
+.piso:not(.is-habla) .boca, .is-habla .risa { display: none; }
+/* La cuadra se sale por los lados y se repite si sobra ancho. En el móvil se achica para que asomen los de al lado. */
+@media (max-width: 599px) { .chismosas { max-width: 300px; } }
+@media (max-width: 1839px) { .vecinos-mas { display: none; } }
+.tendida { transform-origin: 38px 134px; }
+.tendida.is-otra { transform-origin: 140px 134px; }
+.oreja { transform-origin: -4px -60px; }
+@media (prefers-reduced-motion: no-preference) {
+  .vecina { animation: oye 8s ease-in-out infinite; }
+  .is-habla .vecina { animation-name: vecina; }
+  .vecina .cabeza { animation: asiente 8s ease-in-out infinite; }
+  .vecina .boca { animation: boca 8s linear infinite; }
+  .ojos { animation: ojos 5s linear infinite; }
+  .chisme { animation: chisme 8s linear infinite; }
+  .vecina .cabeza { animation-delay: -1.5s; }
+  .is-habla .cabeza { animation-delay: 0s; }
+  .chisme.is-otra, .is-otra .vecina, .is-otra .cabeza, .is-otra .boca { animation-delay: -4s; }
+  .abanico { animation: abanico .5s ease-in-out infinite alternate; }
+  .is-perro { animation: asiente 5s ease-in-out infinite; }
+  .oreja { animation: abanico 1.6s ease-in-out infinite alternate; }
+  .vapor { animation: vapor 2.6s linear infinite; }
+  .canario { animation: canario 4s ease-in-out infinite; }
+  .tendida { animation: tendida 3s ease-in-out infinite alternate; }
+  .tendida.is-otra { animation-delay: -1.4s; }
+  .ojos-puerta { animation: mirona 7s ease-in-out infinite; }
+  .cola { animation: cola 2s ease-in-out infinite alternate; }
+}
+@keyframes vecina { 0%, 50%, 100% { transform: none; } 8%, 42% { transform: rotate(8deg); } }
+@keyframes asiente { 0%, 50%, 66%, 82%, 100% { transform: none; } 58%, 74%, 90% { transform: rotate(6deg); } }
+@keyframes boca { 0%, 8%, 14%, 20%, 26%, 32%, 38%, 44%, 100% { transform: scaleY(.35); } 11%, 17%, 23%, 29%, 35%, 41% { transform: scaleY(1.2); } }
+@keyframes ojos { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes chisme { 0%, 9%, 16%, 21%, 28%, 33%, 41%, 100% { opacity: 0; } 11%, 14%, 23%, 26%, 35%, 38% { opacity: 1; } }
+@keyframes abanico { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+@keyframes oye { 0%, 100% { transform: none; } 30%, 70% { transform: rotate(5deg); } }
+@keyframes vapor { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .8; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes canario { 0%, 20%, 32%, 70%, 82%, 100% { transform: none; } 26% { transform: translate(3px, -6px); } 76% { transform: translate(-2px, -6px); } }
+@keyframes tendida { from { transform: skewX(-3deg); } to { transform: skewX(4deg); } }
+@keyframes mirona { 0%, 12%, 88%, 100% { opacity: 0; } 18%, 80% { opacity: 1; } 18%, 40% { transform: translateX(-2px); } 50%, 80% { transform: translateX(3px); } }
+@keyframes cola { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }

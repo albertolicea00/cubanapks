@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 210 196">
+  <g transform="translate(142 134)">
+    <g class="vecina">
+      <path d="M-20-24L-30 0H-6" fill="none" stroke="#261816" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-20-24L-30 0H-6" fill="none" stroke="#F0C3A0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-30 14Q-36-28-14-37H14Q34-28 30 14Z" fill="#4FA36B" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-12-37Q0-24 13-37" fill="#FFFFFF" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g class="cabeza">
+        <circle cx="-13" cy="-84" r="9" fill="#E9E4E1" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M-4-48H10V-34H-4Z" fill="#F0C3A0" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="4" cy="-62" rx="19" ry="21" fill="#F0C3A0" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M21-66Q30-59 21-56" fill="#F0C3A0" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="ojos" fill="#261816">
+          <circle cx="5" cy="-65" r="2.6"/>
+          <circle cx="15" cy="-65" r="2.6"/>
+        </g>
+        <path d="M-15-52Q-22-86 4-85 22-85 21-74 6-82-6-68-10-60-11-50Z" fill="#E9E4E1" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g fill="none" stroke="#261816" stroke-width="2">
+          <circle cx="5" cy="-65" r="6.500"/>
+          <circle cx="17" cy="-65" r="5.500"/>
+          <path d="M-2-65L-11-67"/>
+        </g>
+        <ellipse class="boca" cx="13" cy="-49" rx="4.500" ry="4" fill="#5E140B"/>
+        <path class="risa" d="M8-49Q13-46 18-50" fill="none" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+      <path class="vapor" d="M34-46Q29-52 34-58T34-70M41-46Q36-52 41-58T41-70" fill="none" stroke="#8D706B" stroke-width="2" stroke-linecap="round"/>
+      <path d="M45-38Q54-38 52-31 50-26 44-28" fill="none" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M28-41H46L44-24H30Z" fill="#FFFFFF" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M18-24L36 2 34-18" fill="none" stroke="#261816" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18-24L36 2 34-18" fill="none" stroke="#F0C3A0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

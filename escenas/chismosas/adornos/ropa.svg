@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 210 196">
+  <g class="tendida">
+    <path d="M18 134H58V172Q38 178 18 172Z" fill="#FFFFFF" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M19 146H57M19 158H57" stroke="#D9392B" stroke-width="5"/>
+  </g>
+  <g class="tendida is-otra">
+    <path d="M116 134H164L166 180H146L141 152 134 180H113Z" fill="#4A74A8" stroke="#261816" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M118 142H163" stroke="#261816" stroke-opacity=".4" stroke-width="2.5"/>
+  </g>
+</svg>

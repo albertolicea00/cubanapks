@@ -288,3 +288,24 @@ $('[data-consent-reset]')?.addEventListener('click', (event) => {
   }
   event.target.replaceWith('listo, te lo preguntaremos otra vez en la página principal');
 });
+
+// Balcones: en cada visita se sortea quién vive en cada uno. En los dos del centro (.is-habla) siempre hay gente chismeando.
+const floors = $$('.chismosas .piso');
+if (floors.length) {
+  const shuffle = (list) => {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  };
+  const places = floors.map((floor) => ({ talks: floor.matches('.is-habla'), className: floor.getAttribute('class'), transform: floor.getAttribute('transform') }));
+  const people = shuffle(floors.filter((floor) => $('.vecina', floor)));
+  const talkers = people.splice(0, places.filter((place) => place.talks).length);
+  const others = shuffle(floors.filter((floor) => !talkers.includes(floor)));
+  for (const place of places) {
+    const floor = (place.talks ? talkers : others).pop();
+    floor.setAttribute('class', place.className);
+    floor.setAttribute('transform', place.transform);
+  }
+}

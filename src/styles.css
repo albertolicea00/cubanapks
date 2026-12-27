@@ -264,22 +264,25 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
 .abanico { transform-origin: 42px -14px; }
 .cola { transform-origin: -9px -3px; }
 .chisme { opacity: 0; }
-/* En el móvil solo salen las dos chismosas; en pantallas grandes, la cuadra entera, y se repite si sobra ancho. */
-@media (max-width: 599px) { .vecinos { display: none; } }
+/* Solo hablan los dos del centro; los demás oyen. */
+.piso:not(.is-habla) .boca, .is-habla .risa { display: none; }
+/* La cuadra se sale por los lados y se repite si sobra ancho. En el móvil se achica para que asomen los de al lado. */
+@media (max-width: 599px) { .chismosas { max-width: 300px; } }
 @media (max-width: 1839px) { .vecinos-mas { display: none; } }
 .tendida { transform-origin: 38px 134px; }
 .tendida.is-otra { transform-origin: 140px 134px; }
 .oreja { transform-origin: -4px -60px; }
 @media (prefers-reduced-motion: no-preference) {
-  .vecina { animation: vecina 8s ease-in-out infinite; }
+  .vecina { animation: oye 8s ease-in-out infinite; }
+  .is-habla .vecina { animation-name: vecina; }
   .vecina .cabeza { animation: asiente 8s ease-in-out infinite; }
   .vecina .boca { animation: boca 8s linear infinite; }
   .ojos { animation: ojos 5s linear infinite; }
   .chisme { animation: chisme 8s linear infinite; }
-  .is-otra, .is-otra .cabeza, .is-otra .boca { animation-delay: -4s; }
+  .vecina .cabeza { animation-delay: -1.5s; }
+  .is-habla .cabeza { animation-delay: 0s; }
+  .chisme.is-otra, .is-otra .vecina, .is-otra .cabeza, .is-otra .boca { animation-delay: -4s; }
   .abanico { animation: abanico .5s ease-in-out infinite alternate; }
-  .is-oye { animation: oye 8s ease-in-out infinite; }
-  .is-oye .cabeza { animation-delay: -1.5s; }
   .is-perro { animation: asiente 5s ease-in-out infinite; }
   .oreja { animation: abanico 1.6s ease-in-out infinite alternate; }
   .vapor { animation: vapor 2.6s linear infinite; }

@@ -1,1 +1,30 @@
-# https://cubanapks.vercel.app/
+# CubanApks
+
+Web de las 60 apps: https://cubanapks.vercel.app
+
+Página principal con buscador y filtros, y por cada app una página propia, términos y privacidad. Son páginas estáticas, sin dependencias que instalar. La única función de servidor es `api/subscribe.js`, que apunta correos en Brevo.
+
+## Uso
+
+```sh
+npm run dev     # genera la web y la sirve en http://localhost:4321
+npm test        # genera la web y revisa enlaces, textos legales y formulario
+npm run build   # genera dist/
+```
+
+## Correos y analítica
+
+- Todos los correos van a la lista #17 `cubanapks` de Brevo. El campo de texto `CUBANAPKS` del contacto dice qué eligió, por ejemplo `|mi-moto|boletin|`. Para ver a quien espera una app, filtra en Brevo los contactos cuyo `CUBANAPKS` contenga `|mi-moto|`.
+- No se envía ningún mensaje ni se confirma el correo, así que puede haber direcciones mal escritas o de otra persona.
+- `BREVO_API_KEY` va en `.env` para probar en local y en las variables de entorno de Vercel para la web pública. Nunca en Git.
+- En Vercel, añade en Firewall un límite de peticiones para `/api/subscribe`.
+- Clarity solo se carga en el dominio de `data/site.mjs`, si la persona acepta y fuera de los documentos legales. En localhost no aparece ni el aviso.
+
+## Cambiar contenido
+
+- `data/apps.json`: textos, precio, permisos y avisos de cada app. Al publicar una en Apklis, cambia `"status": "soon"` por `"available"`: la página mostrará el enlace a Apklis en lugar de la lista de espera.
+- `data/legal.mjs`: términos y privacidad. Si cambia el texto, actualiza la fecha en `data/site.mjs`.
+- `data/site.mjs`: dominio, contacto, proyecto de Clarity y lista de Brevo.
+- `static/og.png`: imagen para redes. Tiene escrito el número de apps.
+
+Fuentes: Afacad Flux y Commissioner (SIL OFL 1.1). Iconos: Material Symbols (Apache 2.0).

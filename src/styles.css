@@ -229,7 +229,7 @@ input[type=search], input[type=email] { width: 100%; min-width: 0; min-height: 5
 dl { margin-top: 8px; }
 dl > div { display: flex; justify-content: space-between; gap: 24px; padding-block: 10px; border-bottom: 1px solid var(--line); }
 dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
-.links { display: flex; gap: 24px; padding-top: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 0 24px; padding-top: 4px; }
 .links a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
 .related { display: grid; gap: 8px; margin-top: 12px; }
 .app-page .related a { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; }
@@ -239,7 +239,7 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
 .legal-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .legal-head > div { flex: 1 1 260px; }
 .legal-head h1 { font-size: clamp(26px, 4vw, 34px); }
-.tabs { display: flex; gap: 8px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .tabs a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--text) !important; font-weight: 600; text-decoration: none; }
 .tabs a[aria-current] { border-color: var(--accent); background: var(--accent); color: var(--on-accent) !important; }
 .legal { display: grid; gap: 24px; align-items: start; }
@@ -344,9 +344,27 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
   .top nav { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 -16px; background: linear-gradient(rgb(255 255 255 / .35), rgb(255 255 255 / .35)) center top / 60% 1px no-repeat; }
   .nav-link { flex-direction: row; gap: 6px; min-height: 44px; padding-inline: 4px; font-size: 14px; }
   .nav-link .icon { width: 20px; height: 20px; }
+  /* Las redes se achican con el ancho para caber en una línea; si no caben, bajan. */
+  .social { column-gap: clamp(8px, 3vw, 32px); }
+  .social a { gap: .4em; font-size: clamp(13px, 4.2vw, 17px); white-space: nowrap; }
+  .social .icon { width: 1.3em; height: 1.3em; }
   .hero { --resto: calc(261px + var(--aviso, 0px)); }
   /* El papalote vuela más bajo para no tapar «Redes». */
   .sky { transform-origin: 45% 69.6%; transform: translateX(-50%) scale(.7); }
+}
+/* Pantallas diminutas: la marca se achica con el ancho para seguir en una línea y los iconos van sobre el texto. */
+@media (max-width: 299px) {
+  .brand { font-size: min(24px, 8.2vw); }
+  .brand small { font-size: .667em; }
+  .brand-name { gap: 0 .3em; }
+  .nav-link { flex-direction: column; justify-content: center; gap: 0; min-height: 48px; font-size: 12px; }
+  .card { grid-template-columns: minmax(0, 1fr); overflow-wrap: break-word; }
+  .card-foot { flex-wrap: wrap; }
+  .detail, .about, .side, .related { grid-template-columns: minmax(0, 1fr); }
+  .detail { overflow-wrap: break-word; }
+  dl > div { gap: 12px; }
+  .app-page .related a { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 12px; }
+  .related .app-icon { grid-row: span 2; }
 }
 @media (min-width: 600px) { .row { grid-template-columns: 1fr auto; } .wrap { padding-inline: 24px; } .chips { flex-wrap: wrap; justify-content: center; margin: -12px 0 0; padding: 0; overflow: visible; } .panel { padding: 24px; } }
 @media (min-width: 1100px) { .line-clip { -webkit-mask-image: linear-gradient(90deg, transparent, #000 25% 75%, transparent); mask-image: linear-gradient(90deg, transparent, #000 25% 75%, transparent); } }

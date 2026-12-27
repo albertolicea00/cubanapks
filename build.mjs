@@ -59,14 +59,6 @@ async function page(path, { title, description, body, analytics = true, index = 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
-<meta property="og:site_name" content="${site.name}">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_CU">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${site.url}/og.png">
-<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/afacad-flux.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,7 +70,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <header class="top"><div class="wrap">
 ${brand}
 <nav aria-label="Principal"><a class="nav-link" href="#redes">${icon('campaign')}Redes</a>
-<a class="nav-link" href="/ideas" ${path === '/ideas' ? 'aria-current="page"' : ''}>${icon('lightbulb')}Mi Idea</a>
+<a class="nav-link" href="/ideas" ${path === '/ideas' ? 'aria-current="page"' : ''}>${icon('lightbulb')}Tu idea</a>
 ${site.newsletter ? `<a class="nav-link" href="#boletin">${icon('mail')}Boletín</a>` : ''}
 <a class="nav-link" href="/#buscador">${icon('search')}Buscar</a></nav>
 </div></header>

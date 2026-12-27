@@ -176,6 +176,14 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
 .is-instagram { --red: linear-gradient(45deg, #F58529, #DD2A7B 45%, #8134AF 75%, #515BD4); }
 .is-telegram { --red: #0088CC; }
 .is-x { --red: #000; }
+/* Columna fija a la derecha. Solo si cabe en el margen, para no tapar las cards. */
+.rail { display: none; position: fixed; right: 0; top: 50%; z-index: 15; transform: translateY(-50%); border-radius: 12px 0 0 12px; box-shadow: 0 4px 16px rgb(38 24 22 / .2); overflow: hidden; }
+.rail a { display: grid; place-items: center; width: 40px; height: 40px; background: var(--red); color: #FFF; }
+.rail a:hover { filter: brightness(1.15); }
+.rail a.is-x:hover { background: #333; filter: none; }
+.rail a:focus-visible { outline: 3px solid #FFF; outline-offset: -5px; }
+.rail .icon { width: 18px; height: 18px; }
+@media (min-width: 1220px) { .rail { display: block; } }
 .foot { display: grid; justify-items: center; gap: 4px; padding-block: 12px; font-size: 14px; text-align: center; }
 .foot p { color: var(--muted); font-style: italic; }
 .foot .brand-name { flex-direction: row; }
@@ -198,4 +206,4 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
   .action .row { grid-template-columns: 1fr; }
   .legal { grid-template-columns: 4fr 8fr; gap: 32px; } .toc { position: sticky; top: 88px; }
 }
-@media print { .top, .band, .bottom, .toc, .tabs, .crumb, .consent, .skip { display: none !important; } body { background: #fff; color: #000; } }
+@media print { .top, .rail, .band, .bottom, .toc, .tabs, .crumb, .consent, .skip { display: none !important; } body { background: #fff; color: #000; } }

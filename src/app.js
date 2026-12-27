@@ -11,9 +11,20 @@ const search = $('#buscador');
 if (search) {
   const cards = $$('[data-card]');
   const chips = $$('[data-chip]');
-  let category = '';
   const fold = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  // Los filtros van en la dirección para poder compartirla: /?categoria=juegos&q=domino
+  const start = new URLSearchParams(location.search);
+  let category = chips.map((chip) => chip.dataset.chip).find((name) => fold(name) === fold(start.get('categoria') || '')) || '';
+  search.value = start.get('q') || '';
+  const share = () => {
+    const url = new URL(location.href);
+    for (const [key, value] of [['categoria', fold(category)], ['q', search.value.trim()]]) {
+      if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
+    }
+    try { if (url.href !== location.href) history.replaceState(history.state, '', url); } catch { /* El navegador limita los cambios muy seguidos. */ }
+  };
   const apply = () => {
+    share();
     const words = fold(search.value).split(/\s+/).filter(Boolean);
     search.closest('.hero').classList.toggle('is-searching', words.length > 0 || category !== ''); // Sube los resultados.
     let count = 0;
@@ -30,7 +41,7 @@ if (search) {
   // Tocar la categoría elegida la quita.
   for (const chip of chips) chip.addEventListener('click', () => { category = category === chip.dataset.chip ? '' : chip.dataset.chip; apply(); });
   $('[data-clear]').addEventListener('click', () => { search.value = ''; category = ''; apply(); search.focus(); });
-  apply(); // El navegador puede conservar el texto al volver atrás.
+  apply();
 }
 
 // Formularios de correo

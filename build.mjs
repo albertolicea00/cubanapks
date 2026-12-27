@@ -76,6 +76,7 @@ ${body}
 <div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece. Todavía no envío correos.</p></div>
 ${form({ id: 'correo-boletin' })}
 </div></section>
+<nav class="rail" aria-label="Redes sociales, acceso rápido">${site.social.filter((s) => s.url).map((s) => `<a class="is-${s.icon}" href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}">${icon(s.icon)}</a>`).join('')}</nav>
 <footer class="bottom"><div class="wrap foot">
 ${brand}
 <p>Apps Android desde Cuba y para Cuba.</p>

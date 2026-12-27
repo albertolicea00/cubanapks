@@ -20,6 +20,8 @@ npm run build   # genera dist/
 - En Vercel, añade en Firewall un límite de peticiones para `/api/subscribe`.
 - Clarity solo se carga en el dominio de `data/site.mjs`, si la persona acepta y fuera de los documentos legales. En localhost no aparece ni el aviso.
 
+Los filtros de la portada van en la dirección, por ejemplo `/?categoria=juegos` o `/?categoria=negocio&q=pdf`, para compartirlos.
+
 `/ideas` no usa servidor: abre Telegram o el correo de `data/site.mjs` con la idea ya escrita.
 
 ## Cambiar contenido

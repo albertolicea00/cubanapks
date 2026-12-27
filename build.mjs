@@ -51,7 +51,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${site.url}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFF8F6">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/afacad-flux.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets['styles.css']}">
@@ -68,16 +68,21 @@ ${brand}
 <main id="contenido" class="wrap">
 ${body}
 </main>
-<footer class="bottom"><section class="wrap newsletter" id="boletin" aria-labelledby="boletin-titulo">
-<div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece. Todavía no enviamos correos.</p></div>
+<section class="band follow" aria-labelledby="redes-titulo"><div class="wrap">
+<h2 id="redes-titulo">Entérate en las redes sociales</h2><p>Hay más de 100 apps en camino. Mira cómo van saliendo.</p>
+<nav class="social" aria-label="Redes sociales">${site.social.filter((s) => s.url).map((s) => `<a class="btn is-${s.icon}" href="${s.url}" target="_blank" rel="noopener">${icon(s.icon)}${s.name}</a>`).join('')}</nav>
+</div></section>
+<section class="band" id="boletin" aria-labelledby="boletin-titulo"><div class="wrap newsletter">
+<div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece. Todavía no envío correos.</p></div>
 ${form({ id: 'correo-boletin' })}
-</section>
-<div class="wrap foot">
-<div>${brand}<p>Apps Android desde Cuba y para Cuba.</p></div>
-<nav aria-label="Contacto y legal"><a href="mailto:${site.email}">${icon('mail')}Correo</a><a href="${site.telegram}" rel="noopener">${icon('send')}Telegram</a><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a></nav>
+</div></section>
+<footer class="bottom"><div class="wrap foot">
+${brand}
+<p>Apps Android desde Cuba y para Cuba.</p>
+<nav aria-label="Legal"><a href="/terminos">Términos y condiciones</a><a href="/privacidad">Privacidad</a></nav>
 </div></footer>
 ${analytics && clarity ? `<aside class="consent" aria-label="Aviso de analítica" hidden><div class="wrap">
-<p>¿Nos ayudas a mejorar? Con tu permiso, Microsoft Clarity registra cómo se usa esta web. <a href="/privacidad">Más detalles</a></p>
+<p>¿Me ayudas a mejorar? Con tu permiso, Microsoft Clarity registra cómo se usa esta web. <a href="/privacidad">Más detalles</a></p>
 <div class="consent-actions"><button class="btn" type="button" data-consent="denied">Rechazar</button><button class="btn" type="button" data-consent="granted">Aceptar</button></div>
 </div></aside>` : ''}
 </body>
@@ -117,7 +122,7 @@ await page('/', {
   description: `${many} apps para resolver, casi todas sin internet. Gratis o de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
   body: `<section class="hero">
 <div><h1>${many} apps cubanas para resolver</h1>
-<p class="lead">Gratis o de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? '' : ' Las estamos preparando: elige la tuya y únete a su lista de espera.'}</p></div>
+<p class="lead">Gratis o de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? '' : ' Las estoy preparando: elige la tuya y únete a su lista de espera.'}</p></div>
 <div class="search"><label class="only-reader" for="buscador">Encuentra lo que necesitas</label>
 <div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, medicinas, dominó…" autocomplete="off" enterkeyhint="search"></div></div>
 <div class="chips" role="group" aria-label="Categorías">${site.categories.map((c) => `<button class="chip" type="button" data-chip="${c}" aria-pressed="false">${c}</button>`).join('')}</div>
@@ -156,7 +161,7 @@ ${available(app) ? '' : '<p class="note">Esto es lo previsto para la primera ver
 <section class="panel action" aria-labelledby="accion">
 ${available(app)
     ? `<h2 id="accion">Ya está en Apklis</h2><p>${app.freeFor ? `Es gratis para ${app.freeFor}. La licencia para ${app.paidFor} se compra dentro de la app, una sola vez.` : app.price ? 'La licencia se compra dentro de la app, una sola vez.' : 'Es gratis, sin anuncios ni compras.'}</p><a class="btn btn-main" href="${store(app)}" rel="noopener">Ver en Apklis</a>`
-    : `<h2 id="accion">Lista de espera</h2><p>Apúntate si te interesa ${esc(app.name)}. Por ahora no enviamos correos: cuando salga, lo verás en esta página.</p>${form({ app, id: 'correo' })}`}
+    : `<h2 id="accion">Lista de espera</h2><p>Apúntate si te interesa ${esc(app.name)}. Por ahora no envío correos: cuando salga, lo verás en esta página.</p>${form({ app, id: 'correo' })}`}
 </section>
 <div class="side">
 <section class="panel"><h2>Datos de la app</h2>
@@ -196,9 +201,9 @@ for (const [kind, label, doc] of [['privacidad', 'Privacidad', sitePrivacy], ['t
 
 await page('/ideas', {
   title: `Propón una idea de app | ${site.name}`,
-  description: 'Cuéntanos qué app te hace falta o qué mejorarías de las que hay.',
+  description: 'Cuéntame qué app te hace falta o qué mejorarías de las que hay.',
   body: `<section class="ideas"><div><h1>¿Qué app te hace falta?</h1>
-<p class="lead">Cuéntanos tu idea o qué cambiarías de una app. Si resuelve algo del día a día en Cuba, mejor.</p></div>
+<p class="lead">Cuéntame tu idea o qué cambiarías de una app. Si resuelve algo del día a día en Cuba, mejor.</p></div>
 <form class="panel" data-idea data-clarity-mask="true" novalidate>
 <label for="idea">Tu idea</label>
 <textarea id="idea" name="idea" rows="6" maxlength="1000" placeholder="Una app para…" aria-describedby="idea-msg"></textarea>

@@ -4,6 +4,13 @@ export default {
   email: 'albertolicea00@mail.com',
   telegram: 'https://t.me/albertolicea00',
   owner: 'albertolicea00',
+  // Redes del pie. Una red sin dirección no se muestra.
+  social: [
+    { name: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/albertolicea00' },
+    { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/albertolicea00/' },
+    { name: 'Telegram', icon: 'telegram', url: 'https://t.me/cubanapks' },
+    { name: 'X (Twitter)', icon: 'x', url: 'https://x.com/albertolicea00' },
+  ],
   updated: '27 de diciembre de 2026',
   // ID del proyecto de Clarity. No es secreto.
   clarity: 'zzcw9c8g4h',

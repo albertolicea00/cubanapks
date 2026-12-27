@@ -104,14 +104,15 @@ const card = (app) => `<li data-card data-cat="${app.category}" data-price="${ap
 </a></li>`;
 
 const free = apps.filter((a) => !a.price).length;
+const many = `+${apps.length - 1}`; // Reclamo de portada: «+59 apps».
 const live = apps.filter(available).length;
 const chip = (group, value, label, on) => `<button class="chip" type="button" data-filter="${group}" data-value="${value}" aria-pressed="${on}">${label}</button>`;
 
 await page('/', {
-  title: `${site.name}: ${apps.length} apps Android hechas en Cuba`,
-  description: `${apps.length} apps para resolver sin internet: ${free} gratuitas y ${apps.length - free} de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
+  title: `${site.name}: ${many} apps Android hechas en Cuba`,
+  description: `${many} apps para resolver sin internet: ${free} gratuitas y ${apps.length - free} de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
   body: `<section class="hero">
-<div><h1>${apps.length} apps cubanas para resolver sin internet</h1>
+<div><h1>${many} apps cubanas para resolver sin internet</h1>
 <p class="lead">${free} gratuitas y ${apps.length - free} de pago único en CUP. Ligeras, para teléfonos modestos.${live ? '' : ' Las estamos preparando: elige la tuya y únete a su lista de espera.'}</p></div>
 <div class="search"><label for="buscador">Encuentra lo que necesitas</label>
 <div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, entregas, medicinas…" autocomplete="off" enterkeyhint="search"></div></div>

@@ -59,9 +59,11 @@ main { flex: 1; display: flex; flex-direction: column; gap: 32px; padding-block:
 .hero.is-searching { min-height: 0; }
 .hero.is-searching .lead { display: none; }
 .hero.is-searching .line-box { display: none; }
-.line-box { position: relative; align-self: stretch; margin: -20px -16px -14px; }
-/* El papalote y el gorrión van en capas propias: pasan sobre la barra sin ocupar alto ni tapar clics. */
-.sky { position: absolute; left: 50%; bottom: 0; z-index: 25; width: 26vw; max-width: 160px; overflow: visible; transform: translateX(-50%); pointer-events: none; }
+/* Toda la tendedera pasa sobre la barra. Mientras la cruza (.is-over, src/app.js) deja pasar los clics al menú. */
+.line-box { position: relative; z-index: 25; align-self: stretch; margin: -20px -16px -14px; }
+.line-box.is-over { pointer-events: none; }
+/* El papalote y el gorrión van en capas propias, sin ocupar alto. */
+.sky { position: absolute; left: 50%; bottom: 0; width: 26vw; max-width: 160px; overflow: visible; transform: translateX(-50%); pointer-events: none; }
 .line-clip { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 2% 98%, transparent); mask-image: linear-gradient(90deg, transparent, #000 2% 98%, transparent); }
 .line { display: block; position: relative; left: 50%; width: 104vw; max-width: 640px; overflow: visible; transform: translateX(-50%); }
 @media (prefers-reduced-motion: no-preference) {

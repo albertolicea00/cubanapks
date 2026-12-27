@@ -309,3 +309,11 @@ if (floors.length) {
     floor.setAttribute('transform', place.transform);
   }
 }
+
+// Tendedera: al cruzar la barra deja de atender al ratón, para que el menú se pueda tocar.
+const clothesline = $('.line-box');
+if (clothesline && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => clothesline.classList.toggle('is-over', entry.intersectionRatio < .99), {
+    rootMargin: `-${$('.top').offsetHeight}px 0px 0px`, threshold: .99,
+  }).observe(clothesline);
+}

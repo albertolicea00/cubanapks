@@ -131,7 +131,8 @@ await page('/', {
 <section aria-labelledby="estante">
 <div class="only-reader"><h2 id="estante">Todas las apps</h2><p data-count role="status">${apps.length} apps</p></div>
 <ul class="grid">${apps.map(card).join('\n')}</ul>
-<div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra u otra categoría.</p><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div>
+<div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra u otra categoría. Si esa app no existe, propónmela.</p><div class="empty-actions"><a class="btn btn-main" href="/ideas">${icon('lightbulb')}Proponer una idea</a><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div></div>
+<p class="more" data-more>¿No está la app que te hace falta? <a href="/ideas">${icon('lightbulb')}Cuéntame tu idea</a></p>
 </section>`,
 });
 
@@ -217,7 +218,7 @@ await page('/ideas', {
 
 await page('/404', {
   title: `Página no encontrada | ${site.name}`, description: 'Esta página no existe.', index: false, analytics: false,
-  body: `<section class="panel message">${icon('search_off')}<div><h1>Esta página no existe</h1><p class="lead">El enlace puede estar incompleto o la app cambió de dirección.</p><a class="btn btn-main" href="/">Ver todas las apps</a></div></section>`,
+  body: `<section class="message">${icon('search_off')}<div><h1>Esta página no existe</h1><p class="lead">El enlace puede estar incompleto o la app cambió de dirección.</p><a class="btn btn-main" href="/">Ver todas las apps</a></div></section>`,
 });
 
 await writeFile(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);

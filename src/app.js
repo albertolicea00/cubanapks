@@ -34,14 +34,29 @@ if (search) {
     }
     $('[data-count]').textContent = count === 1 ? '1 app' : `${count} apps`;
     $('[data-empty]').hidden = count > 0;
+    $('[data-more]').hidden = count === 0; // Ese aviso ya lleva su enlace a Ideas.
     $('[data-query]').textContent = search.value.trim() ? ` para «${search.value.trim()}»` : '';
     for (const chip of chips) chip.setAttribute('aria-pressed', chip.dataset.chip === category);
   };
   search.addEventListener('input', apply);
   // Tocar la categoría elegida la quita.
   for (const chip of chips) chip.addEventListener('click', () => { category = category === chip.dataset.chip ? '' : chip.dataset.chip; apply(); });
-  $('[data-clear]').addEventListener('click', () => { search.value = ''; category = ''; apply(); search.focus(); });
-  apply();
+  // Vuelve a la portada inicial: arriba del todo, sin filtros y lista para escribir.
+  const reset = () => {
+    search.value = '';
+    category = '';
+    if (location.hash === '#buscador') history.replaceState(history.state, '', location.pathname + location.search);
+    apply();
+    window.scrollTo(0, 0);
+    search.focus({ preventScroll: true });
+  };
+  $('[data-clear]').addEventListener('click', reset);
+  $('.top a[href="/#buscador"]').addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return; // Abrir en otra pestaña.
+    event.preventDefault();
+    reset();
+  });
+  if (location.hash === '#buscador') reset(); else apply();
 }
 
 // Formularios de correo

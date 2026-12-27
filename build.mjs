@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import almendron from './data/almendron.mjs';
+import { balance, chismosas } from './data/escenas.mjs';
 import tendedera from './data/tendedera.mjs';
 import site from './data/site.mjs';
 import { appPrivacy, appTerms, sitePrivacy, siteTerms } from './data/legal.mjs';
@@ -87,6 +88,7 @@ ${body}
 <section class="band follow" id="redes" aria-labelledby="redes-titulo"><div class="wrap">
 <h2 id="redes-titulo">Entérate en las redes sociales</h2><p>Hay más de 100 apps en camino. Mira cómo van saliendo.</p>
 <nav class="social" aria-label="Redes sociales">${site.social.filter((s) => s.url).map((s) => `<a class="is-${s.icon}" href="${s.url}" target="_blank" rel="noopener">${icon(s.icon)}${s.name}</a>`).join('')}</nav>
+${chismosas}
 </div></section>
 ${site.newsletter ? `<section class="band" id="boletin" aria-labelledby="boletin-titulo"><div class="wrap newsletter">
 <div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece.</p></div>
@@ -148,7 +150,7 @@ ${tendedera}
 <section aria-labelledby="estante">
 <div class="only-reader"><h2 id="estante">Todas las apps</h2><p data-count role="status">${apps.length} apps</p></div>
 <ul class="grid">${apps.map(card).join('\n')}</ul>
-<div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra u otra categoría. Si esa app no existe, propónmela.</p><div class="empty-actions"><a class="btn btn-main" href="/ideas">${icon('lightbulb')}Proponer una idea</a><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div></div>
+<div class="empty panel" data-empty hidden>${balance}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra u otra categoría. Si esa app no existe, propónmela.</p><div class="empty-actions"><a class="btn btn-main" href="/ideas">${icon('lightbulb')}Proponer una idea</a><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div></div>
 <p class="more" data-more>¿No está la app que te hace falta? <a href="/ideas">${icon('lightbulb')}Cuéntame tu idea</a></p>
 </section>`,
 });

@@ -108,7 +108,36 @@ input[type=search], input[type=email] { width: 100%; min-width: 0; min-height: 5
 .status { color: var(--muted); font-size: 13px; font-weight: 600; }
 .status.is-live { padding: 3px 8px; border-radius: 4px; background: var(--good-bg); color: var(--good-text); }
 .empty, .message { display: flex; gap: 16px; }
-.empty > .icon { width: 32px; height: 32px; color: var(--muted); }
+.empty { align-items: center; gap: 24px; }
+/* El señor del balance: se mece, da una chupada, suelta el humo y niega con la cabeza. */
+.balance { flex: none; width: 210px; max-width: 100%; overflow: visible; }
+/* Rueda sobre la curva de las patas: el centro es el de ese arco y avanza lo mismo que gira. */
+.mece { transform-origin: 87px -22px; }
+.brazo { transform: rotate(62deg); transform-origin: 97px 80px; }
+.niega { transform-origin: 77px 50px; }
+.brasa { opacity: .6; }
+/* Humo: cada nubecita sale pequeña, sube, gira, se abre y se desvanece. */
+.humo use { transform-origin: 0 0; opacity: 0; }
+/* A la derecha y mirando al texto; en el móvil, arriba. */
+@media (min-width: 600px) { .empty { flex-direction: row-reverse; justify-content: space-between; } .balance { scale: -1 1; } }
+@media (max-width: 599px) { .empty { flex-direction: column; gap: 12px; text-align: center; } .empty-actions { justify-content: center; } }
+@media (prefers-reduced-motion: no-preference) {
+  .mece { animation: mece 1.6s ease-in-out infinite alternate; }
+  .brazo { animation: brazo 10.8s ease-in-out infinite; }
+  .brasa { animation: brasa 10.8s linear infinite; }
+  .niega { animation: niega 10.8s ease-in-out infinite; }
+  .humo use { animation: humo 4.8s linear calc(var(--i) * -.4s) infinite; }
+  .humo:not(.is-boca) { animation: apaga 10.8s linear infinite; }
+  .humo.is-boca use { animation: bocanada 10.8s linear calc(var(--i) * .11s) infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .humo:not(.is-boca) use { opacity: calc(.75 - var(--i) * .05); transform: translate(calc(var(--dx) * var(--i) / 12), calc(var(--dy) * var(--i) / 12)) rotate(var(--giro)) scale(calc(.2 + var(--i) * .06)); } }
+@keyframes mece { from { transform: translateX(-21.3px) rotate(-7deg); } to { transform: translateX(15.2px) rotate(5deg); } }
+@keyframes brazo { 0%, 6%, 32%, 100% { transform: rotate(62deg); } 13%, 25% { transform: none; } }
+@keyframes brasa { 0%, 13%, 28%, 100% { opacity: .5; } 17%, 23% { opacity: 1; } }
+@keyframes niega { 0%, 62%, 86%, 100% { transform: none; } 66%, 78% { transform: translateX(-2px) rotate(-5deg); } 72%, 84% { transform: translateX(2px) rotate(4deg); } }
+@keyframes humo { 0% { opacity: 0; transform: scale(.1); } 8% { opacity: .9; } 35% { opacity: .7; transform: translate(calc(var(--dx) * -.25), calc(var(--dy) * .4)) rotate(calc(var(--giro) * .4)) scale(.32); } 70% { opacity: .35; transform: translate(calc(var(--dx) * .45), calc(var(--dy) * .75)) rotate(calc(var(--giro) * .75)) scale(.62); } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--giro)) scale(.95); } }
+@keyframes apaga { 0%, 5%, 40%, 100% { opacity: 1; } 11%, 32% { opacity: 0; } }
+@keyframes bocanada { 0%, 28% { opacity: 0; transform: scale(.12); } 30% { opacity: .65; } 36% { opacity: .5; transform: translate(calc(var(--dx) * .55), calc(var(--dy) * .25)) rotate(calc(var(--giro) * .35)) scale(.55); } 46% { opacity: .28; transform: translate(calc(var(--dx) * .85), calc(var(--dy) * .65)) rotate(calc(var(--giro) * .7)) scale(.95); } 60%, 100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) * 1.4)) rotate(var(--giro)) scale(1.35); } }
 .empty-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 24px; text-align: center; }
 .more a { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; font-weight: 600; }
@@ -225,10 +254,36 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
 
 .band { --accent: var(--brand); border-top: 1px solid var(--line); background: var(--low); }
 .bottom { background: var(--low); }
-.follow { padding-block: 48px; text-align: center; }
+.follow { padding-block: 30px 0; text-align: center; }
+/* Las vecinas se turnan: una se inclina y habla mientras la otra escucha. */
+.chismosas { display: block; width: 100%; max-width: 520px; margin: 0 auto; } /* Los balcones se apoyan en el pie. */
+.vecina { transform-origin: 0 10px; }
+.cabeza { transform-origin: 4px -42px; }
+.boca, .ojos { transform-box: fill-box; transform-origin: center; }
+.boca { transform: scaleY(.5); }
+.abanico { transform-origin: 42px -14px; }
+.cola { transform-origin: -9px -3px; }
+.chisme { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .vecina { animation: vecina 8s ease-in-out infinite; }
+  .vecina .cabeza { animation: asiente 8s ease-in-out infinite; }
+  .vecina .boca { animation: boca 8s linear infinite; }
+  .ojos { animation: ojos 5s linear infinite; }
+  .chisme { animation: chisme 8s linear infinite; }
+  .is-otra, .is-otra .cabeza, .is-otra .boca { animation-delay: -4s; }
+  .abanico { animation: abanico .5s ease-in-out infinite alternate; }
+  .cola { animation: cola 2s ease-in-out infinite alternate; }
+}
+@keyframes vecina { 0%, 50%, 100% { transform: none; } 8%, 42% { transform: rotate(8deg); } }
+@keyframes asiente { 0%, 50%, 66%, 82%, 100% { transform: none; } 58%, 74%, 90% { transform: rotate(6deg); } }
+@keyframes boca { 0%, 8%, 14%, 20%, 26%, 32%, 38%, 44%, 100% { transform: scaleY(.35); } 11%, 17%, 23%, 29%, 35%, 41% { transform: scaleY(1.2); } }
+@keyframes ojos { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes chisme { 0%, 9%, 16%, 21%, 28%, 33%, 41%, 100% { opacity: 0; } 11%, 14%, 23%, 26%, 35%, 38% { opacity: 1; } }
+@keyframes abanico { from { transform: rotate(-12deg); } to { transform: rotate(14deg); } }
+@keyframes cola { from { transform: rotate(-10deg); } to { transform: rotate(14deg); } }
 .follow h2 { font-size: clamp(30px, 5vw, 44px); line-height: 1.1; }
 .follow p { margin-top: 8px; color: var(--muted); text-wrap: balance; }
-.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; margin-top: 16px; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; margin-block: 16px; }
 .social a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--text); font-size: 17px; font-weight: 600; text-decoration: none; }
 /* Colores de cada red al pasar el ratón, tocar o llegar con el teclado. */
 .social a:is(:hover, :focus-visible, :active) { color: var(--tinta, var(--red)); }

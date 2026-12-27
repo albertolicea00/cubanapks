@@ -25,6 +25,11 @@ test('las apps con función en línea no prometen que nada sale del teléfono', 
   }
 });
 
+test('cada categoría tiene su botón en la portada', () => {
+  const buttons = [...read('index.html').matchAll(/data-chip="([^"]+)"/g)].map(([, c]) => c);
+  assert.deepEqual([...buttons].sort(), [...new Set(apps.map((a) => a.category))].sort());
+});
+
 test('todos los enlaces internos, anclas e iconos existen', () => {
   const icons = read('icons.svg');
   for (const file of files) {

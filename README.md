@@ -2,7 +2,7 @@
 
 Web de las 104 apps: https://cubanapks.vercel.app
 
-Página principal con buscador, y por cada app una página propia, términos y privacidad. Son páginas estáticas, sin dependencias que instalar. La única función de servidor es `api/subscribe.js`, que apunta correos en Brevo.
+Página principal con buscador y categorías, y por cada app una página propia, términos y privacidad. Son páginas estáticas, sin dependencias que instalar. La única función de servidor es `api/subscribe.js`, que apunta correos en Brevo.
 
 ## Uso
 

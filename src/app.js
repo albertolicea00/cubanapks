@@ -10,20 +10,26 @@ const memory = {
 const search = $('#buscador');
 if (search) {
   const cards = $$('[data-card]');
+  const chips = $$('[data-chip]');
+  let category = '';
   const fold = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const apply = () => {
     const words = fold(search.value).split(/\s+/).filter(Boolean);
+    search.closest('.hero').classList.toggle('is-searching', words.length > 0 || category !== ''); // Sube los resultados.
     let count = 0;
     for (const card of cards) {
-      card.hidden = !words.every((w) => card.dataset.text.includes(w));
+      card.hidden = !((!category || card.dataset.cat === category) && words.every((w) => card.dataset.text.includes(w)));
       if (!card.hidden) count += 1;
     }
     $('[data-count]').textContent = count === 1 ? '1 app' : `${count} apps`;
     $('[data-empty]').hidden = count > 0;
     $('[data-query]').textContent = search.value.trim() ? ` para «${search.value.trim()}»` : '';
+    for (const chip of chips) chip.setAttribute('aria-pressed', chip.dataset.chip === category);
   };
   search.addEventListener('input', apply);
-  $('[data-clear]').addEventListener('click', () => { search.value = ''; apply(); search.focus(); });
+  // Tocar la categoría elegida la quita.
+  for (const chip of chips) chip.addEventListener('click', () => { category = category === chip.dataset.chip ? '' : chip.dataset.chip; apply(); });
+  $('[data-clear]').addEventListener('click', () => { search.value = ''; category = ''; apply(); search.focus(); });
   apply(); // El navegador puede conservar el texto al volver atrás.
 }
 
@@ -124,12 +130,14 @@ function loadClarity() {
 if (project) {
   const banner = $('.consent');
   const choice = memory.get('analitica');
+  const room = () => document.documentElement.style.setProperty('--aviso', `${banner.offsetHeight}px`);
   if (choice === 'granted') loadClarity();
-  else if (choice !== 'denied') banner.hidden = false;
+  else if (choice !== 'denied') { banner.hidden = false; room(); addEventListener('resize', room); }
   for (const option of $$('[data-consent]')) {
     option.addEventListener('click', () => {
       memory.set('analitica', option.dataset.consent);
       banner.hidden = true;
+      room();
       if (option.dataset.consent === 'granted') loadClarity();
     });
   }

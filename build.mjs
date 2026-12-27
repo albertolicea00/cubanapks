@@ -99,7 +99,7 @@ ${app ? '<label class="check"><input type="checkbox" name="newsletter"> Apuntarm
 <noscript><p>Para apuntarte sin JavaScript, escribe a <a href="mailto:${site.email}">${site.email}</a>.</p></noscript>
 </form>`;
 
-const card = (app) => `<li data-card data-text="${esc(fold([app.name, app.summary, app.category, ...app.does].join(' ')))}">
+const card = (app) => `<li data-card data-cat="${app.category}" data-text="${esc(fold([app.name, app.summary, app.category, ...app.does].join(' ')))}">
 <a class="card" href="/apps/${app.slug}" ${accent(app)}>
 <span class="app-icon">${icon(app.icon)}</span>
 <span class="card-text"><strong class="title">${esc(app.name)}</strong><span>${esc(app.summary)}</span></span>
@@ -111,17 +111,18 @@ const live = apps.filter(available).length;
 
 await page('/', {
   title: `${site.name}: ${many} apps Android hechas en Cuba`,
-  description: `${many} apps para resolver y jugar, casi todas sin internet. Gratis o de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
+  description: `${many} apps para resolver, casi todas sin internet. Gratis o de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
   body: `<section class="hero">
-<div><h1>${many} apps cubanas para resolver y jugar</h1>
+<div><h1>${many} apps cubanas para resolver</h1>
 <p class="lead">Gratis o de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? '' : ' Las estamos preparando: elige la tuya y únete a su lista de espera.'}</p></div>
-<div class="search"><label for="buscador">Encuentra lo que necesitas</label>
-<div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, entregas, medicinas…" autocomplete="off" enterkeyhint="search"></div></div>
+<div class="search"><label class="only-reader" for="buscador">Encuentra lo que necesitas</label>
+<div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, medicinas, dominó…" autocomplete="off" enterkeyhint="search"></div></div>
+<div class="chips" role="group" aria-label="Categorías">${site.categories.map((c) => `<button class="chip" type="button" data-chip="${c}" aria-pressed="false">${c}</button>`).join('')}</div>
 </section>
 <section aria-labelledby="estante">
 <div class="only-reader"><h2 id="estante">Todas las apps</h2><p data-count role="status">${apps.length} apps</p></div>
 <ul class="grid">${apps.map(card).join('\n')}</ul>
-<div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra.</p><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div>
+<div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra u otra categoría.</p><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div>
 </section>
 <section class="panel newsletter" id="boletin" aria-labelledby="boletin-titulo">
 <div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece. Todavía no enviamos correos.</p></div>

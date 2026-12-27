@@ -1,0 +1,209 @@
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import site from './data/site.mjs';
+import { appPrivacy, appTerms, sitePrivacy, siteTerms } from './data/legal.mjs';
+
+const root = dirname(fileURLToPath(import.meta.url));
+const dist = join(root, 'dist');
+const apps = JSON.parse(await readFile(join(root, 'data/apps.json'), 'utf8'));
+const { clarity } = site;
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`;
+const price = (app) => (app.price ? `${app.price} CUP` : 'Gratis');
+const available = (app) => app.status === 'available';
+const status = (app) => (available(app) ? 'Disponible en Apklis' : 'Próximamente');
+const accent = (app) => `style="--accent-light:${app.accent[0]};--accent-dark:${app.accent[1]}"`;
+const store = (app) => `https://www.apklis.cu/application/${app.package}`;
+
+await rm(dist, { recursive: true, force: true });
+await mkdir(dist, { recursive: true });
+await cp(join(root, 'static'), dist, { recursive: true });
+
+const assets = {};
+for (const file of ['styles.css', 'app.js', 'theme.js']) {
+  const text = await readFile(join(root, 'src', file), 'utf8');
+  assets[file] = `/${file}?v=${createHash('sha256').update(text).digest('hex').slice(0, 8)}`;
+  await writeFile(join(dist, file), text);
+}
+
+const pages = [];
+async function page(path, { title, description, body, analytics = true, index = true, attrs = '' }) {
+  const url = site.url + (path === '/' ? '' : path);
+  const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content="noindex">'}
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CU">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${site.url}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1D100E" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/afacad-flux.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${assets['styles.css']}">
+<script src="${assets['theme.js']}"></script>
+<script src="${assets['app.js']}" defer></script>
+</head>
+<body${analytics && clarity ? ` data-clarity="${clarity}" data-host="${new URL(site.url).host}"` : ''} ${attrs}>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><span class="brand-mark"></span>${site.name}</a>
+<nav aria-label="Principal"><a class="btn btn-quiet only-wide" href="/#boletin">Boletín</a>
+<a class="btn btn-icon" href="/#buscador" aria-label="Buscar una app">${icon('search')}</a>
+<button class="btn btn-icon" type="button" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro">${icon('dark_mode', 'when-light')}${icon('light_mode', 'when-dark')}</button></nav>
+</div></header>
+<main id="contenido" class="wrap">
+${body}
+</main>
+<footer class="bottom"><div class="wrap">
+<div><strong class="title">${site.name}</strong><p>Proyecto independiente. No es un sitio oficial de Apklis.</p></div>
+<nav aria-label="Legal y contacto"><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="mailto:${site.email}">Correo</a><a href="${site.telegram}" rel="noopener">Telegram</a></nav>
+</div></footer>
+${analytics && clarity ? `<aside class="consent" aria-label="Aviso de analítica" hidden><div class="wrap">
+<p>¿Nos ayudas a mejorar? Con tu permiso, Microsoft Clarity registra cómo se usa esta web. <a href="/privacidad">Más detalles</a></p>
+<div class="consent-actions"><button class="btn" type="button" data-consent="denied">Rechazar</button><button class="btn" type="button" data-consent="granted">Aceptar</button></div>
+</div></aside>` : ''}
+</body>
+</html>
+`;
+  const file = join(dist, path === '/' ? 'index.html' : `${path}.html`);
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, html);
+  if (index) pages.push(url);
+}
+
+const form = ({ app, id }) => `<form class="signup" data-signup data-clarity-mask="true" ${app ? `data-app="${app.slug}" data-name="${esc(app.name)}"` : ''} novalidate>
+<div class="fields">
+<label for="${id}">Tu correo</label>
+<div class="row"><input id="${id}" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@nauta.cu" aria-describedby="${id}-msg" required maxlength="254">
+<button class="btn btn-main" type="submit">${app ? 'Unirme a la lista' : 'Apuntarme'}</button></div>
+<p class="msg" id="${id}-msg" role="status"></p>
+<div class="trap" aria-hidden="true"><label>No rellenes este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
+${app ? '<label class="check"><input type="checkbox" name="newsletter"> Apuntarme también al boletín general.</label>' : ''}
+<p class="small">Solo guardamos tu correo y lo que elegiste. <a href="/privacidad">Privacidad</a></p>
+</div>
+<div class="done" tabindex="-1" hidden>${icon('mark_email_read')}<div><strong class="title"></strong><p></p></div></div>
+<noscript><p>Para apuntarte sin JavaScript, escribe a <a href="mailto:${site.email}">${site.email}</a>.</p></noscript>
+</form>`;
+
+const card = (app) => `<li data-card data-cat="${app.category}" data-price="${app.price ? 'pago' : 'gratis'}" data-text="${esc(fold([app.name, app.summary, app.category, ...app.does].join(' ')))}">
+<a class="card" href="/apps/${app.slug}" ${accent(app)}>
+<span class="app-icon">${icon(app.icon)}</span>
+<span class="card-text"><strong class="title">${esc(app.name)}</strong><span>${esc(app.summary)}</span></span>
+<span class="card-foot"><span class="price">${price(app)}</span><span class="status${available(app) ? ' is-live' : ''}">${status(app)}</span></span>
+</a></li>`;
+
+const free = apps.filter((a) => !a.price).length;
+const live = apps.filter(available).length;
+const chip = (group, value, label, on) => `<button class="chip" type="button" data-filter="${group}" data-value="${value}" aria-pressed="${on}">${label}</button>`;
+
+await page('/', {
+  title: `${site.name}: ${apps.length} apps Android hechas en Cuba`,
+  description: `${apps.length} apps para resolver sin internet: ${free} gratuitas y ${apps.length - free} de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
+  body: `<section class="hero">
+<div><h1>${apps.length} apps cubanas para resolver sin internet</h1>
+<p class="lead">${free} gratuitas y ${apps.length - free} de pago único en CUP. Ligeras, para teléfonos modestos.${live ? '' : ' Las estamos preparando: elige la tuya y únete a su lista de espera.'}</p></div>
+<div class="search"><label for="buscador">Encuentra lo que necesitas</label>
+<div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, entregas, medicinas…" autocomplete="off" enterkeyhint="search"></div></div>
+</section>
+<section class="filters" aria-label="Filtros">
+<div class="chips" role="group" aria-label="Categoría">${chip('cat', '', 'Todas', true)}${site.categories.map((c) => chip('cat', c, c, false)).join('')}</div>
+<div class="chips" role="group" aria-label="Precio">${chip('price', '', 'Cualquier precio', true)}${chip('price', 'gratis', `Gratis (${free})`, false)}${chip('price', 'pago', `De pago (${apps.length - free})`, false)}</div>
+</section>
+<section aria-labelledby="estante">
+<div class="shelf-head"><h2 id="estante">Todas las apps</h2><p data-count role="status">${apps.length} apps</p></div>
+<ul class="grid">${apps.map(card).join('\n')}</ul>
+<div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra o quita los filtros.</p><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div>
+</section>
+<section class="panel newsletter" id="boletin" aria-labelledby="boletin-titulo">
+<div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece. Todavía no enviamos correos.</p></div>
+${form({ id: 'correo-boletin' })}
+</section>`,
+});
+
+const list = (items, name) => `<ul class="marks marks-${name}">${items.map((t) => `<li>${icon(name)}<span>${esc(t)}</span></li>`).join('')}</ul>`;
+for (const app of apps) {
+  const related = [...apps.filter((a) => a !== app && a.category === app.category), ...apps.filter((a) => a.category !== app.category)];
+  // Empieza después de la propia app para que no salgan siempre las mismas tres.
+  const same = related.filter((a) => a.category === app.category);
+  const start = same.findIndex((a) => a.slug > app.slug);
+  const three = (same.length >= 3 ? [...same.slice(Math.max(start, 0)), ...same] : related).slice(0, 3);
+  const permissions = app.permissions?.join('. ') || 'Ninguno especial';
+  await page(`/apps/${app.slug}`, {
+    title: `${app.name}: app Android ${app.price ? `por ${app.price} CUP` : 'gratis'} | ${site.name}`,
+    description: `${app.summary} ${status(app)}${available(app) ? '' : ' en Apklis'}.`,
+    attrs: `class="app-page" ${accent(app)}`,
+    body: `<p class="crumb"><a href="/">${icon('arrow_back')}Todas las apps</a></p>
+<div class="detail"><div class="col">
+<section class="app-head"><span class="app-icon big">${icon(app.icon)}</span>
+<div><h1>${esc(app.name)}</h1><p class="lead">${esc(app.summary)}</p>
+<p class="tags"><span class="price">${price(app)}</span><span class="status${available(app) ? ' is-live' : ''}">${status(app)}</span></p></div></section>
+<div class="about">
+${available(app) ? '' : '<p class="note">Esto es lo previsto para la primera versión. Puede cambiar antes de publicarse.</p>'}
+<section class="panel"><h2>Lo que hace</h2>${list(app.does, 'check')}</section>
+<section class="panel"><h2>Lo que no hace</h2>${list(app.doesNot, 'close')}</section>
+<section class="panel"><h2>Antes de usarla</h2><p>${esc(app.warning)}</p></section>
+</div>
+</div><div class="col">
+<section class="panel action" aria-labelledby="accion">
+${available(app)
+    ? `<h2 id="accion">Ya está en Apklis</h2><p>${app.price ? 'La licencia se compra dentro de la app, una sola vez.' : 'Es gratis, sin anuncios ni compras.'}</p><a class="btn btn-main" href="${store(app)}" rel="noopener">Ver en Apklis</a>`
+    : `<h2 id="accion">Lista de espera</h2><p>Apúntate si te interesa ${esc(app.name)}. Por ahora no enviamos correos: cuando salga, lo verás en esta página.</p>${form({ app, id: 'correo' })}`}
+</section>
+<div class="side">
+<section class="panel"><h2>Datos de la app</h2>
+<dl><div><dt>Android</dt><dd>8.0 o superior</dd></div><div><dt>Internet</dt><dd>${app.price ? 'Solo para la licencia' : 'No necesita'}</dd></div><div><dt>Permisos</dt><dd>${esc(permissions)}</dd></div><div><dt>Tus datos</dt><dd>Se quedan en tu teléfono</dd></div></dl>
+<p class="links"><a href="/apps/${app.slug}/terminos">Términos</a><a href="/apps/${app.slug}/privacidad">Privacidad</a></p></section>
+<section><h2>También te puede servir</h2><ul class="related">${three.map((a) => `<li><a href="/apps/${a.slug}" ${accent(a)}><span class="app-icon">${icon(a.icon)}</span><span class="title">${esc(a.name)}</span><span class="price">${price(a)}</span></a></li>`).join('')}</ul></section>
+</div></div></div>`,
+  });
+  for (const [kind, label, doc] of [['privacidad', 'Privacidad', appPrivacy(app)], ['terminos', 'Términos de uso', appTerms(app)]]) {
+    await page(`/apps/${app.slug}/${kind}`, {
+      title: `${label} de ${app.name} | ${site.name}`,
+      description: doc.summary,
+      analytics: false,
+      attrs: `class="app-page" ${accent(app)}`,
+      body: legal({ doc, label, kind, base: `/apps/${app.slug}`, name: app.name, back: [`/apps/${app.slug}`, `Volver a ${app.name}`], mark: `<span class="app-icon">${icon(app.icon)}</span>`, draft: !available(app) }),
+    });
+  }
+}
+
+function legal({ doc, label, kind, base, name, back, mark = '', draft }) {
+  const tab = (k, text) => `<a href="${base}/${k}" ${k === kind ? 'aria-current="page"' : ''}>${text}</a>`;
+  const block = (b) => (Array.isArray(b) ? `<ul>${b.map((t) => `<li>${t}</li>`).join('')}</ul>` : `<p>${b}</p>`);
+  return `<p class="crumb"><a href="${back[0]}">${icon('arrow_back')}${esc(back[1])}</a></p>
+<div class="legal-head">${mark}<div><h1>${label} de ${esc(name)}</h1><p class="small">Actualizado el ${site.updated}${draft ? '. Se aplicará a la versión 1.0, todavía sin publicar.' : '.'}</p></div>
+<nav class="tabs" aria-label="Documentos legales">${tab('privacidad', 'Privacidad')}${tab('terminos', 'Términos')}</nav></div>
+<div class="legal"><nav class="panel toc" aria-label="Índice"><h2>Índice</h2><ol>${doc.sections.map(([t], i) => `<li><a href="#s${i + 1}">${t}</a></li>`).join('')}</ol></nav>
+<article><div class="panel summary"><h2>En pocas palabras</h2><p>${doc.summary}</p></div>
+${doc.sections.map(([t, blocks], i) => `<section id="s${i + 1}"><h2>${i + 1}. ${t}</h2>${blocks.map(block).join('')}</section>`).join('\n')}</article></div>`;
+}
+
+for (const [kind, label, doc] of [['privacidad', 'Privacidad', sitePrivacy], ['terminos', 'Términos', siteTerms]]) {
+  await page(`/${kind}`, {
+    title: `${label} | ${site.name}`, description: doc.summary, analytics: false,
+    body: legal({ doc, label, kind, base: '', name: site.name, back: ['/', 'Todas las apps'] }),
+  });
+}
+
+await page('/404', {
+  title: `Página no encontrada | ${site.name}`, description: 'Esta página no existe.', index: false, analytics: false,
+  body: `<section class="panel message">${icon('search_off')}<div><h1>Esta página no existe</h1><p class="lead">El enlace puede estar incompleto o la app cambió de dirección.</p><a class="btn btn-main" href="/">Ver todas las apps</a></div></section>`,
+});
+
+await writeFile(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
+await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
+console.log(`${pages.length} páginas en dist/`);

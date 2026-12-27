@@ -1,0 +1,130 @@
+const $ = (selector, from = document) => from.querySelector(selector);
+const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
+const memory = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, value); } catch { /* sin almacenamiento */ } },
+  remove(key) { try { localStorage.removeItem(key); } catch { /* sin almacenamiento */ } },
+};
+
+// Tema
+$('[data-theme-toggle]').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  memory.set('theme', root.dataset.theme);
+});
+
+// Buscador y filtros
+const search = $('#buscador');
+if (search) {
+  const cards = $$('[data-card]');
+  const filters = { cat: '', price: '' };
+  const fold = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const apply = () => {
+    const words = fold(search.value).split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const card of cards) {
+      const { cat, price, text } = card.dataset;
+      card.hidden = !((!filters.cat || cat === filters.cat) && (!filters.price || price === filters.price) && words.every((w) => text.includes(w)));
+      if (!card.hidden) count += 1;
+    }
+    $('[data-count]').textContent = count === 1 ? '1 app' : `${count} apps`;
+    $('[data-empty]').hidden = count > 0;
+    $('[data-query]').textContent = search.value.trim() ? ` para «${search.value.trim()}»` : '';
+    for (const chip of $$('[data-filter]')) chip.setAttribute('aria-pressed', filters[chip.dataset.filter] === chip.dataset.value);
+  };
+  search.addEventListener('input', apply);
+  for (const chip of $$('[data-filter]')) chip.addEventListener('click', () => { filters[chip.dataset.filter] = chip.dataset.value; apply(); });
+  $('[data-clear]').addEventListener('click', () => { search.value = ''; filters.cat = ''; filters.price = ''; apply(); search.focus(); });
+  apply(); // El navegador puede conservar el texto al volver atrás.
+}
+
+// Formularios de correo
+const TEXT = {
+  email: 'Escribe un correo completo, por ejemplo ana@nauta.cu.',
+  network: 'No pudimos conectar. Revisa tu conexión e inténtalo otra vez.',
+  server: 'No pudimos apuntarte ahora mismo. Inténtalo más tarde.',
+};
+for (const form of $$('[data-signup]')) {
+  const { app, name } = form.dataset;
+  const key = `aviso:${app || 'boletin'}`;
+  const button = $('button[type=submit]', form);
+  const label = button.textContent;
+  const message = $('.msg', form);
+  const input = form.elements.email;
+
+  const finish = (title, text, focus) => {
+    $('.fields', form).hidden = true;
+    const done = $('.done', form);
+    $('.title', done).textContent = title;
+    $('p', done).textContent = text;
+    done.hidden = false;
+    if (focus) done.focus();
+  };
+  const fail = (text, invalid) => {
+    message.textContent = text;
+    message.className = 'msg is-error';
+    input.toggleAttribute('aria-invalid', false);
+    if (invalid) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+    button.textContent = invalid ? label : 'Reintentar';
+  };
+
+  if (memory.get(key)) finish('Ya estás en la lista', 'Te apuntaste desde este navegador.');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { fail(TEXT.email, true); return; }
+    input.removeAttribute('aria-invalid');
+    message.className = 'msg';
+    message.textContent = 'Enviando…';
+    button.disabled = true;
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email, app, newsletter: Boolean(form.elements.newsletter?.checked), website: form.elements.website.value }),
+        signal: AbortSignal.timeout?.(20000),
+      });
+      const { code } = await response.json().catch(() => ({}));
+      if (response.ok) {
+        memory.set(key, '1');
+        finish('Ya estás en la lista', `Guardamos ${email} en ${app ? `la lista de espera de ${name}` : 'el boletín'}.`, true);
+      } else if (code === 'email') fail(TEXT.email, true);
+      else fail(TEXT.server);
+    } catch { fail(TEXT.network); } finally { button.disabled = false; }
+  });
+}
+
+// Analítica: Clarity solo se carga si la persona acepta.
+// Y solo en el dominio público: ni localhost ni las vistas previas cuentan como visitas.
+const project = location.hostname === document.body.dataset.host && document.body.dataset.clarity;
+function loadClarity() {
+  window.clarity = window.clarity || function queue(...args) { (window.clarity.q = window.clarity.q || []).push(args); };
+  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.clarity.ms/tag/${project}`;
+  document.head.append(script);
+}
+if (project) {
+  const banner = $('.consent');
+  const choice = memory.get('analitica');
+  if (choice === 'granted') loadClarity();
+  else if (choice !== 'denied') banner.hidden = false;
+  for (const option of $$('[data-consent]')) {
+    option.addEventListener('click', () => {
+      memory.set('analitica', option.dataset.consent);
+      banner.hidden = true;
+      if (option.dataset.consent === 'granted') loadClarity();
+    });
+  }
+}
+$('[data-consent-reset]')?.addEventListener('click', (event) => {
+  memory.remove('analitica');
+  for (const name of ['_clck', '_clsk']) {
+    for (const domain of ['', `;domain=${location.hostname}`, `;domain=.${location.hostname}`]) document.cookie = `${name}=;path=/;max-age=0${domain}`;
+  }
+  event.target.replaceWith('listo, te lo preguntaremos otra vez en la página principal');
+});

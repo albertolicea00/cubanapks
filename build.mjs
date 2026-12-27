@@ -61,15 +61,16 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top"><div class="wrap">
 ${brand}
-<nav aria-label="Principal"><a class="btn btn-quiet only-wide" href="/#boletin">Boletín</a>
-<a class="btn btn-icon" href="/#buscador" aria-label="Buscar una app">${icon('search')}</a></nav>
+<nav aria-label="Principal"><a class="nav-link" href="/ideas" ${path === '/ideas' ? 'aria-current="page"' : ''}>${icon('lightbulb')}Ideas</a>
+<a class="nav-link only-wide" href="/#boletin">${icon('mail')}Boletín</a>
+<a class="nav-link" href="/#buscador">${icon('search')}Buscar</a></nav>
 </div></header>
 <main id="contenido" class="wrap">
 ${body}
 </main>
 <footer class="bottom"><div class="wrap">
 <div>${brand}<p>Apps Android desde Cuba y para Cuba.</p></div>
-<nav aria-label="Legal y contacto"><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="mailto:${site.email}">Correo</a><a href="${site.telegram}" rel="noopener">Telegram</a></nav>
+<nav aria-label="Contacto y legal"><a href="mailto:${site.email}">${icon('mail')}Correo</a><a href="${site.telegram}" rel="noopener">${icon('send')}Telegram</a><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a></nav>
 </div></footer>
 ${analytics && clarity ? `<aside class="consent" aria-label="Aviso de analítica" hidden><div class="wrap">
 <p>¿Nos ayudas a mejorar? Con tu permiso, Microsoft Clarity registra cómo se usa esta web. <a href="/privacidad">Más detalles</a></p>
@@ -118,7 +119,7 @@ await page('/', {
 <div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, entregas, medicinas…" autocomplete="off" enterkeyhint="search"></div></div>
 </section>
 <section aria-labelledby="estante">
-<div class="shelf-head"><h2 id="estante">Todas las apps</h2><p data-count role="status">${apps.length} apps</p></div>
+<div class="only-reader"><h2 id="estante">Todas las apps</h2><p data-count role="status">${apps.length} apps</p></div>
 <ul class="grid">${apps.map(card).join('\n')}</ul>
 <div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra.</p><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div>
 </section>
@@ -192,6 +193,21 @@ for (const [kind, label, doc] of [['privacidad', 'Privacidad', sitePrivacy], ['t
     body: legal({ doc, label, kind, base: '', name: site.name, back: ['/', 'Todas las apps'] }),
   });
 }
+
+await page('/ideas', {
+  title: `Propón una idea de app | ${site.name}`,
+  description: 'Cuéntanos qué app te hace falta o qué mejorarías de las que hay.',
+  body: `<section class="ideas"><div><h1>¿Qué app te hace falta?</h1>
+<p class="lead">Cuéntanos tu idea o qué cambiarías de una app. Si resuelve algo del día a día en Cuba, mejor.</p></div>
+<form class="panel" data-idea data-clarity-mask="true" novalidate>
+<label for="idea">Tu idea</label>
+<textarea id="idea" name="idea" rows="6" maxlength="1000" placeholder="Una app para…" aria-describedby="idea-msg"></textarea>
+<p class="msg" id="idea-msg" role="status"></p>
+<div class="idea-actions"><a class="btn btn-main" href="${site.telegram}" data-send="telegram" target="_blank" rel="noopener">${icon('send')}Enviar por Telegram</a>
+<a class="btn" href="mailto:${site.email}" data-send="mail">${icon('mail')}Enviar por correo</a></div>
+<p class="small">Se abre Telegram o tu correo con el mensaje escrito y lo envías tú. Esta web no guarda lo que escribes. <a href="/privacidad">Privacidad</a></p>
+</form></section>`,
+});
 
 await page('/404', {
   title: `Página no encontrada | ${site.name}`, description: 'Esta página no existe.', index: false, analytics: false,

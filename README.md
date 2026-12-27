@@ -20,6 +20,8 @@ npm run build   # genera dist/
 - En Vercel, añade en Firewall un límite de peticiones para `/api/subscribe`.
 - Clarity solo se carga en el dominio de `data/site.mjs`, si la persona acepta y fuera de los documentos legales. En localhost no aparece ni el aviso.
 
+`/ideas` no usa servidor: abre Telegram o el correo de `data/site.mjs` con la idea ya escrita.
+
 ## Cambiar contenido
 
 - `data/apps.json`: textos, precio, permisos y avisos de cada app. Al publicar una en Apklis, cambia `"status": "soon"` por `"available"`: la página mostrará el enlace a Apklis en lugar de la lista de espera.

@@ -85,6 +85,31 @@ for (const form of $$('[data-signup]')) {
   });
 }
 
+// Ideas: la web no recibe nada, solo abre Telegram o el correo con el texto escrito.
+const idea = $('[data-idea]');
+if (idea) {
+  const input = idea.elements.idea;
+  const message = $('.msg', idea);
+  idea.addEventListener('submit', (event) => event.preventDefault());
+  input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); message.textContent = ''; message.className = 'msg'; });
+  for (const link of $$('[data-send]', idea)) {
+    const base = link.getAttribute('href');
+    link.addEventListener('click', (event) => {
+      const text = input.value.trim();
+      if (!text) {
+        event.preventDefault();
+        input.setAttribute('aria-invalid', 'true');
+        message.textContent = 'Escribe tu idea antes de enviarla.';
+        message.className = 'msg is-error';
+        input.focus();
+        return;
+      }
+      const body = encodeURIComponent(text);
+      link.href = link.dataset.send === 'mail' ? `${base}?subject=${encodeURIComponent('Idea para CubanApks')}&body=${body}` : `${base}?text=${encodeURIComponent('Idea para CubanApks: ')}${body}`;
+    });
+  }
+}
+
 // Analítica: Clarity solo se carga si la persona acepta.
 // Y solo en el dominio público: ni localhost ni las vistas previas cuentan como visitas.
 const project = location.hostname === document.body.dataset.host && document.body.dataset.clarity;

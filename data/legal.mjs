@@ -106,6 +106,7 @@ export const sitePrivacy = {
       'Por ahora no enviamos correos. Si empezamos, serán solo sobre las apps o el boletín que elegiste. No vendemos tu correo.',
       'El servicio que guarda las listas es <a href="https://www.brevo.com/legal/privacypolicy/" rel="noopener">Brevo</a>. Puede procesar datos fuera de Cuba.',
     ]],
+    ['Tus ideas', ['La página de ideas no guarda ni envía lo que escribes: abre Telegram o tu correo con el texto preparado. Si lo envías, recibimos el mensaje y tu usuario de Telegram o tu dirección, como en cualquier otro mensaje.']],
     ['Cómo darte de baja', [`Pídelo y borraremos tu correo. ${contact}`]],
     ['Analítica opcional', [
       'Si pulsas «Aceptar», cargamos Microsoft Clarity. Registra clics, desplazamientos, páginas vistas y datos del dispositivo, y puede reproducir cómo se usó una página. Nos ayuda a encontrar lo que no se entiende.',

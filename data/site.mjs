@@ -7,5 +7,4 @@ export default {
   updated: '27 de diciembre de 2026',
   // ID del proyecto de Clarity. No es secreto.
   clarity: 'zzcw9c8g4h',
-  categories: ['Negocio', 'Dinero', 'Hogar', 'Salud', 'Estudio', 'Cultura', 'Herramientas', 'Juegos'],
 };

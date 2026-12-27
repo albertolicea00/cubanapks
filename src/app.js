@@ -6,28 +6,24 @@ const memory = {
   remove(key) { try { localStorage.removeItem(key); } catch { /* sin almacenamiento */ } },
 };
 
-// Buscador y filtros
+// Buscador
 const search = $('#buscador');
 if (search) {
   const cards = $$('[data-card]');
-  const filters = { cat: '', price: '' };
   const fold = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const apply = () => {
     const words = fold(search.value).split(/\s+/).filter(Boolean);
     let count = 0;
     for (const card of cards) {
-      const { cat, price, text } = card.dataset;
-      card.hidden = !((!filters.cat || cat === filters.cat) && (!filters.price || price === filters.price) && words.every((w) => text.includes(w)));
+      card.hidden = !words.every((w) => card.dataset.text.includes(w));
       if (!card.hidden) count += 1;
     }
     $('[data-count]').textContent = count === 1 ? '1 app' : `${count} apps`;
     $('[data-empty]').hidden = count > 0;
     $('[data-query]').textContent = search.value.trim() ? ` para «${search.value.trim()}»` : '';
-    for (const chip of $$('[data-filter]')) chip.setAttribute('aria-pressed', filters[chip.dataset.filter] === chip.dataset.value);
   };
   search.addEventListener('input', apply);
-  for (const chip of $$('[data-filter]')) chip.addEventListener('click', () => { filters[chip.dataset.filter] = chip.dataset.value; apply(); });
-  $('[data-clear]').addEventListener('click', () => { search.value = ''; filters.cat = ''; filters.price = ''; apply(); search.focus(); });
+  $('[data-clear]').addEventListener('click', () => { search.value = ''; apply(); search.focus(); });
   apply(); // El navegador puede conservar el texto al volver atrás.
 }
 

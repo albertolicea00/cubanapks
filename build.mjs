@@ -31,6 +31,7 @@ for (const file of ['styles.css', 'app.js']) {
   await writeFile(join(dist, file), text);
 }
 
+const brand = `<a class="brand" href="/"><img class="brand-mark" src="/bandera.svg" alt="" width="48" height="24"><span class="brand-name">${site.name} <small>by <b>@${site.owner}</b></small></span></a>`;
 const pages = [];
 async function page(path, { title, description, body, analytics = true, index = true, attrs = '' }) {
   const url = site.url + (path === '/' ? '' : path);
@@ -59,7 +60,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <body${analytics && clarity ? ` data-clarity="${clarity}" data-host="${new URL(site.url).host}"` : ''} ${attrs}>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><span class="brand-mark"></span>${site.name}</a>
+${brand}
 <nav aria-label="Principal"><a class="btn btn-quiet only-wide" href="/#boletin">Boletín</a>
 <a class="btn btn-icon" href="/#buscador" aria-label="Buscar una app">${icon('search')}</a></nav>
 </div></header>
@@ -67,7 +68,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 ${body}
 </main>
 <footer class="bottom"><div class="wrap">
-<div><strong class="title">${site.name}</strong><p>Proyecto independiente. No es un sitio oficial de Apklis.</p></div>
+<div>${brand}<p>Proyecto independiente. No es un sitio oficial de Apklis.</p></div>
 <nav aria-label="Legal y contacto"><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="mailto:${site.email}">Correo</a><a href="${site.telegram}" rel="noopener">Telegram</a></nav>
 </div></footer>
 ${analytics && clarity ? `<aside class="consent" aria-label="Aviso de analítica" hidden><div class="wrap">
@@ -97,35 +98,29 @@ ${app ? '<label class="check"><input type="checkbox" name="newsletter"> Apuntarm
 <noscript><p>Para apuntarte sin JavaScript, escribe a <a href="mailto:${site.email}">${site.email}</a>.</p></noscript>
 </form>`;
 
-const card = (app) => `<li data-card data-cat="${app.category}" data-price="${app.price ? 'pago' : 'gratis'}" data-text="${esc(fold([app.name, app.summary, app.category, ...app.does].join(' ')))}">
+const card = (app) => `<li data-card data-text="${esc(fold([app.name, app.summary, app.category, ...app.does].join(' ')))}">
 <a class="card" href="/apps/${app.slug}" ${accent(app)}>
 <span class="app-icon">${icon(app.icon)}</span>
 <span class="card-text"><strong class="title">${esc(app.name)}</strong><span>${esc(app.summary)}</span></span>
 <span class="card-foot"><span class="price">${price(app)}</span><span class="status${available(app) ? ' is-live' : ''}">${status(app)}</span></span>
 </a></li>`;
 
-const free = apps.filter((a) => !a.price).length;
-const many = `+${apps.length - 1}`; // Reclamo de portada: «+103 apps».
+const many = `+100`;
 const live = apps.filter(available).length;
-const chip = (group, value, label, on) => `<button class="chip" type="button" data-filter="${group}" data-value="${value}" aria-pressed="${on}">${label}</button>`;
 
 await page('/', {
   title: `${site.name}: ${many} apps Android hechas en Cuba`,
-  description: `${many} apps para resolver y jugar, casi todas sin internet: ${free} gratuitas y ${apps.length - free} de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
+  description: `${many} apps para resolver y jugar, casi todas sin internet. Gratis o de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
   body: `<section class="hero">
 <div><h1>${many} apps cubanas para resolver y jugar</h1>
-<p class="lead">${free} gratuitas y ${apps.length - free} de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? '' : ' Las estamos preparando: elige la tuya y únete a su lista de espera.'}</p></div>
+<p class="lead">Gratis o de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? '' : ' Las estamos preparando: elige la tuya y únete a su lista de espera.'}</p></div>
 <div class="search"><label for="buscador">Encuentra lo que necesitas</label>
 <div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, entregas, medicinas…" autocomplete="off" enterkeyhint="search"></div></div>
-</section>
-<section class="filters" aria-label="Filtros">
-<div class="chips" role="group" aria-label="Categoría">${chip('cat', '', 'Todas', true)}${site.categories.map((c) => chip('cat', c, c, false)).join('')}</div>
-<div class="chips" role="group" aria-label="Precio">${chip('price', '', 'Cualquier precio', true)}${chip('price', 'gratis', `Gratis (${free})`, false)}${chip('price', 'pago', `De pago (${apps.length - free})`, false)}</div>
 </section>
 <section aria-labelledby="estante">
 <div class="shelf-head"><h2 id="estante">Todas las apps</h2><p data-count role="status">${apps.length} apps</p></div>
 <ul class="grid">${apps.map(card).join('\n')}</ul>
-<div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra o quita los filtros.</p><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div>
+<div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra.</p><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div>
 </section>
 <section class="panel newsletter" id="boletin" aria-labelledby="boletin-titulo">
 <div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece. Todavía no enviamos correos.</p></div>

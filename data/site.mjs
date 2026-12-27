@@ -4,8 +4,8 @@ export default {
   email: 'albertolicea00@mail.com',
   telegram: 'https://t.me/albertolicea00',
   owner: 'albertolicea00',
-  updated: '26 de diciembre de 2026',
+  updated: '27 de diciembre de 2026',
   // ID del proyecto de Clarity. No es secreto.
   clarity: 'zzcw9c8g4h',
-  categories: ['Negocio', 'Dinero', 'Hogar', 'Salud', 'Estudio', 'Cultura', 'Herramientas'],
+  categories: ['Negocio', 'Dinero', 'Hogar', 'Salud', 'Estudio', 'Cultura', 'Herramientas', 'Juegos'],
 };

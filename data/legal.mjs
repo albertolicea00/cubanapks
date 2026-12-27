@@ -9,36 +9,50 @@ const NOTES = {
   tarjetas: ['Números de tarjeta', 'Los números se guardan cifrados con una clave protegida por Android y no los recibimos. La app nunca pide PIN, CVV, contraseñas ni coordenadas: si alguien te los pide en nuestro nombre, es un engaño. Al copiar un número pasa por el portapapeles del teléfono, y al mostrar un QR cualquiera que lo escanee puede leerlo. Guarda tarjetas de otras personas solo con su permiso.'],
   menores: ['Uso por niños', 'La app no pide nombre real, correo, edad ni ubicación. Usa un apodo que no identifique al niño. La lista de espera de esta web es para personas adultas.'],
   clientas: ['Fotos y datos de clientas', 'Las fotos, preferencias y alergias declaradas se quedan en el teléfono y no las recibimos. Pide permiso antes de guardarlas o compartirlas. La app permite borrar todos los datos de una clienta.'],
+  grabaciones: ['Voces y fotos de otras personas', 'Las grabaciones y fotos se quedan en el teléfono y no las recibimos. Pide permiso a cada persona antes de grabarla o fotografiarla, y también antes de compartir el archivo. Si es menor de edad, pídelo a su madre, padre o tutor.'],
+  bebe: ['Datos del bebé', 'Los datos de salud de un bebé son delicados. Se guardan cifrados en el teléfono y no los recibimos. Protege el teléfono con PIN, huella o rostro y revisa a quién envías el informe.'],
+  alumnos: ['Datos de alumnos', 'Muchos alumnos son menores de edad. Guarda solo el nombre y el contacto que necesites, con permiso de la familia, y bórralos cuando terminen las clases. Se quedan en el teléfono y no los recibimos.'],
   religion: ['Creencias', 'La app no pregunta por tu religión. Los versículos que marques como favoritos se quedan en el teléfono y no los recibimos.'],
+};
+
+// Con función en línea, parte de lo anotado sí puede salir del teléfono.
+const note = (app) => {
+  const [title, text] = NOTES[app.privacyNote];
+  return [title, [app.online ? text.replace('Nosotros no lo recibimos.', `Solo sale del teléfono lo que uses para ${app.online.purpose}.`) : text]];
 };
 
 const updates = 'Si cambia algo importante, actualizaremos esta página y su fecha antes de publicar la versión de la app que lo incluya.';
 
 export function appPrivacy(app) {
   const paid = app.price > 0;
-  const permissions = [...(app.permissions || []), ...(paid ? ['Internet, para comprar o comprobar la licencia'] : [])];
+  const permissions = [...(app.permissions || []), ...(app.online ? [`Internet, para ${app.online.purpose}`] : []), ...(paid ? ['Internet, para comprar o comprobar la licencia'] : [])];
   return {
-    summary: `${app.name} guarda tus datos en tu teléfono. No tiene cuentas, publicidad ni analítica, y nosotros no recibimos lo que escribes.${paid ? ' Solo usa internet para la licencia de Apklis.' : ''}`,
+    summary: `${app.name} guarda tus datos en tu teléfono. No tiene cuentas, publicidad ni analítica${app.online ? `. Solo envía datos por internet si decides ${app.online.purpose}` : ', y nosotros no recibimos lo que escribes'}.${paid ? (app.online ? ' También usa internet para la licencia de Apklis.' : ' Solo usa internet para la licencia de Apklis.') : ''}`,
     sections: [
       ['Qué datos guarda la app', [
         `Guarda en el espacio privado de la app ${app.stores}. Los usa solo para que la app funcione.`,
-        'No crea una cuenta, no tiene servidor propio y no incluye publicidad ni herramientas de seguimiento.',
+        `No crea una cuenta${app.online ? '' : ', no tiene servidor propio'} y no incluye publicidad ni herramientas de seguimiento.`,
       ]],
       ['Permisos', permissions.length
         ? ['La versión 1.0 prevé pedir solo lo siguiente:', permissions]
         : ['La versión 1.0 no prevé pedir permisos especiales ni acceso a internet.']],
       ['Cuándo salen datos del teléfono', [
+        ...(app.online ? [`Si decides ${app.online.purpose}, sale del teléfono lo que se explica en «${app.online.label}».`] : []),
         app.exports
           ? `Solo cuando tú lo pides. Puedes compartir o guardar ${app.exports}. La aplicación o carpeta que elijas gestionará esa copia, y puede sincronizarla con la nube.`
-          : 'La app no envía tus datos a ninguna parte. Si copias o compartes algo, lo gestiona la aplicación que elijas.',
+          : `${app.online ? 'El resto se queda en el teléfono' : 'La app no envía tus datos a ninguna parte'}. Si copias o compartes algo, lo gestiona la aplicación que elijas.`,
         'La copia de seguridad automática de Android está desactivada para esta app.',
       ]],
+      ...(app.online ? [[app.online.label, [
+        `Es una función opcional para ${app.online.purpose}. Envía ${app.online.sends}. Lo demás se queda en el teléfono.`,
+        'Está en preparación y todavía no funciona ningún servidor. Antes de publicarla diremos aquí qué servicio la aloja, cuánto tiempo guarda los datos y cómo borrarlos.',
+      ]]] : []),
       ...(paid ? [['Licencia de Apklis', [
         'Para comprar o comprobar la licencia, la app usa la librería oficial de Apklis. Esa librería lee de la aplicación Apklis los datos de tu sesión, como el usuario, el identificador del dispositivo y la credencial de acceso, y consulta los servidores de Apklis.',
         `El pago se completa en Transfermóvil. ${app.name} no ve ni guarda tus datos bancarios, y lo que anotas en la app no forma parte de esa consulta. El tratamiento que hacen Apklis y Transfermóvil depende de sus propias condiciones.`,
         'Mientras esperas la confirmación del pago puede aparecer una notificación. En el teléfono se guardan solo el resultado de la comprobación y sus fechas.',
       ]]] : []),
-      ...(app.privacyNote ? [[NOTES[app.privacyNote][0], [NOTES[app.privacyNote][1]]]] : []),
+      ...(app.privacyNote ? [note(app)] : []),
       ['Cómo borrar tus datos', [
         'Puedes borrar registros dentro de la app. Para eliminarlo todo, borra el almacenamiento de la app en los ajustes de Android o desinstálala. No podemos recuperar esos datos.',
         ...(app.exports ? ['Los archivos y mensajes que hayas compartido seguirán donde los enviaste hasta que los borres allí.'] : []),
@@ -54,22 +68,25 @@ export function appPrivacy(app) {
 export function appTerms(app) {
   const paid = app.price > 0;
   return {
-    summary: paid
+    summary: app.freeFor
+      ? `${app.name} es gratis para ${app.freeFor} y tiene una licencia de pago único para ${app.paidFor}. Tus datos son tuyos y conviene que revises los resultados antes de tomar decisiones.`
+      : paid
       ? `${app.name} se paga una sola vez en Apklis. Funciona en tu teléfono, tus datos son tuyos y conviene que revises los resultados antes de tomar decisiones.`
       : `${app.name} es gratis, sin anuncios ni compras. Úsala libremente para ti y revisa los datos importantes antes de confiar en ellos.`,
     sections: [
       ['Qué es la app', [`${app.summary} Estos términos se aplican a la versión 1.0 para Android 8.0 o superior.`, 'Lo que hace:', app.does, 'Lo que no hace:', app.doesNot]],
       paid
         ? ['Precio y licencia', [
-          `El precio previsto es de ${app.price} CUP en un pago único, sin suscripción. El precio válido es el que muestre Apklis al comprar.`,
+          `${app.freeFor ? `La app es gratis para ${app.freeFor}. Para ${app.paidFor}, el` : 'El'} precio previsto es de ${app.price} CUP en un pago único, sin suscripción. El precio válido es el que muestre Apklis al comprar.`,
           'La compra se hace en Apklis y se paga con Transfermóvil. La licencia queda asociada a tu cuenta de Apklis y necesitas internet para activarla o comprobarla.',
           'Si pagaste y la app no reconoce la licencia, no vuelvas a pagar. Escríbenos con la fecha de la compra y tu usuario de Apklis, nunca con contraseñas ni datos de tarjeta. Las devoluciones dependen también de las reglas de Apklis.',
         ]]
         : ['Precio', ['La app es gratuita. No tiene anuncios, compras ni suscripciones.']],
+      ...(app.online ? [['Función en línea', [`${app.online.label}: sirve para ${app.online.purpose} y necesita internet. Está en preparación, puede llegar después de la primera versión y puede interrumpirse. El resto de la app no depende de ella.`]]] : []),
       ['Uso permitido', ['Puedes usar la app para fines personales o de trabajo. No puedes revenderla, publicarla con otro nombre ni modificarla para saltarte la licencia o engañar a otras personas. Las licencias de software libre de sus componentes conservan sus propias condiciones.']],
       ['Lo que debes tener en cuenta', [app.warning]],
       ['Tus datos y copias', [
-        'Lo que escribes es tuyo y se guarda en tu teléfono. Si lo pierdes, borras la app o se daña, no podemos recuperarlo.',
+        'Lo que escribes es tuyo y se guarda en tu teléfono. Si pierdes el teléfono, borras la app o se daña, no podemos recuperarlo.',
         ...(app.exports && /copia/.test(app.exports) ? ['Haz copias con frecuencia y guárdalas en un lugar seguro.'] : []),
         `Lee también la <a href="/apps/${app.slug}/privacidad">privacidad de ${app.name}</a>.`,
       ]],

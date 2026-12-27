@@ -8,13 +8,20 @@ const apps = JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.ur
 const files = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'));
 const read = (f) => readFileSync(dist + f, 'utf8');
 
-test('hay 60 apps y cada una tiene página, términos y privacidad', () => {
-  assert.equal(apps.length, 60);
-  assert.equal(new Set(apps.map((a) => a.package)).size, 60);
+test('hay 104 apps y cada una tiene página, términos y privacidad', () => {
+  assert.equal(apps.length, 104);
+  assert.equal(new Set(apps.map((a) => a.package)).size, 104);
   const home = read('index.html');
   for (const { slug } of apps) {
     assert.ok(home.includes(`href="/apps/${slug}"`), slug);
     for (const f of [`apps/${slug}.html`, `apps/${slug}/terminos.html`, `apps/${slug}/privacidad.html`]) assert.ok(existsSync(dist + f), f);
+  }
+});
+
+test('las apps con función en línea no prometen que nada sale del teléfono', () => {
+  for (const { slug, online } of apps) {
+    const page = read(`apps/${slug}/privacidad.html`);
+    assert.equal(/no recibimos lo que escribes|no tiene servidor propio|no envía tus datos a ninguna parte/.test(page), !online, slug);
   }
 });
 

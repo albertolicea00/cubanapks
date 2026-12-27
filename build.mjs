@@ -13,7 +13,8 @@ const { clarity } = site;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`;
-const price = (app) => (app.price ? `${app.price} CUP` : 'Gratis');
+const price = (app) => (app.freeFor ? `Gratis o ${app.price} CUP` : app.price ? `${app.price} CUP` : 'Gratis');
+const internet = (app) => [app.online && `Opcional, para ${app.online.purpose}`, app.price && (app.online ? 'también para la licencia' : 'Solo para la licencia')].filter(Boolean).join('; ') || 'No necesita';
 const available = (app) => app.status === 'available';
 const status = (app) => (available(app) ? 'Disponible en Apklis' : 'Próximamente');
 const accent = (app) => `style="--accent:${app.accent}"`;
@@ -104,16 +105,16 @@ const card = (app) => `<li data-card data-cat="${app.category}" data-price="${ap
 </a></li>`;
 
 const free = apps.filter((a) => !a.price).length;
-const many = `+${apps.length - 1}`; // Reclamo de portada: «+59 apps».
+const many = `+${apps.length - 1}`; // Reclamo de portada: «+103 apps».
 const live = apps.filter(available).length;
 const chip = (group, value, label, on) => `<button class="chip" type="button" data-filter="${group}" data-value="${value}" aria-pressed="${on}">${label}</button>`;
 
 await page('/', {
   title: `${site.name}: ${many} apps Android hechas en Cuba`,
-  description: `${many} apps para resolver sin internet: ${free} gratuitas y ${apps.length - free} de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
+  description: `${many} apps para resolver y jugar, casi todas sin internet: ${free} gratuitas y ${apps.length - free} de pago único en CUP. Busca la tuya y únete a su lista de espera.`,
   body: `<section class="hero">
-<div><h1>${many} apps cubanas para resolver sin internet</h1>
-<p class="lead">${free} gratuitas y ${apps.length - free} de pago único en CUP. Ligeras, para teléfonos modestos.${live ? '' : ' Las estamos preparando: elige la tuya y únete a su lista de espera.'}</p></div>
+<div><h1>${many} apps cubanas para resolver y jugar</h1>
+<p class="lead">${free} gratuitas y ${apps.length - free} de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? '' : ' Las estamos preparando: elige la tuya y únete a su lista de espera.'}</p></div>
 <div class="search"><label for="buscador">Encuentra lo que necesitas</label>
 <div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, entregas, medicinas…" autocomplete="off" enterkeyhint="search"></div></div>
 </section>
@@ -141,7 +142,7 @@ for (const app of apps) {
   const three = (same.length >= 3 ? [...same.slice(Math.max(start, 0)), ...same] : related).slice(0, 3);
   const permissions = app.permissions?.join('. ') || 'Ninguno especial';
   await page(`/apps/${app.slug}`, {
-    title: `${app.name}: app Android ${app.price ? `por ${app.price} CUP` : 'gratis'} | ${site.name}`,
+    title: `${app.name}: app Android ${app.freeFor ? `gratis o por ${app.price} CUP` : app.price ? `por ${app.price} CUP` : 'gratis'} | ${site.name}`,
     description: `${app.summary} ${status(app)}${available(app) ? '' : ' en Apklis'}.`,
     attrs: `class="app-page" ${accent(app)}`,
     body: `<p class="crumb"><a href="/">${icon('arrow_back')}Todas las apps</a></p>
@@ -158,12 +159,12 @@ ${available(app) ? '' : '<p class="note">Esto es lo previsto para la primera ver
 </div><div class="col">
 <section class="panel action" aria-labelledby="accion">
 ${available(app)
-    ? `<h2 id="accion">Ya está en Apklis</h2><p>${app.price ? 'La licencia se compra dentro de la app, una sola vez.' : 'Es gratis, sin anuncios ni compras.'}</p><a class="btn btn-main" href="${store(app)}" rel="noopener">Ver en Apklis</a>`
+    ? `<h2 id="accion">Ya está en Apklis</h2><p>${app.freeFor ? `Es gratis para ${app.freeFor}. La licencia para ${app.paidFor} se compra dentro de la app, una sola vez.` : app.price ? 'La licencia se compra dentro de la app, una sola vez.' : 'Es gratis, sin anuncios ni compras.'}</p><a class="btn btn-main" href="${store(app)}" rel="noopener">Ver en Apklis</a>`
     : `<h2 id="accion">Lista de espera</h2><p>Apúntate si te interesa ${esc(app.name)}. Por ahora no enviamos correos: cuando salga, lo verás en esta página.</p>${form({ app, id: 'correo' })}`}
 </section>
 <div class="side">
 <section class="panel"><h2>Datos de la app</h2>
-<dl><div><dt>Android</dt><dd>8.0 o superior</dd></div><div><dt>Internet</dt><dd>${app.price ? 'Solo para la licencia' : 'No necesita'}</dd></div><div><dt>Permisos</dt><dd>${esc(permissions)}</dd></div><div><dt>Tus datos</dt><dd>Se quedan en tu teléfono</dd></div></dl>
+<dl><div><dt>Android</dt><dd>8.0 o superior</dd></div><div><dt>Internet</dt><dd>${esc(internet(app))}</dd></div><div><dt>Permisos</dt><dd>${esc(permissions)}</dd></div><div><dt>Tus datos</dt><dd>${app.online ? 'En tu teléfono, salvo lo que uses en línea' : 'Se quedan en tu teléfono'}</dd></div></dl>
 <p class="links"><a href="/apps/${app.slug}/terminos">Términos</a><a href="/apps/${app.slug}/privacidad">Privacidad</a></p></section>
 <section><h2>También te puede servir</h2><ul class="related">${three.map((a) => `<li><a href="/apps/${a.slug}" ${accent(a)}><span class="app-icon">${icon(a.icon)}</span><span class="title">${esc(a.name)}</span><span class="price">${price(a)}</span></a></li>`).join('')}</ul></section>
 </div></div></div>`,

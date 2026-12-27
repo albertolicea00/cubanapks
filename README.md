@@ -1,6 +1,6 @@
 # CubanApks
 
-Web de las 60 apps: https://cubanapks.vercel.app
+Web de las 104 apps: https://cubanapks.vercel.app
 
 Página principal con buscador y filtros, y por cada app una página propia, términos y privacidad. Son páginas estáticas, sin dependencias que instalar. La única función de servidor es `api/subscribe.js`, que apunta correos en Brevo.
 
@@ -23,8 +23,9 @@ npm run build   # genera dist/
 ## Cambiar contenido
 
 - `data/apps.json`: textos, precio, permisos y avisos de cada app. Al publicar una en Apklis, cambia `"status": "soon"` por `"available"`: la página mostrará el enlace a Apklis en lugar de la lista de espera.
+- Campos opcionales de `data/apps.json`: `online` describe una función que usa internet (para qué sirve, cómo se llama y qué envía), y `freeFor` y `paidFor` separan la parte gratis de la de pago, como en Elvira. Los textos legales se adaptan solos. Ningún servidor de esas funciones existe todavía: antes de publicar una, completa su privacidad.
 - `data/legal.mjs`: términos y privacidad. Si cambia el texto, actualiza la fecha en `data/site.mjs`.
 - `data/site.mjs`: dominio, contacto y proyecto de Clarity.
-- `static/og.png`: imagen para redes. Tiene escrito el número de apps.
+- `static/og.png`: imagen para redes. Tiene escrito el número de apps y cuántas son gratis, así que hay que rehacerla si cambian.
 
 Fuentes: Afacad Flux y Commissioner (SIL OFL 1.1). Iconos: Material Symbols (Apache 2.0).

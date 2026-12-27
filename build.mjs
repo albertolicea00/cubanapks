@@ -31,7 +31,7 @@ for (const file of ['styles.css', 'app.js']) {
   await writeFile(join(dist, file), text);
 }
 
-const brand = `<a class="brand" href="/"><img class="brand-mark" src="/bandera.svg" alt="" width="48" height="24"><span class="brand-name">${site.name} <small>by <b>@${site.owner}</b></small></span></a>`;
+const brand = `<a class="brand" href="/"><span class="brand-name">${site.name} <small>by <b>@${site.owner}</b></small></span></a>`;
 const pages = [];
 async function page(path, { title, description, body, analytics = true, index = true, attrs = '' }) {
   const url = site.url + (path === '/' ? '' : path);
@@ -62,13 +62,17 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <header class="top"><div class="wrap">
 ${brand}
 <nav aria-label="Principal"><a class="nav-link" href="/ideas" ${path === '/ideas' ? 'aria-current="page"' : ''}>${icon('lightbulb')}Ideas</a>
-<a class="nav-link only-wide" href="/#boletin">${icon('mail')}Boletín</a>
+<a class="nav-link only-wide" href="#boletin">${icon('mail')}Boletín</a>
 <a class="nav-link" href="/#buscador">${icon('search')}Buscar</a></nav>
 </div></header>
 <main id="contenido" class="wrap">
 ${body}
 </main>
-<footer class="bottom"><div class="wrap">
+<footer class="bottom"><section class="wrap newsletter" id="boletin" aria-labelledby="boletin-titulo">
+<div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece. Todavía no enviamos correos.</p></div>
+${form({ id: 'correo-boletin' })}
+</section>
+<div class="wrap foot">
 <div>${brand}<p>Apps Android desde Cuba y para Cuba.</p></div>
 <nav aria-label="Contacto y legal"><a href="mailto:${site.email}">${icon('mail')}Correo</a><a href="${site.telegram}" rel="noopener">${icon('send')}Telegram</a><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a></nav>
 </div></footer>
@@ -87,13 +91,12 @@ ${analytics && clarity ? `<aside class="consent" aria-label="Aviso de analítica
 
 const form = ({ app, id }) => `<form class="signup" data-signup data-clarity-mask="true" ${app ? `data-app="${app.slug}" data-name="${esc(app.name)}"` : ''} novalidate>
 <div class="fields">
-<label for="${id}">Tu correo</label>
+<label ${app ? '' : 'class="only-reader" '}for="${id}">Tu correo</label>
 <div class="row"><input id="${id}" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@nauta.cu" aria-describedby="${id}-msg" required maxlength="254">
 <button class="btn btn-main" type="submit">${app ? 'Unirme a la lista' : 'Apuntarme'}</button></div>
 <p class="msg" id="${id}-msg" role="status"></p>
 <div class="trap" aria-hidden="true"><label>No rellenes este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
 ${app ? '<label class="check"><input type="checkbox" name="newsletter"> Apuntarme también al boletín general.</label>' : ''}
-<p class="small">Solo guardamos tu correo y lo que elegiste. <a href="/privacidad">Privacidad</a></p>
 </div>
 <div class="done" tabindex="-1" hidden>${icon('mark_email_read')}<div><strong class="title"></strong><p></p></div></div>
 <noscript><p>Para apuntarte sin JavaScript, escribe a <a href="mailto:${site.email}">${site.email}</a>.</p></noscript>
@@ -123,10 +126,6 @@ await page('/', {
 <div class="only-reader"><h2 id="estante">Todas las apps</h2><p data-count role="status">${apps.length} apps</p></div>
 <ul class="grid">${apps.map(card).join('\n')}</ul>
 <div class="empty panel" data-empty hidden>${icon('search_off')}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra u otra categoría.</p><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div>
-</section>
-<section class="panel newsletter" id="boletin" aria-labelledby="boletin-titulo">
-<div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece. Todavía no enviamos correos.</p></div>
-${form({ id: 'correo-boletin' })}
 </section>`,
 });
 

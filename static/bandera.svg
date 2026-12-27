@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60"><!-- Bandera de Cuba, proporción 1:2 -->
-<clipPath id="c"><rect width="120" height="60" rx="0"/></clipPath>
-<g clip-path="url(#c)"><path fill="#fff" d="M0 0h120v60H0z"/>
-<path fill="#002A8F" d="M0 0h120v12H0zM0 24h120v12H0zM0 48h120v12H0z"/>
-<path fill="#CB1515" d="M0 0L51.96 30L0 60z"/>
-<polygon fill="#fff" points="17.32,20.00 19.57,26.91 26.83,26.91 20.95,31.18 23.20,38.09 17.32,33.82 11.44,38.09 13.69,31.18 7.81,26.91 15.08,26.91"/></g>
-</svg>

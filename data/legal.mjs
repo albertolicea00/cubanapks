@@ -95,7 +95,7 @@ export const sitePrivacy = {
       'Pedimos a Clarity que oculte los formularios, y no lo cargamos en los documentos legales. Clarity usa cookies como _clck y _clsk. Microsoft trata esos datos según su <a href="https://privacy.microsoft.com/es-es/privacystatement" rel="noopener">declaración de privacidad</a>.',
       'Si pulsas «Rechazar», no se carga. Puedes cambiar de idea cuando quieras: <button type="button" class="link" data-consent-reset>cambiar mi elección</button>.',
     ]],
-    ['Lo que se guarda en tu navegador', ['Recordamos el tema claro u oscuro, tu elección sobre la analítica y las apps a cuya lista ya te apuntaste. Puedes borrarlo desde los ajustes del navegador.']],
+    ['Lo que se guarda en tu navegador', ['Recordamos tu elección sobre la analítica y las apps a cuya lista ya te apuntaste. Puedes borrarlo desde los ajustes del navegador.']],
     ['Alojamiento', ['La web está alojada en <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel</a>, que puede registrar datos técnicos como la dirección IP para servir las páginas y protegerlas.']],
     ['Privacidad de cada app', ['Cada app tiene su propio documento, enlazado en su página.']],
     ['Cambios', ['Si cambia algo importante, actualizaremos esta página y su fecha.']],

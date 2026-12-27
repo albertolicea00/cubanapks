@@ -16,7 +16,7 @@ const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><u
 const price = (app) => (app.price ? `${app.price} CUP` : 'Gratis');
 const available = (app) => app.status === 'available';
 const status = (app) => (available(app) ? 'Disponible en Apklis' : 'Próximamente');
-const accent = (app) => `style="--accent-light:${app.accent[0]};--accent-dark:${app.accent[1]}"`;
+const accent = (app) => `style="--accent:${app.accent}"`;
 const store = (app) => `https://www.apklis.cu/application/${app.package}`;
 
 await rm(dist, { recursive: true, force: true });
@@ -24,7 +24,7 @@ await mkdir(dist, { recursive: true });
 await cp(join(root, 'static'), dist, { recursive: true });
 
 const assets = {};
-for (const file of ['styles.css', 'app.js', 'theme.js']) {
+for (const file of ['styles.css', 'app.js']) {
   const text = await readFile(join(root, 'src', file), 'utf8');
   assets[file] = `/${file}?v=${createHash('sha256').update(text).digest('hex').slice(0, 8)}`;
   await writeFile(join(dist, file), text);
@@ -49,12 +49,10 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${site.url}/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFF8F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1D100E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFF8F6">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/afacad-flux.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${assets['styles.css']}">
-<script src="${assets['theme.js']}"></script>
 <script src="${assets['app.js']}" defer></script>
 </head>
 <body${analytics && clarity ? ` data-clarity="${clarity}" data-host="${new URL(site.url).host}"` : ''} ${attrs}>
@@ -62,8 +60,7 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><span class="brand-mark"></span>${site.name}</a>
 <nav aria-label="Principal"><a class="btn btn-quiet only-wide" href="/#boletin">Boletín</a>
-<a class="btn btn-icon" href="/#buscador" aria-label="Buscar una app">${icon('search')}</a>
-<button class="btn btn-icon" type="button" data-theme-toggle aria-label="Cambiar entre tema claro y oscuro">${icon('dark_mode', 'when-light')}${icon('light_mode', 'when-dark')}</button></nav>
+<a class="btn btn-icon" href="/#buscador" aria-label="Buscar una app">${icon('search')}</a></nav>
 </div></header>
 <main id="contenido" class="wrap">
 ${body}

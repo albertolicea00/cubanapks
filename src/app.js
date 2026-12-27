@@ -6,14 +6,6 @@ const memory = {
   remove(key) { try { localStorage.removeItem(key); } catch { /* sin almacenamiento */ } },
 };
 
-// Tema
-$('[data-theme-toggle]').addEventListener('click', () => {
-  const root = document.documentElement;
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-  memory.set('theme', root.dataset.theme);
-});
-
 // Buscador y filtros
 const search = $('#buscador');
 if (search) {

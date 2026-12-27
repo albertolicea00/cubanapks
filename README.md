@@ -14,9 +14,9 @@ npm run build   # genera dist/
 
 ## Correos y analítica
 
-- Todos los correos van a la lista #17 `cubanapks` de Brevo. El campo de texto `CUBANAPKS` del contacto dice qué eligió, por ejemplo `|mi-moto|boletin|`. Para ver a quien espera una app, filtra en Brevo los contactos cuyo `CUBANAPKS` contenga `|mi-moto|`.
+- Todos los correos van a una sola lista de Brevo, la que indique `BREVO_LIST_ID` (ahora la #17, `cubanapks`). El campo de texto `CUBANAPKS` del contacto dice qué eligió, por ejemplo `|mi-moto|boletin|`. Para ver a quien espera una app, filtra en Brevo los contactos cuyo `CUBANAPKS` contenga `|mi-moto|`.
 - No se envía ningún mensaje ni se confirma el correo, así que puede haber direcciones mal escritas o de otra persona.
-- `BREVO_API_KEY` va en `.env` para probar en local y en las variables de entorno de Vercel para la web pública. Nunca en Git.
+- `BREVO_API_KEY` y `BREVO_LIST_ID` van en `.env` para probar en local y en las variables de entorno de Vercel para la web pública. Si las cambias en Vercel, vuelve a desplegar. La clave nunca va en Git.
 - En Vercel, añade en Firewall un límite de peticiones para `/api/subscribe`.
 - Clarity solo se carga en el dominio de `data/site.mjs`, si la persona acepta y fuera de los documentos legales. En localhost no aparece ni el aviso.
 
@@ -24,7 +24,7 @@ npm run build   # genera dist/
 
 - `data/apps.json`: textos, precio, permisos y avisos de cada app. Al publicar una en Apklis, cambia `"status": "soon"` por `"available"`: la página mostrará el enlace a Apklis en lugar de la lista de espera.
 - `data/legal.mjs`: términos y privacidad. Si cambia el texto, actualiza la fecha en `data/site.mjs`.
-- `data/site.mjs`: dominio, contacto, proyecto de Clarity y lista de Brevo.
+- `data/site.mjs`: dominio, contacto y proyecto de Clarity.
 - `static/og.png`: imagen para redes. Tiene escrito el número de apps.
 
 Fuentes: Afacad Flux y Commissioner (SIL OFL 1.1). Iconos: Material Symbols (Apache 2.0).

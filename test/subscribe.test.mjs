@@ -16,6 +16,7 @@ const saved = () => JSON.parse(calls.at(-1)[1].body);
 beforeEach(() => {
   calls = [];
   process.env.BREVO_API_KEY = 'clave-de-prueba'; // pragma: allowlist secret
+  process.env.BREVO_LIST_ID = '17';
   brevo(missing);
   mock.method(console, 'error', () => {});
 });
@@ -46,7 +47,7 @@ test('rechaza entradas no válidas sin llamar a Brevo', async () => {
   assert.equal(calls.length, 0);
 });
 
-test('avisa si falta la clave o falla Brevo, sin registrar el correo', async () => {
+test('avisa si falta la clave o la lista, o si falla Brevo, sin registrar el correo', async () => {
   brevo(() => Response.json({ code: 'unauthorized' }, { status: 401 }));
   assert.deepEqual(await result(await send({ email: 'ana@nauta.cu' })), [502, 'provider']);
   assert.equal(calls.length, 1); // Sin saber qué había, no se sobrescribe.
@@ -54,6 +55,11 @@ test('avisa si falta la clave o falla Brevo, sin registrar el correo', async () 
   assert.deepEqual(await result(await send({ email: 'ana@nauta.cu' })), [502, 'provider']);
   brevo(() => { throw new TypeError('sin red'); });
   assert.deepEqual(await result(await send({ email: 'ana@nauta.cu' })), [502, 'provider']);
+  for (const id of ['', 'x', '0']) {
+    process.env.BREVO_LIST_ID = id;
+    assert.deepEqual(await result(await send({ email: 'ana@nauta.cu' })), [503, 'config']);
+  }
+  process.env.BREVO_LIST_ID = '17';
   delete process.env.BREVO_API_KEY;
   assert.deepEqual(await result(await send({ email: 'ana@nauta.cu' })), [503, 'config']);
   assert.ok(!JSON.stringify(console.error.mock.calls.map((c) => c.arguments)).includes('ana@'));

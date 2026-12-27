@@ -1,5 +1,4 @@
 import { readFileSync } from 'node:fs';
-import site from '../data/site.mjs';
 
 const slugs = new Set(JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.url))).map((a) => a.slug));
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
@@ -31,8 +30,9 @@ export async function POST(request) {
   if (email.length > 254 || !EMAIL.test(email)) return reply(400, 'email');
   if (body.app && !slugs.has(body.app)) return reply(400, 'app');
 
-  if (!process.env.BREVO_API_KEY) {
-    console.error('Falta BREVO_API_KEY');
+  const list = Number(process.env.BREVO_LIST_ID);
+  if (!process.env.BREVO_API_KEY || !Number.isInteger(list) || list < 1) {
+    console.error('Falta BREVO_API_KEY o BREVO_LIST_ID');
     return reply(503, 'config');
   }
 
@@ -46,7 +46,7 @@ export async function POST(request) {
     if (!body.app || body.newsletter === true) chosen.add('boletin');
 
     const saved = await brevo('/contacts', {
-      email, listIds: [site.brevoList], attributes: { CUBANAPKS: `|${[...chosen].join('|')}|` }, updateEnabled: true,
+      email, listIds: [list], attributes: { CUBANAPKS: `|${[...chosen].join('|')}|` }, updateEnabled: true,
     });
     return saved.ok ? reply(200, 'saved') : await failed(saved);
   } catch (error) {

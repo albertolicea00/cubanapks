@@ -1,0 +1,117 @@
+// Textos legales. Cada sección es [título, [párrafos o listas]].
+import site from './site.mjs';
+
+const contact = `Escribe a <a href="mailto:${site.email}">${site.email}</a> o por Telegram a <a href="${site.telegram}">@${site.owner}</a>.`;
+
+const NOTES = {
+  terceros: ['Datos de otras personas', 'Si anotas nombres, teléfonos u otros datos de clientes, familiares o negocios, guarda solo lo necesario, pide permiso cuando corresponda y bórralo cuando ya no haga falta. Tú decides qué escribes. Nosotros no lo recibimos.'],
+  salud: ['Datos de salud', 'La información sobre tu salud es delicada. Se queda en el teléfono y no la recibimos. Quien pueda desbloquear tu teléfono podría verla, así que protégelo con PIN, huella o rostro. Revisa también a quién envías cualquier archivo que exportes.'],
+  tarjetas: ['Números de tarjeta', 'Los números se guardan cifrados con una clave protegida por Android y no los recibimos. La app nunca pide PIN, CVV, contraseñas ni coordenadas: si alguien te los pide en nuestro nombre, es un engaño. Al copiar un número pasa por el portapapeles del teléfono, y al mostrar un QR cualquiera que lo escanee puede leerlo. Guarda tarjetas de otras personas solo con su permiso.'],
+  menores: ['Uso por niños', 'La app no pide nombre real, correo, edad ni ubicación. Usa un apodo que no identifique al niño. La lista de espera de esta web es para personas adultas.'],
+  clientas: ['Fotos y datos de clientas', 'Las fotos, preferencias y alergias declaradas se quedan en el teléfono y no las recibimos. Pide permiso antes de guardarlas o compartirlas. La app permite borrar todos los datos de una clienta.'],
+  religion: ['Creencias', 'La app no pregunta por tu religión. Los versículos que marques como favoritos se quedan en el teléfono y no los recibimos.'],
+};
+
+const updates = 'Si cambia algo importante, actualizaremos esta página y su fecha antes de publicar la versión de la app que lo incluya.';
+
+export function appPrivacy(app) {
+  const paid = app.price > 0;
+  const permissions = [...(app.permissions || []), ...(paid ? ['Internet, para comprar o comprobar la licencia'] : [])];
+  return {
+    summary: `${app.name} guarda tus datos en tu teléfono. No tiene cuentas, publicidad ni analítica, y nosotros no recibimos lo que escribes.${paid ? ' Solo usa internet para la licencia de Apklis.' : ''}`,
+    sections: [
+      ['Qué datos guarda la app', [
+        `Guarda en el espacio privado de la app ${app.stores}. Los usa solo para que la app funcione.`,
+        'No crea una cuenta, no tiene servidor propio y no incluye publicidad ni herramientas de seguimiento.',
+      ]],
+      ['Permisos', permissions.length
+        ? ['La versión 1.0 prevé pedir solo lo siguiente:', permissions]
+        : ['La versión 1.0 no prevé pedir permisos especiales ni acceso a internet.']],
+      ['Cuándo salen datos del teléfono', [
+        app.exports
+          ? `Solo cuando tú lo pides. Puedes compartir o guardar ${app.exports}. La aplicación o carpeta que elijas gestionará esa copia, y puede sincronizarla con la nube.`
+          : 'La app no envía tus datos a ninguna parte. Si copias o compartes algo, lo gestiona la aplicación que elijas.',
+        'La copia de seguridad automática de Android está desactivada para esta app.',
+      ]],
+      ...(paid ? [['Licencia de Apklis', [
+        'Para comprar o comprobar la licencia, la app usa la librería oficial de Apklis. Esa librería lee de la aplicación Apklis los datos de tu sesión, como el usuario, el identificador del dispositivo y la credencial de acceso, y consulta los servidores de Apklis.',
+        `El pago se completa en Transfermóvil. ${app.name} no ve ni guarda tus datos bancarios, y lo que anotas en la app no forma parte de esa consulta. El tratamiento que hacen Apklis y Transfermóvil depende de sus propias condiciones.`,
+        'Mientras esperas la confirmación del pago puede aparecer una notificación. En el teléfono se guardan solo el resultado de la comprobación y sus fechas.',
+      ]]] : []),
+      ...(app.privacyNote ? [[NOTES[app.privacyNote][0], [NOTES[app.privacyNote][1]]]] : []),
+      ['Cómo borrar tus datos', [
+        'Puedes borrar registros dentro de la app. Para eliminarlo todo, borra el almacenamiento de la app en los ajustes de Android o desinstálala. No podemos recuperar esos datos.',
+        ...(app.exports ? ['Los archivos y mensajes que hayas compartido seguirán donde los enviaste hasta que los borres allí.'] : []),
+      ]],
+      ['Lista de espera de esta web', [
+        `Si dejas tu correo en la lista de espera de ${app.name}, ese dato lo trata la web, no la app. Lo explicamos en la <a href="/privacidad">privacidad de CubanApks</a>.`,
+      ]],
+      ['Cambios y contacto', [updates, contact]],
+    ],
+  };
+}
+
+export function appTerms(app) {
+  const paid = app.price > 0;
+  return {
+    summary: paid
+      ? `${app.name} se paga una sola vez en Apklis. Funciona en tu teléfono, tus datos son tuyos y conviene que revises los resultados antes de tomar decisiones.`
+      : `${app.name} es gratis, sin anuncios ni compras. Úsala libremente para ti y revisa los datos importantes antes de confiar en ellos.`,
+    sections: [
+      ['Qué es la app', [`${app.summary} Estos términos se aplican a la versión 1.0 para Android 8.0 o superior.`, 'Lo que hace:', app.does, 'Lo que no hace:', app.doesNot]],
+      paid
+        ? ['Precio y licencia', [
+          `El precio previsto es de ${app.price} CUP en un pago único, sin suscripción. El precio válido es el que muestre Apklis al comprar.`,
+          'La compra se hace en Apklis y se paga con Transfermóvil. La licencia queda asociada a tu cuenta de Apklis y necesitas internet para activarla o comprobarla.',
+          'Si pagaste y la app no reconoce la licencia, no vuelvas a pagar. Escríbenos con la fecha de la compra y tu usuario de Apklis, nunca con contraseñas ni datos de tarjeta. Las devoluciones dependen también de las reglas de Apklis.',
+        ]]
+        : ['Precio', ['La app es gratuita. No tiene anuncios, compras ni suscripciones.']],
+      ['Uso permitido', ['Puedes usar la app para fines personales o de trabajo. No puedes revenderla, publicarla con otro nombre ni modificarla para saltarte la licencia o engañar a otras personas. Las licencias de software libre de sus componentes conservan sus propias condiciones.']],
+      ['Lo que debes tener en cuenta', [app.warning]],
+      ['Tus datos y copias', [
+        'Lo que escribes es tuyo y se guarda en tu teléfono. Si lo pierdes, borras la app o se daña, no podemos recuperarlo.',
+        ...(app.exports && /copia/.test(app.exports) ? ['Haz copias con frecuencia y guárdalas en un lugar seguro.'] : []),
+        `Lee también la <a href="/apps/${app.slug}/privacidad">privacidad de ${app.name}</a>.`,
+      ]],
+      ['Responsabilidad', ['Trabajamos para que la app funcione bien, pero puede tener errores y no garantizamos que esté siempre disponible ni libre de fallos. Comprueba los resultados antes de tomar decisiones importantes. Nada de esto limita los derechos que la ley te reconoce.']],
+      ['Relación con Apklis', ['Apklis distribuye la app, pero no la desarrolla. CubanApks es un proyecto independiente y no representa a Apklis, Transfermóvil ni ETECSA.']],
+      ['Cambios y contacto', [updates, contact]],
+    ],
+  };
+}
+
+export const sitePrivacy = {
+  summary: 'Puedes ver toda la web sin darnos datos. Guardamos tu correo solo si te apuntas a una lista, y medimos el uso de la web solo si lo aceptas.',
+  sections: [
+    ['Quién es responsable', [`CubanApks es un proyecto independiente de ${site.owner}. ${contact}`]],
+    ['Tu correo', [
+      'Si te apuntas a una lista de espera, guardamos tu correo y las apps que te interesan. Solo te añadimos al boletín si lo pides.',
+      'Por ahora no enviamos correos. Si empezamos, serán solo sobre las apps o el boletín que elegiste. No vendemos tu correo.',
+      'El servicio que guarda las listas es <a href="https://www.brevo.com/legal/privacypolicy/" rel="noopener">Brevo</a>. Puede procesar datos fuera de Cuba.',
+    ]],
+    ['Cómo darte de baja', [`Pídelo y borraremos tu correo. ${contact}`]],
+    ['Analítica opcional', [
+      'Si pulsas «Aceptar», cargamos Microsoft Clarity. Registra clics, desplazamientos, páginas vistas y datos del dispositivo, y puede reproducir cómo se usó una página. Nos ayuda a encontrar lo que no se entiende.',
+      'Pedimos a Clarity que oculte los formularios, y no lo cargamos en los documentos legales. Clarity usa cookies como _clck y _clsk. Microsoft trata esos datos según su <a href="https://privacy.microsoft.com/es-es/privacystatement" rel="noopener">declaración de privacidad</a>.',
+      'Si pulsas «Rechazar», no se carga. Puedes cambiar de idea cuando quieras: <button type="button" class="link" data-consent-reset>cambiar mi elección</button>.',
+    ]],
+    ['Lo que se guarda en tu navegador', ['Recordamos el tema claro u oscuro, tu elección sobre la analítica y las apps a cuya lista ya te apuntaste. Puedes borrarlo desde los ajustes del navegador.']],
+    ['Alojamiento', ['La web está alojada en <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel</a>, que puede registrar datos técnicos como la dirección IP para servir las páginas y protegerlas.']],
+    ['Privacidad de cada app', ['Cada app tiene su propio documento, enlazado en su página.']],
+    ['Cambios', ['Si cambia algo importante, actualizaremos esta página y su fecha.']],
+  ],
+};
+
+export const siteTerms = {
+  summary: 'Esta web presenta nuestras apps y permite apuntarte a su lista de espera. Las descargas y los pagos se hacen en Apklis.',
+  sections: [
+    ['Qué ofrece la web', ['CubanApks muestra apps publicadas o en preparación. Una app marcada como «Próximamente» todavía no se puede descargar. Sus funciones, precio y fecha pueden cambiar.']],
+    ['Precios', ['Los precios en CUP son orientativos. El precio válido es el que muestre Apklis en el momento de la compra. En esta web no se cobra nada.']],
+    ['Listas de espera', ['Apuntarte no te obliga a comprar ni reserva una copia. Escribe solo tu propio correo.']],
+    ['Independencia', ['CubanApks es un proyecto independiente. No es un sitio oficial de Apklis, Transfermóvil ni ETECSA, y sus nombres pertenecen a sus titulares.']],
+    ['Contenido', ['Los textos y diseños de la web son de CubanApks, salvo las fuentes y los iconos de terceros, que conservan sus licencias. Puedes compartir los enlaces libremente.']],
+    ['Responsabilidad', ['Procuramos que la información sea correcta, pero puede contener errores. Nada de esto limita los derechos que la ley te reconoce.']],
+    ['Términos de cada app', ['Cada app tiene sus propios términos, enlazados en su página.']],
+    ['Contacto', [contact]],
+  ],
+};

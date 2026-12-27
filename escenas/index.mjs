@@ -12,9 +12,10 @@ const svg = (file) => {
 // Lo de adentro, para armar una escena con varias piezas.
 const inside = (file) => svg(file).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
 
-export const styles = ['tendedera', 'chismosas', 'balance', 'almendron'].map((name) => read(`${name}/estilo.css`)).join('');
+export const styles = ['tendedera', 'chismosas', 'almendron'].map((name) => read(`${name}/estilo.css`)).join('');
 
 export const almendron = svg('almendron/dibujo.svg');
+// Guardada, sin usar: el señor del balance. Para ponerla, añade 'balance' a la lista de estilos y ${balance} en build.mjs.
 export const balance = svg('balance/dibujo.svg');
 
 // El gorrión y el papalote van en capas propias, encima de la ropa.

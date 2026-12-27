@@ -2,7 +2,7 @@ import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { almendron, balance, chismosas, styles as sceneStyles, tendedera } from './escenas/index.mjs';
+import { almendron, chismosas, styles as sceneStyles, tendedera } from './escenas/index.mjs';
 import site from './data/site.mjs';
 import { appPrivacy, appTerms, sitePrivacy, siteTerms } from './data/legal.mjs';
 
@@ -140,7 +140,7 @@ ${tendedera}
 <section aria-labelledby="estante">
 <div class="only-reader"><h2 id="estante">Todas las apps</h2><p data-count role="status">${apps.length} apps</p></div>
 <ul class="grid">${apps.map(card).join('\n')}</ul>
-<div class="empty panel" data-empty hidden>${balance}<div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra u otra categoría. Si esa app no existe, propónmela.</p><div class="empty-actions"><a class="btn btn-main" href="/ideas">${icon('lightbulb')}Proponer una idea</a><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div></div>
+<div class="empty panel" data-empty hidden><div><h3>No encontramos nada<span data-query></span></h3><p>Prueba con otra palabra u otra categoría. Si esa app no existe, propónmela.</p><div class="empty-actions"><a class="btn btn-main" href="/ideas">${icon('lightbulb')}Proponer una idea</a><button class="btn" type="button" data-clear>Ver todas las apps</button></div></div></div>
 <p class="more" data-more>¿No está la app que te hace falta? <a href="/ideas">${icon('lightbulb')}Cuéntame tu idea</a></p>
 </section>`,
 });

@@ -68,7 +68,7 @@ ${brand}
 ${body}
 </main>
 <footer class="bottom"><div class="wrap">
-<div>${brand}<p>Proyecto independiente. No es un sitio oficial de Apklis.</p></div>
+<div>${brand}<p>Apps Android desde Cuba y para Cuba.</p></div>
 <nav aria-label="Legal y contacto"><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="mailto:${site.email}">Correo</a><a href="${site.telegram}" rel="noopener">Telegram</a></nav>
 </div></footer>
 ${analytics && clarity ? `<aside class="consent" aria-label="Aviso de analítica" hidden><div class="wrap">

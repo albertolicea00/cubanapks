@@ -60,7 +60,7 @@ main { flex: 1; display: flex; flex-direction: column; gap: 32px; padding-block:
 .hero.is-searching .lead { display: none; }
 .hero.is-searching .line-box { display: none; }
 .line-box { position: relative; align-self: stretch; margin: -20px -16px -14px; }
-/* El papalote va en su propia capa: vuela sobre la barra sin ocupar alto ni tapar clics. */
+/* El papalote y el gorrión van en capas propias: pasan sobre la barra sin ocupar alto ni tapar clics. */
 .sky { position: absolute; left: 50%; bottom: 0; z-index: 25; width: 26vw; max-width: 160px; overflow: visible; transform: translateX(-50%); pointer-events: none; }
 .line-clip { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 2% 98%, transparent); mask-image: linear-gradient(90deg, transparent, #000 2% 98%, transparent); }
 .line { display: block; position: relative; left: 50%; width: 104vw; max-width: 640px; overflow: visible; transform: translateX(-50%); }
@@ -350,7 +350,7 @@ dt { color: var(--muted); } dd { font-weight: 600; text-align: right; }
   .social .icon { width: 1.3em; height: 1.3em; }
   .hero { --resto: calc(261px + var(--aviso, 0px)); }
   /* El papalote vuela más bajo para no tapar «Redes». */
-  .sky { transform-origin: 45% 69.6%; transform: translateX(-50%) scale(.7); }
+  .sky:not(.is-bird) { transform-origin: 45% 69.6%; transform: translateX(-50%) scale(.7); }
 }
 /* Pantallas diminutas: la marca se achica con el ancho para seguir en una línea y los iconos van sobre el texto. */
 @media (max-width: 299px) {

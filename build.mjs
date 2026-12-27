@@ -63,21 +63,22 @@ ${index ? `<link rel="canonical" href="${url}">` : '<meta name="robots" content=
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top"><div class="wrap">
 ${brand}
-<nav aria-label="Principal"><a class="nav-link" href="/ideas" ${path === '/ideas' ? 'aria-current="page"' : ''}>${icon('lightbulb')}Ideas</a>
-<a class="nav-link only-wide" href="#boletin">${icon('mail')}Boletín</a>
+<nav aria-label="Principal"><a class="nav-link" href="#redes">${icon('campaign')}Redes</a>
+<a class="nav-link" href="/ideas" ${path === '/ideas' ? 'aria-current="page"' : ''}>${icon('lightbulb')}Mi Idea</a>
+${site.newsletter ? `<a class="nav-link" href="#boletin">${icon('mail')}Boletín</a>` : ''}
 <a class="nav-link" href="/#buscador">${icon('search')}Buscar</a></nav>
 </div></header>
 <main id="contenido" class="wrap">
 ${body}
 </main>
-<section class="band follow" aria-labelledby="redes-titulo"><div class="wrap">
+<section class="band follow" id="redes" aria-labelledby="redes-titulo"><div class="wrap">
 <h2 id="redes-titulo">Entérate en las redes sociales</h2><p>Hay más de 100 apps en camino. Mira cómo van saliendo.</p>
-<nav class="social" aria-label="Redes sociales">${site.social.filter((s) => s.url).map((s) => `<a class="btn is-${s.icon}" href="${s.url}" target="_blank" rel="noopener">${icon(s.icon)}${s.name}</a>`).join('')}</nav>
+<nav class="social" aria-label="Redes sociales">${site.social.filter((s) => s.url).map((s) => `<a class="is-${s.icon}" href="${s.url}" target="_blank" rel="noopener">${icon(s.icon)}${s.name}</a>`).join('')}</nav>
 </div></section>
-<section class="band" id="boletin" aria-labelledby="boletin-titulo"><div class="wrap newsletter">
-<div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece. Todavía no envío correos.</p></div>
+${site.newsletter ? `<section class="band" id="boletin" aria-labelledby="boletin-titulo"><div class="wrap newsletter">
+<div><h2 id="boletin-titulo">Boletín de ${site.name}</h2><p>Apúntate para cuando empiece.</p></div>
 ${form({ id: 'correo-boletin' })}
-</div></section>
+</div></section>` : ''}
 <nav class="rail" aria-label="Redes sociales, acceso rápido">${site.social.filter((s) => s.url).map((s) => `<a class="is-${s.icon}" href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}" title="${s.name}">${icon(s.icon)}</a>`).join('')}</nav>
 <footer class="bottom"><div class="wrap foot">
 ${brand}
@@ -104,7 +105,7 @@ const form = ({ app, id }) => `<form class="signup" data-signup data-clarity-mas
 <button class="btn btn-main" type="submit">${app ? 'Unirme a la lista' : 'Apuntarme'}</button></div>
 <p class="msg" id="${id}-msg" role="status"></p>
 <div class="trap" aria-hidden="true"><label>No rellenes este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
-${app ? '<label class="check"><input type="checkbox" name="newsletter"> Apuntarme también al boletín general.</label>' : ''}
+${app && site.newsletter ? '<label class="check"><input type="checkbox" name="newsletter"> Apuntarme también al boletín general.</label>' : ''}
 </div>
 <div class="done" tabindex="-1" hidden>${icon('mark_email_read')}<div><strong class="title"></strong><p></p></div></div>
 <noscript><p>Para apuntarte sin JavaScript, escribe a <a href="mailto:${site.email}">${site.email}</a>.</p></noscript>

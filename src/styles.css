@@ -81,12 +81,11 @@ input[type=search], input[type=email] { width: 100%; min-width: 0; min-height: 5
 .card-text { display: grid; align-content: start; gap: 4px; font-size: 14px; line-height: 1.43; color: var(--muted); }
 .card-text .title { color: var(--text); }
 .card-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
-.app-icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 10px; background: var(--accent); color: var(--on-accent); }
-.app-icon.is-own { box-shadow: 0 0 0 1px var(--line); }
+.app-icon { display: block; width: 48px; height: 48px; flex: none; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
 .app-icon.big { width: 80px; height: 80px; border-radius: 16px; }
-.app-icon.big .icon { width: 44px; height: 44px; }
 .price { color: var(--text); font-size: 16px; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .status { color: var(--muted); font-size: 13px; font-weight: 600; }
+.status.is-pending { padding: 2px 7px; border: 1px solid var(--field); border-radius: 4px; color: var(--text); }
 .status.is-live { padding: 3px 8px; border-radius: 4px; background: var(--good-bg); color: var(--good-text); }
 .empty, .message { display: flex; gap: 16px; }
 .empty { flex-direction: column; align-items: center; padding-block: 40px; text-align: center; }
@@ -117,7 +116,7 @@ input[type=search], input[type=email] { width: 100%; min-width: 0; min-height: 5
 .action .signup, .action .btn-main { margin-top: 16px; }
 /* Botones de descarga, con el color de cada tienda. Sobre el naranja, solo el negro se lee bien. */
 .action > .btn { display: flex; justify-content: flex-start; margin-top: 8px; }
-.action > .btn-apklis { margin-top: 16px; }
+.action > p + .btn { margin-top: 16px; }
 .app-page main a.btn-apklis { border-color: #FA7001; background: #FA7001; color: #000; }
 .btn-apklis img { filter: brightness(0); }
 .app-page main a.btn-github { border-color: #000; background: #000; color: #FFF; }

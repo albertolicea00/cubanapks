@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#B3303A"/>
+
+  <!-- Bold rounded heart (shifted slightly left-up for glucose drop balance) -->
+  <path d="M480,774
+           C480,774 202,608 202,400
+           C202,298 282,226 374,226
+           C430,226 462,256 480,292
+           C498,256 530,226 586,226
+           C678,226 758,298 758,400
+           C758,608 480,774 480,774 Z"
+        fill="#FFFFFF"/>
+
+  <!-- Clean pulse / heartbeat line (negative space, NO red cross) -->
+  <path d="M242,462 L352,462 L398,360 L460,564 L526,336 L584,462 L718,462"
+        fill="none" stroke="#B3303A" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Glucose droplet separation halo -->
+  <path d="M708,522
+           C708,522 832,650 832,728
+           C832,796 776,846 708,846
+           C640,846 584,796 584,728
+           C584,650 708,522 708,522 Z"
+        fill="#B3303A"/>
+
+  <!-- Soft blush glucose droplet -->
+  <path d="M708,566
+           C708,566 802,666 802,728
+           C802,780 760,818 708,818
+           C656,818 614,780 614,728
+           C614,666 708,566 708,566 Z"
+        fill="#FFB3B4"/>
+
+  <!-- Simple highlight dot on droplet -->
+  <path d="M666,734 A46,46 0 0,0 694,774"
+        fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+</svg>

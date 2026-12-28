@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="460" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D62478"/>
+      <stop offset="58%" stop-color="#B0125B"/>
+      <stop offset="100%" stop-color="#6E0A39"/>
+    </radialGradient>
+  </defs>
+  <!-- Glossy magenta radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle salon sparkles & soft dots -->
+  <g fill="#FFB8D4" opacity="0.28">
+    <path d="M188,214 C192,242 202,252 230,256 C202,260 192,270 188,298 C184,270 174,260 146,256 C174,252 184,242 188,214 Z"/>
+    <path d="M846,668 C850,694 860,704 886,708 C860,712 850,722 846,748 C842,722 832,712 806,708 C832,704 842,694 846,668 Z"/>
+    <circle cx="152" cy="610" r="16"/>
+    <circle cx="888" cy="492" r="13"/>
+    <circle cx="240" cy="828" r="18"/>
+    <circle cx="788" cy="184" r="11"/>
+    <circle cx="310" cy="148" r="10"/>
+  </g>
+  <circle cx="512" cy="540" r="370" fill="#FF6FA3" opacity="0.08"/>
+
+  <!-- Tall glossy brush cap -->
+  <rect x="434" y="186" width="156" height="252" rx="34" fill="#6E0A39"/>
+  <!-- Cap cream highlight band -->
+  <line x1="478" y1="240" x2="478" y2="378" stroke="#FFF1E2" stroke-width="24" stroke-linecap="round"/>
+
+  <!-- Bottle collar neck -->
+  <rect x="394" y="422" width="236" height="58" rx="18" fill="#FFF1E2"/>
+
+  <!-- Wide rounded glass bottle body -->
+  <path d="M326,480 L698,480 Q748,480 742,534 L722,744 Q716,826 634,826 L390,826 Q308,826 302,744 L282,534 Q276,480 326,480 Z"
+        fill="#FFF1E2"/>
+
+  <!-- Inner coral-pink polish fill window -->
+  <path d="M356,544 L668,544 Q690,544 686,568 L672,728 Q668,778 618,778 L406,778 Q356,778 352,728 L338,568 Q334,544 356,544 Z"
+        fill="#FF6FA3"/>
+
+  <!-- Clean curved shine highlight on bottle -->
+  <path d="M398,588 L398,708" stroke="#FFF1E2" stroke-width="32" stroke-linecap="round"/>
+
+  <!-- Playful 4-point manicure sparkle accent top-right -->
+  <path d="M776,274 C782,318 796,332 840,338 C796,344 782,358 776,402 C770,358 756,344 712,338 C756,332 770,318 776,274 Z"
+        fill="#FFF1E2"/>
+</svg>

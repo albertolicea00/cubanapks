@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="480" r="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5850D6"/>
+      <stop offset="60%" stop-color="#4039AD"/>
+      <stop offset="100%" stop-color="#25206E"/>
+    </radialGradient>
+  </defs>
+  <!-- Indigo radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle floating math symbols around margins -->
+  <g stroke="#ACA9FF" stroke-width="18" stroke-linecap="round" opacity="0.22">
+    <!-- Top-left + -->
+    <line x1="108" y1="146" x2="176" y2="146"/>
+    <line x1="142" y1="112" x2="142" y2="180"/>
+    <!-- Top-right × -->
+    <line x1="864" y1="120" x2="914" y2="170"/>
+    <line x1="914" y1="120" x2="864" y2="170"/>
+    <!-- Bottom-left − -->
+    <line x1="102" y1="864" x2="168" y2="864"/>
+    <!-- Bottom-right = -->
+    <line x1="854" y1="846" x2="918" y2="846"/>
+    <line x1="854" y1="882" x2="918" y2="882"/>
+  </g>
+  <g fill="#ACA9FF" opacity="0.18">
+    <circle cx="116" cy="512" r="14"/>
+    <circle cx="908" cy="512" r="14"/>
+  </g>
+
+  <!-- Document with folded top-right corner -->
+  <path d="M300,192 L600,192 L784,376 L784,768 Q784,832 720,832 L300,832 Q240,832 240,768 L240,256 Q240,192 300,192 Z" fill="#FFFFFF"/>
+
+  <!-- Folded corner flap -->
+  <path d="M600,192 L600,328 Q600,376 648,376 L784,376 Z" fill="#ACA9FF"/>
+
+  <!-- Top line accent -->
+  <line x1="336" y1="326" x2="500" y2="326" stroke="#4039AD" stroke-width="44" stroke-linecap="round"/>
+
+  <!-- Plus symbol (middle left) -->
+  <line x1="336" y1="504" x2="464" y2="504" stroke="#4039AD" stroke-width="44" stroke-linecap="round"/>
+  <line x1="400" y1="440" x2="400" y2="568" stroke="#4039AD" stroke-width="44" stroke-linecap="round"/>
+
+  <!-- Minus symbol (middle right) -->
+  <line x1="560" y1="504" x2="688" y2="504" stroke="#4039AD" stroke-width="44" stroke-linecap="round"/>
+
+  <!-- Multiply symbol (bottom left) -->
+  <line x1="354" y1="636" x2="446" y2="728" stroke="#4039AD" stroke-width="44" stroke-linecap="round"/>
+  <line x1="446" y1="636" x2="354" y2="728" stroke="#4039AD" stroke-width="44" stroke-linecap="round"/>
+
+  <!-- Equals symbol (bottom right) -->
+  <line x1="560" y1="646" x2="688" y2="646" stroke="#4039AD" stroke-width="44" stroke-linecap="round"/>
+  <line x1="560" y1="718" x2="688" y2="718" stroke="#4039AD" stroke-width="44" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,33 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#B3261E"/>
+
+  <!-- Subtle gold plate accent ring behind cutlery -->
+  <circle cx="512" cy="512" r="286" fill="none" stroke="#F5B731" stroke-width="34"/>
+
+  <!-- Fork & Knife centered vertically with plate ring (shift -53px) -->
+  <g transform="translate(0 -53)">
+  <!-- Fork (left) -->
+  <g fill="#FFF3E0">
+    <!-- Left tine -->
+    <rect x="304" y="238" width="38" height="222" rx="19"/>
+    <!-- Middle tine -->
+    <rect x="366" y="238" width="38" height="222" rx="19"/>
+    <!-- Right tine -->
+    <rect x="428" y="238" width="38" height="222" rx="19"/>
+    <!-- Fork head base -->
+    <path d="M304,432 L466,432 L466,474 C466,522 430,554 385,554 C340,554 304,522 304,474 Z"/>
+    <!-- Fork handle -->
+    <rect x="358" y="514" width="54" height="378" rx="27"/>
+  </g>
+
+  <!-- Knife (right) -->
+  <g fill="#FFF3E0">
+    <!-- Knife blade -->
+    <path d="M566,482 C566,348 618,238 686,238 L686,554 L594,554 Q566,554 566,526 Z"/>
+    <!-- Knife handle -->
+    <rect x="632" y="514" width="54" height="378" rx="27"/>
+  </g>
+  </g>
+</svg>

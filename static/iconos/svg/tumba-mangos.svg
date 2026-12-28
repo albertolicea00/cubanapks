@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="72%" cy="22%" r="82%">
+      <stop offset="0%" stop-color="#65A30D"/>
+      <stop offset="55%" stop-color="#3F6212"/>
+      <stop offset="100%" stop-color="#1A2E05"/>
+    </radialGradient>
+    <linearGradient id="mangoBase" x1="18%" y1="12%" x2="86%" y2="88%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="42%" stop-color="#FACC15"/>
+      <stop offset="85%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <radialGradient id="blush" cx="74%" cy="32%" r="58%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#FB7185" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leafLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#15803D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich sunny mango-leaf green radial gradient -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Soft warm sunbeams from top-right -->
+  <g fill="#FEF08A" opacity="0.11">
+    <polygon points="940,0 1024,0 1024,180 280,1024 40,1024"/>
+    <polygon points="620,0 790,0 0,740 0,510"/>
+    <polygon points="1024,380 1024,590 610,1024 430,1024"/>
+  </g>
+
+  <!-- Curved warm brown mango branch sweeping from upper-left -->
+  <path d="M-24,250 C180,224 388,188 606,252"
+        fill="none" stroke="#361403" stroke-width="46" stroke-linecap="round" opacity="0.35" transform="translate(0 12)"/>
+  <path d="M-24,250 C180,224 388,188 606,252"
+        fill="none" stroke="#78350F" stroke-width="42" stroke-linecap="round"/>
+  <path d="M-24,242 C180,216 388,180 598,242"
+        fill="none" stroke="#B45309" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Layered crisp mango leaves fanning off the branch -->
+  <g transform="translate(476 226)">
+    <!-- Back left leaf -->
+    <path d="M0,0 C-96,-94 -236,-98 -314,-14 C-222,42 -96,42 0,0 Z"
+          fill="url(#leafDark)" transform="rotate(-14)"/>
+    <!-- Front right leaf -->
+    <path d="M0,0 C98,-102 240,-96 318,-6 C220,50 96,48 0,0 Z"
+          fill="url(#leafLight)" transform="rotate(10)"/>
+    <!-- Bright midrib veins -->
+    <path d="M-12,4 C-110,-28 -200,-34 -282,-4" fill="none" stroke="#14532D" stroke-width="9" stroke-linecap="round" opacity="0.35" transform="rotate(-14)"/>
+    <path d="M12,4 C112,-28 202,-32 284,-2" fill="none" stroke="#14532D" stroke-width="9" stroke-linecap="round" opacity="0.35" transform="rotate(10)"/>
+  </g>
+
+  <!-- Crisp snapping stem & swinging motion arcs -->
+  <path d="M492,232 C502,282 522,318 526,356" fill="none" stroke="#78350F" stroke-width="20" stroke-linecap="round"/>
+  <g fill="none" stroke="#FEF08A" stroke-width="16" stroke-linecap="round" opacity="0.86">
+    <path d="M254,432 C228,504 236,596 276,668"/>
+    <path d="M204,478 C186,528 192,586 214,634" opacity="0.6"/>
+    <path d="M776,386 C816,464 818,566 780,648"/>
+  </g>
+
+  <!-- Subtle falling shadow beneath mango -->
+  <ellipse cx="524" cy="838" rx="184" ry="28" fill="#112102" opacity="0.44"/>
+
+  <!-- Big bold glossy ripe mango (tilted dynamically +16 deg) -->
+  <g transform="translate(526 576) rotate(16)">
+    <!-- Soft depth shadow -->
+    <path d="M-6,-228
+             C122,-226 216,-116 202,42
+             C188,188 84,264 -38,242
+             C-126,226 -172,162 -170,84
+             C-168,14 -138,-38 -134,-94
+             C-128,-168 -78,-230 -6,-228 Z"
+          fill="#1A2E05" opacity="0.42" transform="translate(-14 24)"/>
+
+    <!-- Mango main golden silhouette -->
+    <path d="M-6,-228
+             C122,-226 216,-116 202,42
+             C188,188 84,264 -38,242
+             C-126,226 -172,162 -170,84
+             C-168,14 -138,-38 -134,-94
+             C-128,-168 -78,-230 -6,-228 Z"
+          fill="url(#mangoBase)"/>
+
+    <!-- Warm ripe coral-red cheek blush overlay -->
+    <path d="M-6,-228
+             C122,-226 216,-116 202,42
+             C188,188 84,264 -38,242
+             C-126,226 -172,162 -170,84
+             C-168,14 -138,-38 -134,-94
+             C-128,-168 -78,-230 -6,-228 Z"
+          fill="url(#blush)"/>
+
+    <!-- Glossy sunlit specular highlight curve -->
+    <path d="M-74,-128 C-98,-62 -106,12 -96,82"
+          fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" opacity="0.65"/>
+    <circle cx="-62" cy="-168" r="14" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+</svg>

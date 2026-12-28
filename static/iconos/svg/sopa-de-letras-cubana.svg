@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#006D70"/>
+
+  <!-- Outer rounded white word-search board -->
+  <rect x="196" y="196" width="632" height="632" rx="76" fill="#FFFFFF"/>
+
+  <!-- Subtle inner grid lines (3x3 tiles) -->
+  <rect x="242" y="242" width="164" height="164" rx="28" fill="#E6F4F4"/>
+  <rect x="430" y="242" width="164" height="164" rx="28" fill="#E6F4F4"/>
+  <rect x="618" y="242" width="164" height="164" rx="28" fill="#E6F4F4"/>
+
+  <rect x="242" y="430" width="164" height="164" rx="28" fill="#E6F4F4"/>
+  <rect x="430" y="430" width="164" height="164" rx="28" fill="#E6F4F4"/>
+  <rect x="618" y="430" width="164" height="164" rx="28" fill="#E6F4F4"/>
+
+  <rect x="242" y="618" width="164" height="164" rx="28" fill="#E6F4F4"/>
+  <rect x="430" y="618" width="164" height="164" rx="28" fill="#E6F4F4"/>
+  <rect x="618" y="618" width="164" height="164" rx="28" fill="#E6F4F4"/>
+
+  <!-- Diagonal yellow word highlight pill across S-O-L -->
+  <g transform="translate(512 512) rotate(45)">
+    <rect x="-320" y="-76" width="640" height="152" rx="76" fill="#FFE066"/>
+  </g>
+
+  <!-- Vector <path> letters: S (top-left), O (center), L (bottom-right) -->
+  <!-- S at (324, 324) -->
+  <path d="M352,292 C340,280 302,278 298,302 C294,324 352,320 350,348 C348,372 308,372 292,356"
+        fill="none" stroke="#004749" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- O at (512, 512) -->
+  <circle cx="512" cy="512" r="40" fill="none" stroke="#004749" stroke-width="26"/>
+  <!-- L at (700, 700) -->
+  <path d="M674,658 L674,742 L732,742"
+        fill="none" stroke="#004749" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft geometric filler letter paths in outer tiles (subtle, uncluttered) -->
+  <!-- Top-middle: C -->
+  <path d="M536,294 A34,34 0 1,0 536,354"
+        fill="none" stroke="#64A3A5" stroke-width="20" stroke-linecap="round"/>
+  <!-- Top-right: A -->
+  <path d="M672,358 L700,288 L728,358 M682,338 L718,338"
+        fill="none" stroke="#64A3A5" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Middle-left: U -->
+  <path d="M294,480 L294,524 A30,30 0 0,0 354,524 L354,480"
+        fill="none" stroke="#64A3A5" stroke-width="20" stroke-linecap="round"/>
+  <!-- Middle-right: T -->
+  <path d="M668,482 L732,482 M700,482 L700,548"
+        fill="none" stroke="#64A3A5" stroke-width="20" stroke-linecap="round"/>
+  <!-- Bottom-left: M -->
+  <path d="M286,736 L286,668 L324,712 L362,668 L362,736"
+        fill="none" stroke="#64A3A5" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bottom-middle: E -->
+  <path d="M540,668 L484,668 L484,734 L540,734 M484,701 L528,701"
+        fill="none" stroke="#64A3A5" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

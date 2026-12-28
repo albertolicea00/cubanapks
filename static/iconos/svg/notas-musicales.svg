@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#BE185D"/>
+      <stop offset="58%" stop-color="#881337"/>
+      <stop offset="100%" stop-color="#4C0519"/>
+    </radialGradient>
+    <linearGradient id="noteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#FBCFE8"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich burgundy-rose radial gradient -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Flowing curved musical staff ribbons -->
+  <g fill="none" stroke="#FDA4AF" stroke-width="10" stroke-linecap="round" opacity="0.22">
+    <path d="M-60,410 C180,250 420,510 660,350 C820,242 940,310 1084,230"/>
+    <path d="M-60,468 C180,308 420,568 660,408 C820,300 940,368 1084,288"/>
+    <path d="M-60,526 C180,366 420,626 660,466 C820,358 940,426 1084,346"/>
+    <path d="M-60,584 C180,424 420,684 660,524 C820,416 940,484 1084,404"/>
+    <path d="M-60,642 C180,482 420,742 660,582 C820,474 940,542 1084,462"/>
+  </g>
+
+  <!-- Soft center glow halo -->
+  <circle cx="512" cy="512" r="320" fill="#F472B6" opacity="0.14"/>
+
+  <!-- Subtle 4-point sparkles -->
+  <g fill="url(#goldAccent)">
+    <path d="M226,244 L240,284 L280,298 L240,312 L226,352 L212,312 L172,298 L212,284 Z"/>
+    <path d="M812,626 L822,654 L850,664 L822,674 L812,702 L802,674 L774,664 L802,654 Z"/>
+    <path d="M792,202 L800,224 L822,232 L800,240 L792,262 L784,240 L762,232 L784,224 Z" opacity="0.8"/>
+    <circle cx="236" cy="706" r="14" fill="#FBCFE8" opacity="0.72"/>
+    <circle cx="312" cy="196" r="10" fill="#FEF08A" opacity="0.72"/>
+  </g>
+
+  <!-- Bold glossy beamed eighth-note with subtle tilt -->
+  <g transform="translate(506 520) rotate(-6)">
+    <!-- Deep burgundy drop shadow -->
+    <g transform="translate(-14 26)" fill="#2D0411" opacity="0.5">
+      <rect x="-131" y="-286" width="398" height="92" rx="34" transform="skewY(-12)"/>
+      <rect x="-132" y="-220" width="58" height="416" rx="29"/>
+      <rect x="198" y="-298" width="58" height="422" rx="29"/>
+      <ellipse cx="-186" cy="196" rx="108" ry="82" transform="rotate(-24 -186 196)"/>
+      <ellipse cx="144" cy="124" rx="108" ry="82" transform="rotate(-24 144 124)"/>
+    </g>
+
+    <!-- Thick main note stems -->
+    <rect x="-132" y="-220" width="58" height="416" rx="29" fill="url(#noteGrad)"/>
+    <rect x="198" y="-298" width="58" height="422" rx="29" fill="url(#noteGrad)"/>
+
+    <!-- Angled main glossy beam -->
+    <path d="M-132,-226 L256,-306 L256,-208 L-132,-118 Z" fill="url(#noteGrad)"/>
+
+    <!-- Rounded left/right note heads -->
+    <ellipse cx="-176" cy="196" rx="108" ry="82" transform="rotate(-24 -186 196)" fill="url(#noteGrad)"/>
+    <ellipse cx="154" cy="124" rx="108" ry="82" transform="rotate(-24 144 124)" fill="url(#noteGrad)"/>
+
+    <!-- Glossy specular highlight ellipses on note heads -->
+    <ellipse cx="-214" cy="166" rx="44" ry="20" transform="rotate(-24 -214 166)" fill="#FFFFFF" opacity="0.88"/>
+    <ellipse cx="116" cy="94" rx="44" ry="20" transform="rotate(-24 116 94)" fill="#FFFFFF" opacity="0.88"/>
+  </g>
+</svg>

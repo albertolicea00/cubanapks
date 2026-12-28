@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background (matches app's white icon_background) -->
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+
+  <!-- Artist palette body -->
+  <path d="M512,210 C334,210 198,340 198,512 C198,684 334,814 512,814 C562,814 592,784 592,742 C592,718 578,696 572,674 C566,650 584,624 614,624 L678,624 C766,624 826,554 826,466 C826,320 688,210 512,210 Z" fill="#1A1A1A"/>
+
+  <!-- Thumb hole -->
+  <circle cx="678" cy="518" r="54" fill="#FFFFFF"/>
+
+  <!-- Bold primary paint dabs -->
+  <circle cx="348" cy="560" r="68" fill="#1E88E5"/>
+  <circle cx="390" cy="382" r="68" fill="#E53935"/>
+  <circle cx="578" cy="352" r="68" fill="#FFC107"/>
+</svg>

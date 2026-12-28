@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="480" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E4D80"/>
+      <stop offset="58%" stop-color="#12355B"/>
+      <stop offset="100%" stop-color="#081C33"/>
+    </radialGradient>
+    <pattern id="ledger-lines" width="128" height="80" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="40" x2="128" y2="40" stroke="#8FD6A5" stroke-width="4" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <!-- Deep navy radial glow + subtle horizontal ledger ruled lines -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#ledger-lines)"/>
+
+  <!-- Faint ascending graph bars in the background bottom -->
+  <g fill="#8FD6A5" opacity="0.08">
+    <rect x="136" y="852" width="54" height="108" rx="14"/>
+    <rect x="220" y="818" width="54" height="142" rx="14"/>
+    <rect x="750" y="812" width="54" height="148" rx="14"/>
+    <rect x="834" y="772" width="54" height="188" rx="14"/>
+  </g>
+
+  <!-- Subtle corner border frame & diamonds -->
+  <rect x="64" y="64" width="896" height="896" rx="48" fill="none" stroke="#8FD6A5" stroke-width="8" opacity="0.16"/>
+  <g fill="#8FD6A5" opacity="0.22">
+    <polygon points="122,102 142,122 122,142 102,122"/>
+    <polygon points="902,102 922,122 902,142 882,122"/>
+    <polygon points="122,882 142,902 122,922 102,902"/>
+    <polygon points="902,882 922,902 902,922 882,902"/>
+  </g>
+
+  <!-- Hardcover backing in mint green -->
+  <rect x="176" y="290" width="672" height="466" rx="40" fill="#8FD6A5"/>
+
+  <!-- Left white open page -->
+  <path d="M214,284 Q346,246 492,296 L492,718 Q346,668 214,706 Z" fill="#FFFFFF"/>
+
+  <!-- Right white open page -->
+  <path d="M810,284 Q678,246 532,296 L532,718 Q678,668 810,706 Z" fill="#FFFFFF"/>
+
+  <!-- Center spine crease -->
+  <rect x="492" y="292" width="40" height="432" rx="16" fill="#0A213A"/>
+
+  <!-- Left page ledger lines -->
+  <g fill="#12355B">
+    <rect x="262" y="380" width="178" height="28" rx="14"/>
+    <rect x="262" y="454" width="178" height="28" rx="14"/>
+    <rect x="262" y="528" width="132" height="28" rx="14"/>
+    <rect x="262" y="602" width="158" height="28" rx="14"/>
+  </g>
+
+  <!-- Right page upward bar chart (income/profit summary) -->
+  <rect x="582" y="524" width="46" height="104" rx="14" fill="#12355B"/>
+  <rect x="650" y="460" width="46" height="168" rx="14" fill="#8FD6A5"/>
+  <rect x="718" y="384" width="46" height="244" rx="14" fill="#12355B"/>
+</svg>

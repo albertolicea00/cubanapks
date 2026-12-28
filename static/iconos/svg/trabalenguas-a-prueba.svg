@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="68%">
+      <stop offset="0%" stop-color="#D12626"/>
+      <stop offset="100%" stop-color="#7A1111"/>
+    </radialGradient>
+    <filter id="doodleShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#450606" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Rich crimson-red radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Subtle faint doodle arcs around margins -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-opacity="0.11">
+    <path d="M 118 242 C 138 152, 224 114, 286 146" stroke-width="18"/>
+    <path d="M 886 218 C 912 290, 888 362, 836 392" stroke-width="16"/>
+    <path d="M 128 746 C 110 822, 168 898, 250 886" stroke-width="18"/>
+    <path d="M 756 876 C 838 886, 902 820, 892 742" stroke-width="16"/>
+    <circle cx="188" cy="496" r="14" fill="#FFFFFF" fill-opacity="0.12" stroke="none"/>
+    <circle cx="844" cy="542" r="12" fill="#FFFFFF" fill-opacity="0.12" stroke="none"/>
+  </g>
+
+  <!-- Playful chunky tangled scribble ("garabato") -->
+  <g filter="url(#doodleShadow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Primary continuous cream-white looped scribble -->
+    <path d="M 226 682
+             C 162 560, 270 296, 444 268
+             C 626 238, 668 456, 514 510
+             C 368 562, 240 426, 316 322
+             C 394 214, 718 214, 766 376
+             C 818 552, 574 734, 424 662
+             C 280 592, 412 374, 594 402
+             C 782 432, 846 654, 720 742
+             C 608 820, 440 760, 466 644"
+          stroke="#FFF7E6" stroke-width="64"/>
+
+    <!-- Crisp gold highlight loop interwoven for punch & rhythm -->
+    <path d="M 316 322
+             C 394 214, 718 214, 766 376
+             C 806 510, 668 656, 520 676"
+          stroke="#FFD166" stroke-width="34"/>
+  </g>
+</svg>

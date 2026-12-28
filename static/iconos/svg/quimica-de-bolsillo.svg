@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="490" r="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8153CF"/>
+      <stop offset="58%" stop-color="#6A3FB5"/>
+      <stop offset="100%" stop-color="#452480"/>
+    </radialGradient>
+    <!-- Subtle hexagonal molecular bond grid -->
+    <pattern id="hex-grid" width="138.56" height="120" patternUnits="userSpaceOnUse">
+      <path d="M34.64,0 L103.92,0 L138.56,60 L103.92,120 L34.64,120 L0,60 Z" fill="none" stroke="#A6F2EC" stroke-width="5" opacity="0.11"/>
+      <circle cx="34.64" cy="0" r="5" fill="#A6F2EC" opacity="0.14"/>
+      <circle cx="103.92" cy="0" r="5" fill="#A6F2EC" opacity="0.14"/>
+      <circle cx="0" cy="60" r="5" fill="#A6F2EC" opacity="0.14"/>
+      <circle cx="138.56" cy="60" r="5" fill="#A6F2EC" opacity="0.14"/>
+    </pattern>
+    <!-- Clip path for inner conical flask body -->
+    <clipPath id="flask-inner">
+      <path d="M446,312 L578,312 L578,448 L758,722 Q776,750 742,750 L282,750 Q248,750 266,722 L446,448 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#hex-grid)"/>
+
+  <!-- Soft halo behind flask -->
+  <circle cx="512" cy="540" r="340" fill="#A6F2EC" opacity="0.06"/>
+
+  <!-- Tiny floating teal bubbles in background -->
+  <g fill="#6FE5DB">
+    <circle cx="448" cy="144" r="18" opacity="0.34"/>
+    <circle cx="648" cy="138" r="14" opacity="0.28"/>
+    <circle cx="222" cy="242" r="24" opacity="0.22"/>
+    <circle cx="176" cy="356" r="14" opacity="0.28"/>
+    <circle cx="814" cy="288" r="22" opacity="0.24"/>
+    <circle cx="868" cy="432" r="14" opacity="0.26"/>
+    <circle cx="152" cy="792" r="18" opacity="0.22"/>
+    <circle cx="878" cy="828" r="20" opacity="0.22"/>
+  </g>
+  <g fill="none" stroke="#A6F2EC" stroke-width="6" opacity="0.24">
+    <circle cx="296" cy="368" r="22"/>
+    <circle cx="766" cy="396" r="26"/>
+  </g>
+
+  <!-- Rising bubble above flask -->
+  <circle cx="564" cy="216" r="36" fill="#6FE5DB"/>
+
+  <!-- Outer flask body (crisp white silhouette) -->
+  <path d="M412,282 L612,282 L612,438 L802,728 Q834,778 776,790 Q762,794 748,794 L276,794 Q212,794 218,738 Q220,728 222,724 L412,438 Z" fill="#FBF9FF"/>
+
+  <!-- Inner deep violet hollow cavity -->
+  <path d="M446,312 L578,312 L578,448 L758,722 Q776,750 742,750 L282,750 Q248,750 266,722 L446,448 Z" fill="#452480"/>
+
+  <!-- Bright teal liquid clipped cleanly inside the flask -->
+  <g clip-path="url(#flask-inner)">
+    <rect x="200" y="544" width="624" height="240" fill="#6FE5DB"/>
+    <!-- Subtle wave crest highlight -->
+    <path d="M230,544 Q370,510 512,544 T794,544 L794,574 L230,574 Z" fill="#A6F2EC"/>
+    <!-- Two crisp bubbles inside liquid -->
+    <circle cx="446" cy="642" r="34" fill="#FBF9FF"/>
+    <circle cx="578" cy="692" r="24" fill="#FBF9FF"/>
+  </g>
+
+  <!-- Bubble floating inside flask neck -->
+  <circle cx="502" cy="442" r="28" fill="#6FE5DB"/>
+
+  <!-- Rounded top lip/rim -->
+  <rect x="372" y="266" width="280" height="58" rx="29" fill="#FBF9FF"/>
+</svg>

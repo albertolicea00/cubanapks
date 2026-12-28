@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="512" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D56B8"/>
+      <stop offset="60%" stop-color="#1F3F8F"/>
+      <stop offset="100%" stop-color="#122659"/>
+    </radialGradient>
+    <!-- Seamless ticket cutout mask for notches, perforation & stub dots -->
+    <mask id="ticket-mask">
+      <rect x="-320" y="-200" width="640" height="400" fill="#FFFFFF"/>
+      <circle cx="-306" cy="0" r="60" fill="#000000"/>
+      <circle cx="306" cy="0" r="60" fill="#000000"/>
+      <line x1="126" y1="-156" x2="126" y2="156"
+            stroke="#000000" stroke-width="26" stroke-linecap="round" stroke-dasharray="10 50"/>
+      <circle cx="204" cy="-68" r="20" fill="#000000"/>
+      <circle cx="204" cy="0" r="20" fill="#000000"/>
+      <circle cx="204" cy="68" r="20" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle radiating sunburst rays from center (12 crisp wedges) -->
+  <g fill="#F5CF67" opacity="0.08" transform="translate(512 512)">
+    <polygon points="0,0 -110,-800 110,-800"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(30)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(60)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(90)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(120)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(150)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(180)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(210)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(240)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(270)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(300)"/>
+    <polygon points="0,0 -110,-800 110,-800" transform="rotate(330)"/>
+  </g>
+
+  <!-- Tiny confetti dots & diamonds in margins -->
+  <g fill="#F5CF67" opacity="0.30">
+    <polygon points="164,144 184,164 164,184 144,164"/>
+    <polygon points="866,808 886,828 866,848 846,828"/>
+    <circle cx="840" cy="182" r="14"/>
+    <circle cx="172" cy="836" r="14"/>
+    <circle cx="312" cy="176" r="9"/>
+    <circle cx="716" cy="842" r="9"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.24">
+    <polygon points="846,272 862,288 846,304 830,288"/>
+    <polygon points="166,736 182,752 166,768 150,752"/>
+    <circle cx="240" cy="242" r="10"/>
+    <circle cx="786" cy="770" r="10"/>
+    <path d="M512,138 Q512,162 536,162 Q512,162 512,186 Q512,162 488,162 Q512,162 512,138 Z"/>
+    <path d="M526,832 Q526,854 548,854 Q526,854 526,876 Q526,854 504,854 Q526,854 526,832 Z"/>
+  </g>
+
+  <!-- Classic notched raffle ticket tilted playfully -->
+  <g transform="translate(512 512) rotate(-14)">
+    <!-- Ticket body with clean masked cutouts -->
+    <rect x="-306" y="-190" width="612" height="380" rx="44" fill="#F5CF67" mask="url(#ticket-mask)"/>
+
+    <!-- Crisp white verification badge circle on main panel -->
+    <circle cx="-68" cy="0" r="106" fill="#FFFFFF"/>
+
+    <!-- Bold navy checkmark inside badge ("sorteo claro y comprobable") -->
+    <path d="M-116,2 L-82,36 L-18,-36"
+          fill="none" stroke="#1F3F8F" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

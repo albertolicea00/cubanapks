@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="456" r="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#367B5C"/>
+      <stop offset="60%" stop-color="#2A6048"/>
+      <stop offset="100%" stop-color="#173A2B"/>
+    </radialGradient>
+    <pattern id="doc-rules" width="1024" height="84" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="84" x2="1024" y2="84" stroke="#9BD6BA" stroke-width="3" opacity="0.13"/>
+    </pattern>
+    <mask id="doc-cutout">
+      <rect width="1024" height="1024" fill="#FFFFFF"/>
+      <circle cx="634" cy="680" r="152" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- Rich forest-green radial gradient + subtle ruled document lines -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#doc-rules)"/>
+
+  <!-- Subtle inset frame border -->
+  <rect x="64" y="64" width="896" height="896" rx="48" fill="none" stroke="#9BD6BA" stroke-width="8" opacity="0.16"/>
+
+  <!-- Subtle corner calendar/binder dots -->
+  <g fill="#FFCB6B" opacity="0.28">
+    <circle cx="122" cy="122" r="14"/>
+    <circle cx="902" cy="122" r="14"/>
+    <circle cx="122" cy="902" r="14"/>
+    <circle cx="902" cy="902" r="14"/>
+  </g>
+  <g fill="#9BD6BA" opacity="0.20">
+    <circle cx="166" cy="122" r="8"/>
+    <circle cx="858" cy="122" r="8"/>
+    <circle cx="166" cy="902" r="8"/>
+    <circle cx="858" cy="902" r="8"/>
+  </g>
+
+  <!-- Main document body with seamless mask cutout for clock badge -->
+  <g mask="url(#doc-cutout)">
+    <path d="M294,196 L562,196 L690,324 L690,748 Q690,792 646,792 L294,792 Q250,792 250,748 L250,240 Q250,196 294,196 Z"
+          fill="#FFFFFF"/>
+
+    <!-- Folded corner triangle -->
+    <path d="M562,196 L562,296 Q562,324 590,324 L690,324 Z" fill="#FFCB6B"/>
+
+    <!-- Crisp document lines -->
+    <rect x="322" y="378" width="218" height="40" rx="20" fill="#2A6048"/>
+    <rect x="322" y="468" width="276" height="40" rx="20" fill="#2A6048"/>
+    <rect x="322" y="558" width="184" height="40" rx="20" fill="#2A6048"/>
+  </g>
+
+  <!-- Amber clock / expiration badge -->
+  <circle cx="634" cy="680" r="120" fill="#FFCB6B"/>
+
+  <!-- Clock hands (bold, rounded) -->
+  <path d="M634,606 L634,680 L692,714"
+        fill="none" stroke="#2A6048" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

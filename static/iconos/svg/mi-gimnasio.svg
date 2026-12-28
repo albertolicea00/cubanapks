@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Base dark olive background -->
+  <rect width="1024" height="1024" fill="#253900"/>
+
+  <!-- Concentric growing circles ("bolas cada vez más grandes") -->
+  <circle cx="512" cy="512" r="640" fill="#2E4600"/>
+  <circle cx="512" cy="512" r="510" fill="#375300"/>
+  <circle cx="512" cy="512" r="395" fill="#426300"/>
+  <circle cx="512" cy="512" r="290" fill="#4E7500"/>
+  <circle cx="512" cy="512" r="190" fill="#5D8C00"/>
+
+  <!-- Chunky tilted dumbbell -->
+  <g transform="translate(512 512) rotate(-32) translate(-512 -512)">
+    <!-- Center grip bar -->
+    <rect x="296" y="468" width="432" height="88" rx="44" fill="#FFFFFF"/>
+
+    <!-- Left outer weight plate -->
+    <rect x="192" y="362" width="88" height="300" rx="38" fill="#C8F04B"/>
+    <!-- Left inner weight plate -->
+    <rect x="298" y="314" width="104" height="396" rx="42" fill="#FFFFFF"/>
+
+    <!-- Right inner weight plate -->
+    <rect x="622" y="314" width="104" height="396" rx="42" fill="#FFFFFF"/>
+    <!-- Right outer weight plate -->
+    <rect x="744" y="362" width="88" height="300" rx="38" fill="#C8F04B"/>
+
+    <!-- Crisp collar bands separating inner plates and bar -->
+    <rect x="402" y="428" width="36" height="168" rx="18" fill="#253900"/>
+    <rect x="586" y="428" width="36" height="168" rx="18" fill="#253900"/>
+  </g>
+</svg>

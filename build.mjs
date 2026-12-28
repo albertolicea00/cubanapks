@@ -14,13 +14,14 @@ const { clarity } = site;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`;
-// Con static/iconos/<slug>.svg se ve el icono real de la app; sin él, un símbolo de icons.svg.
-const ownIcons = new Set((await readdir(join(root, 'static/iconos'))).map((f) => f.replace(/\.svg$/, '')));
-const appIcon = (app, cls = '') => (ownIcons.has(app.slug) ? `<img class="app-icon is-own ${cls}" src="/iconos/${app.slug}.svg" alt="">` : `<span class="app-icon ${cls}">${icon(app.icon)}</span>`);
+// Icono de cada app: static/iconos/webp/<slug>.webp. El original está en static/iconos/svg.
+const appIcon = (app, cls = '') => `<img class="app-icon ${cls}" src="/iconos/webp/${app.slug}.webp" alt="" width="${cls ? 80 : 48}" height="${cls ? 80 : 48}"${cls ? '' : ' loading="lazy"'} decoding="async">`;
 const price = (app) => (app.freeFor ? `Gratis o ${app.price} CUP` : app.price ? `${app.price} CUP` : 'Gratis');
 const internet = (app) => app.internet || [app.online && `Opcional, para ${app.online.purpose}`, app.price && (app.online ? 'también para la licencia' : 'Solo para la licencia')].filter(Boolean).join('; ') || 'No necesita';
 const available = (app) => app.status === 'available';
-const status = (app) => (available(app) ? 'Disponible en Apklis' : 'Próximamente');
+const pending = (app) => app.status === 'pending';
+const status = (app) => (available(app) ? 'Disponible en Apklis' : pending(app) ? 'Pendiente' : 'Próximamente');
+const statusTag = (app) => `<span class="status${available(app) ? ' is-live' : pending(app) ? ' is-pending' : ''}">${status(app)}</span>`;
 const accent = (app) => `style="--accent:${app.accent}"`;
 const legalUrl = (app, kind) => app.legal?.[kind] || `/apps/${app.slug}/${kind}`;
 const store = (app) => `https://www.apklis.cu/application/${app.package}`;
@@ -120,8 +121,26 @@ const card = (app) => `<li data-card data-cat="${app.category}" data-text="${esc
 <a class="card" href="/apps/${app.slug}" ${accent(app)}>
 ${appIcon(app)}
 <span class="card-text"><strong class="title">${esc(app.name)}</strong><span>${esc(app.summary)}</span></span>
-<span class="card-foot"><span class="price">${price(app)}</span><span class="status${available(app) ? ' is-live' : ''}">${status(app)}</span></span>
+<span class="card-foot"><span class="price">${price(app)}</span>${statusTag(app)}</span>
 </a></li>`;
+
+// Lo que se puede hacer con la app: descargarla, o esperar a que salga.
+function action(app) {
+  const web = app.web ? `<p class="links"><a href="${app.web}" rel="noopener">Visitar su web</a></p>` : '';
+  const github = app.github ? `<a class="btn btn-github" href="${app.github}/releases/latest" rel="noopener">${icon('github')}Descargar de GitHub</a>` : '';
+  const apart = app.separate ? 'La de Apklis y la de GitHub se instalan como dos apps distintas y no comparten tus datos.' : 'Actualízala siempre desde el mismo sitio. Para cambiar de uno a otro tendrías que desinstalarla y perderías sus datos.';
+  const note = github ? `<p class="small">${apart}</p>` : '';
+  if (available(app)) {
+    const text = app.freeFor ? `Es gratis para ${app.freeFor}. La licencia para ${app.paidFor} se compra dentro de la app, una sola vez.`
+      : app.price ? 'La licencia se compra dentro de la app, una sola vez.'
+      : app.support ? 'Es gratis. Si quieres, puedes apoyar el proyecto desde la versión de Apklis; no desbloquea nada.' : 'Es gratis, sin anuncios ni compras.';
+    return `<h2 id="accion">Ya está en Apklis</h2><p>${text}</p><a class="btn btn-apklis" href="${store(app)}" rel="noopener"><img src="/apklis.png" alt="" width="24" height="20">Ver en Apklis</a>${github}${web}${note}`;
+  }
+  if (pending(app)) {
+    return `<h2 id="accion">Pendiente en Apklis</h2><p>Ya está lista y falta que salga en Apklis. ${github ? 'Mientras tanto, puedes descargarla de GitHub.' : 'Apúntate si te interesa. Por ahora no envío correos: cuando salga, lo verás en esta página.'}</p>${github || form({ app, id: 'correo' })}${web}${note}`;
+  }
+  return `<h2 id="accion">Lista de espera</h2><p>Apúntate si te interesa ${esc(app.name)}. Por ahora no envío correos: cuando salga, lo verás en esta página.</p>${form({ app, id: 'correo' })}`;
+}
 
 const many = `+100`;
 const live = apps.filter(available).length;
@@ -132,7 +151,7 @@ await page('/', {
   body: `<section class="hero">
 ${tendedera}
 <div><h1>${many} apps cubanas para resolver</h1>
-<p class="lead">Gratis o de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? ' Las primeras ya se pueden descargar; para las demás, únete a su lista de espera.' : ' Las estoy preparando: elige la tuya y únete a su lista de espera.'}</p></div>
+<p class="lead">Gratis o de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? ' Algunas ya se pueden descargar; para las demás, únete a su lista de espera.' : ' Las estoy preparando: elige la tuya y únete a su lista de espera.'}</p></div>
 <div class="search"><label class="only-reader" for="buscador">Encuentra lo que necesitas</label>
 <div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, medicinas, dominó…" autocomplete="off" enterkeyhint="search"></div></div>
 <div class="chips" role="group" aria-label="Categorías">${site.categories.map((c) => `<button class="chip" type="button" data-chip="${c}" aria-pressed="false">${c}</button>`).join('')}</div>
@@ -155,26 +174,24 @@ for (const app of apps) {
   const permissions = app.permissions?.join('. ') || 'Ninguno especial';
   await page(`/apps/${app.slug}`, {
     title: `${app.name}: app Android ${app.freeFor ? `gratis o por ${app.price} CUP` : app.price ? `por ${app.price} CUP` : 'gratis'} | ${site.name}`,
-    description: `${app.summary} ${status(app)}${available(app) ? '' : ' en Apklis'}.`,
+    description: `${app.summary} ${available(app) ? 'Disponible' : pending(app) ? 'Pendiente de salir' : 'Próximamente'} en Apklis.`,
     attrs: `class="app-page" ${accent(app)}`,
     body: `<p class="crumb"><a href="/">${icon('arrow_back')}Todas las apps</a></p>
 <div class="detail"><div class="col">
 <section class="app-head">${appIcon(app, 'big')}
 <div><h1>${esc(app.name)}</h1><p class="lead">${esc(app.summary)}</p>
-<p class="tags"><span class="price">${price(app)}</span><span class="status${available(app) ? ' is-live' : ''}">${status(app)}</span></p></div></section>
+<p class="tags"><span class="price">${price(app)}</span>${statusTag(app)}</p></div></section>
 ${shots[app.slug] ? `<section class="shots" aria-labelledby="capturas"><h2 class="only-reader" id="capturas">Capturas de pantalla</h2>
 <ul style="--n:${Math.min(shots[app.slug].length, 4)}">${shots[app.slug].map((src, i, all) => `<li${i > 3 ? ' hidden' : ''}><a href="${src}" data-shot><img src="${src}" alt="Captura ${i + 1} de ${esc(app.name)}" loading="lazy" decoding="async">${i === 3 && all.length > 4 ? `<span class="shot-more">+${all.length - 4}<span class="only-reader"> capturas más</span></span>` : ''}</a></li>`).join('')}</ul></section>` : ''}
 <div class="about">
-${available(app) ? '' : '<p class="note">Esto es lo previsto para la primera versión. Puede cambiar antes de publicarse.</p>'}
+${available(app) || pending(app) ? '' : '<p class="note">Esto es lo previsto para la primera versión. Puede cambiar antes de publicarse.</p>'}
 <section class="panel"><h2>Lo que hace</h2>${list(app.does, 'check')}</section>
 <section class="panel"><h2>Lo que no hace</h2>${list(app.doesNot, 'close')}</section>
 <section class="panel"><h2>Antes de usarla</h2><p>${esc(app.warning)}</p></section>
 </div>
 </div><div class="col">
 <section class="panel action" aria-labelledby="accion">
-${available(app)
-    ? `<h2 id="accion">Ya está en Apklis</h2><p>${app.freeFor ? `Es gratis para ${app.freeFor}. La licencia para ${app.paidFor} se compra dentro de la app, una sola vez.` : app.price ? 'La licencia se compra dentro de la app, una sola vez.' : app.github ? 'Es gratis. Si quieres, puedes apoyar el proyecto desde la versión de Apklis; no desbloquea nada.' : 'Es gratis, sin anuncios ni compras.'}</p><a class="btn btn-apklis" href="${store(app)}" rel="noopener"><img src="/apklis.png" alt="" width="24" height="20">Ver en Apklis</a>${app.github ? `<a class="btn btn-github" href="${app.github}/releases/latest" rel="noopener">${icon('github')}Descargar de GitHub</a>` : ''}${app.web ? `<p class="links"><a href="${app.web}" rel="noopener">Visitar su web</a></p>` : ''}${app.github ? '<p class="small">Actualízala siempre desde el mismo sitio. Para cambiar de uno a otro tendrías que desinstalarla y perderías sus datos.</p>' : ''}`
-    : `<h2 id="accion">Lista de espera</h2><p>Apúntate si te interesa ${esc(app.name)}. Por ahora no envío correos: cuando salga, lo verás en esta página.</p>${form({ app, id: 'correo' })}`}
+${action(app)}
 </section>
 <div class="side">
 <section class="panel"><h2>Datos de la app</h2>
@@ -190,7 +207,7 @@ ${available(app)
       description: doc.summary,
       analytics: false,
       attrs: `class="app-page" ${accent(app)}`,
-      body: legal({ doc, label, kind, base: `/apps/${app.slug}`, name: app.name, back: [`/apps/${app.slug}`, `Volver a ${app.name}`], mark: appIcon(app), draft: !available(app) }),
+      body: legal({ doc, label, kind, base: `/apps/${app.slug}`, name: app.name, back: [`/apps/${app.slug}`, `Volver a ${app.name}`], mark: appIcon(app), draft: app.status === 'soon' }),
     });
   }
 }

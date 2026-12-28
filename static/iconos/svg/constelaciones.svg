@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#0B1026"/>
+
+  <!-- Constellation connecting lines (Big Dipper / Osa Mayor) -->
+  <polyline points="236,418 358,364 468,424 560,516 774,476 742,672 528,672 560,516"
+            fill="none" stroke="#4D66A3" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Hero stars as crisp 4-point sparkles -->
+  <path d="M236,344 L254,400 L310,418 L254,436 L236,492 L218,436 L162,418 L218,400 Z" fill="#F0CC6A"/>
+  <path d="M774,412 L790,460 L838,476 L790,492 L774,540 L758,492 L710,476 L758,460 Z" fill="#F0CC6A"/>
+  <path d="M528,616 L542,658 L584,672 L542,686 L528,728 L514,686 L472,672 L514,658 Z" fill="#F0CC6A"/>
+
+  <!-- Bright circular star nodes -->
+  <circle cx="358" cy="364" r="32" fill="#FFFFFF"/>
+  <circle cx="468" cy="424" r="28" fill="#F0CC6A"/>
+  <circle cx="560" cy="516" r="36" fill="#FFFFFF"/>
+  <circle cx="742" cy="672" r="32" fill="#FFFFFF"/>
+
+  <!-- Tiny inner cores on hero sparkles -->
+  <circle cx="236" cy="418" r="18" fill="#FFFFFF"/>
+  <circle cx="774" cy="476" r="16" fill="#FFFFFF"/>
+  <circle cx="528" cy="672" r="14" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="46%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#254BA3"/>
+      <stop offset="100%" stop-color="#142A61"/>
+    </radialGradient>
+    <linearGradient id="rulerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4C2"/>
+      <stop offset="100%" stop-color="#FDE047"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich royal-blue radial background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Subtle crisp math grid background -->
+  <g stroke="#FFFFFF" stroke-width="3" opacity="0.09">
+    <line x1="128" y1="0" x2="128" y2="1024"/>
+    <line x1="256" y1="0" x2="256" y2="1024"/>
+    <line x1="384" y1="0" x2="384" y2="1024"/>
+    <line x1="512" y1="0" x2="512" y2="1024"/>
+    <line x1="640" y1="0" x2="640" y2="1024"/>
+    <line x1="768" y1="0" x2="768" y2="1024"/>
+    <line x1="896" y1="0" x2="896" y2="1024"/>
+    <line x1="0" y1="128" x2="1024" y2="128"/>
+    <line x1="0" y1="256" x2="1024" y2="256"/>
+    <line x1="0" y1="384" x2="1024" y2="384"/>
+    <line x1="0" y1="512" x2="1024" y2="512"/>
+    <line x1="0" y1="640" x2="1024" y2="640"/>
+    <line x1="0" y1="768" x2="1024" y2="768"/>
+    <line x1="0" y1="896" x2="1024" y2="896"/>
+  </g>
+
+  <!-- Isometric 3D Gold Cube (slightly lifted to balance with drafting ruler below) -->
+  <g transform="translate(0 -48)">
+    <!-- Soft shadow -->
+    <g opacity="0.22" transform="translate(0 24)">
+      <polygon points="512,182 758,322 512,462 266,322" fill="#081434" stroke="#081434" stroke-width="18" stroke-linejoin="round"/>
+      <polygon points="252,354 494,492 494,768 252,630" fill="#081434" stroke="#081434" stroke-width="18" stroke-linejoin="round"/>
+      <polygon points="772,354 530,492 530,768 772,630" fill="#081434" stroke="#081434" stroke-width="18" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Top face (lightest gold) -->
+    <polygon points="512,182 758,322 512,462 266,322" fill="#FFE68A" stroke="#FFE68A" stroke-width="18" stroke-linejoin="round"/>
+
+    <!-- Left face (mid gold) -->
+    <polygon points="252,354 494,492 494,768 252,630" fill="#FFD95A" stroke="#FFD95A" stroke-width="18" stroke-linejoin="round"/>
+    <!-- Right face (deep gold) -->
+    <polygon points="772,354 530,492 530,768 772,630" fill="#E6AE22" stroke="#E6AE22" stroke-width="18" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Crisp yellow/cream drafting ruler (regla) angled across foreground -->
+  <g transform="translate(512 738) rotate(-14)">
+    <!-- Drop shadow -->
+    <rect x="-382" y="-76" width="764" height="176" rx="28" fill="#091536" opacity="0.34" transform="translate(0 18)"/>
+
+    <!-- Ruler body -->
+    <rect x="-382" y="-88" width="764" height="176" rx="28" fill="url(#rulerGrad)" stroke="#EAB308" stroke-width="8"/>
+
+    <!-- Subtle inner lower bevel highlight -->
+    <rect x="-354" y="34" width="708" height="30" rx="12" fill="#EAB308" opacity="0.28"/>
+
+    <!-- Hanging hole on right side -->
+    <circle cx="318" cy="14" r="22" fill="#183273"/>
+
+    <!-- Bold dark navy ruler tick marks along top edge (alternating major/minor) -->
+    <g stroke="#142A61" stroke-linecap="round">
+      <line x1="-304" y1="-84" x2="-304" y2="-10" stroke-width="18"/>
+      <line x1="-244" y1="-84" x2="-244" y2="-38" stroke-width="14"/>
+      <line x1="-184" y1="-84" x2="-184" y2="-10" stroke-width="18"/>
+      <line x1="-124" y1="-84" x2="-124" y2="-38" stroke-width="14"/>
+      <line x1="-64"  y1="-84" x2="-64"  y2="-10" stroke-width="18"/>
+      <line x1="-4"   y1="-84" x2="-4"   y2="-38" stroke-width="14"/>
+      <line x1="56"   y1="-84" x2="56"   y2="-10" stroke-width="18"/>
+      <line x1="116"  y1="-84" x2="116"  y2="-38" stroke-width="14"/>
+      <line x1="176"  y1="-84" x2="176"  y2="-10" stroke-width="18"/>
+      <line x1="236"  y1="-84" x2="236"  y2="-38" stroke-width="14"/>
+      <line x1="296"  y1="-84" x2="296"  y2="-10" stroke-width="18"/>
+    </g>
+  </g>
+</svg>

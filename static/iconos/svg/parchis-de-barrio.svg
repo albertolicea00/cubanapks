@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#2D74EC"/>
+      <stop offset="100%" stop-color="#103684"/>
+    </radialGradient>
+    <filter id="boardShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#071B4D" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <!-- Rich warm royal-blue radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Subtle geometric dice dots & diamonds around outer margin -->
+  <g fill="#FFFFFF" opacity="0.12">
+    <circle cx="118" cy="118" r="18"/>
+    <circle cx="906" cy="118" r="18"/>
+    <circle cx="118" cy="906" r="18"/>
+    <circle cx="906" cy="906" r="18"/>
+    <polygon points="512,72 536,96 512,120 488,96"/>
+    <polygon points="512,904 536,928 512,952 488,928"/>
+    <polygon points="72,512 96,488 120,512 96,536"/>
+    <polygon points="904,512 928,488 952,512 928,536"/>
+  </g>
+
+  <!-- Simplified bold rounded white Parchís board -->
+  <g filter="url(#boardShadow)">
+    <rect x="180" y="180" width="664" height="664" rx="96" fill="#FFFFFF"/>
+
+    <!-- Top-left: Red quadrant tile -->
+    <rect x="224" y="224" width="234" height="234" rx="52" fill="#E53E3E"/>
+    <circle cx="341" cy="341" r="56" fill="#FFFFFF"/>
+
+    <!-- Top-right: Green quadrant tile -->
+    <rect x="566" y="224" width="234" height="234" rx="52" fill="#22A559"/>
+    <circle cx="683" cy="341" r="56" fill="#FFFFFF"/>
+
+    <!-- Bottom-left: Yellow quadrant tile -->
+    <rect x="224" y="566" width="234" height="234" rx="52" fill="#FACC15"/>
+    <circle cx="341" cy="683" r="56" fill="#FFFFFF"/>
+
+    <!-- Bottom-right: Royal/Cobalt Blue quadrant tile -->
+    <rect x="566" y="566" width="234" height="234" rx="52" fill="#2563EB"/>
+    <circle cx="683" cy="683" r="56" fill="#FFFFFF"/>
+
+    <!-- Clean white center home frame & 4-color diamond -->
+    <polygon points="512,404 620,512 512,620 404,512" fill="#FFFFFF"/>
+    <g stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">
+      <polygon points="424,512 512,424 512,512" fill="#E53E3E"/>
+      <polygon points="512,424 600,512 512,512" fill="#22A559"/>
+      <polygon points="600,512 512,600 512,512" fill="#2563EB"/>
+      <polygon points="512,600 424,512 512,512" fill="#FACC15"/>
+    </g>
+    <circle cx="512" cy="512" r="24" fill="#FFFFFF"/>
+  </g>
+</svg>

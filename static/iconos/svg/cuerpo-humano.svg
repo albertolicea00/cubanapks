@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="medBg" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#1B8A9E"/>
+      <stop offset="56%" stop-color="#115E6E"/>
+      <stop offset="100%" stop-color="#0A3642"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rich medical-teal radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#medBg)"/>
+
+  <!-- Delicate geometric anatomical grid -->
+  <g stroke="#FFFFFF" stroke-width="2" opacity="0.07">
+    <line x1="512" y1="0" x2="512" y2="1024"/>
+    <line x1="0" y1="512" x2="1024" y2="512"/>
+    <line x1="256" y1="0" x2="256" y2="1024"/>
+    <line x1="768" y1="0" x2="768" y2="1024"/>
+    <line x1="0" y1="256" x2="1024" y2="256"/>
+    <line x1="0" y1="768" x2="1024" y2="768"/>
+  </g>
+
+  <!-- Subtle faint concentric Vitruvian aura rings -->
+  <g fill="none" stroke="#80E8F2">
+    <circle cx="512" cy="512" r="308" stroke-width="14" opacity="0.16"/>
+    <circle cx="512" cy="512" r="426" stroke-width="10" opacity="0.09"/>
+  </g>
+
+  <!-- Soft horizontal ECG pulse line behind figure -->
+  <path d="M0,518 L244,518 L286,448 L334,586 L378,488 L406,518 L618,518 L652,462 L696,574 L738,494 L768,518 L1024,518"
+        fill="none" stroke="#7AE8F2" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity="0.28"/>
+
+  <!-- Head -->
+  <circle cx="512" cy="248" r="80" fill="#FFB4A2"/>
+
+  <!-- Naturally curved raised arms (Vitruvian/anatomical gesture) -->
+  <path d="M234,344 Q358,396 512,396 Q666,396 790,344" fill="none" stroke="#FFB4A2" stroke-width="64" stroke-linecap="round"/>
+
+  <!-- Rounded torso (shoulders slightly wider than waist) -->
+  <path d="M402,382 Q512,356 622,382 L602,598 Q598,644 554,644 L470,644 Q426,644 422,598 Z" fill="#FFB4A2"/>
+
+  <!-- Legs -->
+  <path d="M458,592 L442,796" fill="none" stroke="#FFB4A2" stroke-width="74" stroke-linecap="round"/>
+  <path d="M566,592 L582,796" fill="none" stroke="#FFB4A2" stroke-width="74" stroke-linecap="round"/>
+
+  <!-- Clean inner heart emblem (anatomical focus, NO red cross) -->
+  <path d="M512,556 C512,556 456,518 456,476 C456,454 474,438 494,438 C505,438 510,445 512,451 C514,445 519,438 530,438 C550,438 568,454 568,476 C568,518 512,556 512,556 Z" fill="#FFF9F0"/>
+</svg>

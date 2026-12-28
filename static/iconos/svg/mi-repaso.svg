@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="460" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E7094"/>
+      <stop offset="60%" stop-color="#2F5673"/>
+      <stop offset="100%" stop-color="#1C364A"/>
+    </radialGradient>
+    <pattern id="notebook-lines" width="1024" height="68" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="64" x2="1024" y2="64" stroke="#FFFFFF" stroke-width="5" opacity="0.08"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <!-- Subtle notebook ruled lines -->
+  <rect width="1024" height="1024" fill="url(#notebook-lines)"/>
+  <!-- Faint vertical notebook margin line -->
+  <line x1="128" y1="0" x2="128" y2="1024" stroke="#FFD65A" stroke-width="6" opacity="0.14"/>
+
+  <!-- Soft radial aura behind the cap -->
+  <circle cx="512" cy="480" r="340" fill="#FFFFFF" opacity="0.05"/>
+
+  <!-- Crisp 4-point star/sparkle accents around the cap -->
+  <path d="M230,174 Q230,214 270,214 Q230,214 230,254 Q230,214 190,214 Q230,214 230,174 Z" fill="#FFFFFF" opacity="0.72"/>
+  <path d="M812,188 Q812,222 846,222 Q812,222 812,256 Q812,222 778,222 Q812,222 812,188 Z" fill="#FFD65A" opacity="0.88"/>
+  <path d="M206,722 Q206,748 232,748 Q206,748 206,774 Q206,748 180,748 Q206,748 206,722 Z" fill="#FFD65A" opacity="0.50"/>
+  <circle cx="294" cy="148" r="10" fill="#FFD65A" opacity="0.45"/>
+  <circle cx="872" cy="296" r="11" fill="#FFFFFF" opacity="0.34"/>
+  <circle cx="176" cy="642" r="9" fill="#FFFFFF" opacity="0.28"/>
+
+  <!-- Cap skull base underneath mortarboard -->
+  <path d="M312,482 L312,672 C312,732 406,772 512,772 C618,772 712,732 712,672 L712,482 Z" fill="#1C364A"/>
+
+  <!-- Mortarboard diamond top -->
+  <path d="M512,232 L846,404 L512,576 L178,404 Z" fill="#FFFFFF"/>
+  <path d="M512,232 L846,404 L512,576 L178,404 Z" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linejoin="round"/>
+
+  <!-- Tassel cord & drop in bright gold -->
+  <path d="M512,404 L768,510 L768,668" fill="none" stroke="#FFD65A" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="734" y="654" width="68" height="96" rx="34" fill="#FFD65A"/>
+  <!-- Center button on mortarboard -->
+  <circle cx="512" cy="404" r="32" fill="#FFD65A"/>
+</svg>

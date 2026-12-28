@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="felt" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#1B6B3A"/>
+      <stop offset="100%" stop-color="#0E3B1F"/>
+    </radialGradient>
+    <linearGradient id="ivory" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EDE6D8"/>
+    </linearGradient>
+    <clipPath id="flagClip">
+      <rect x="444" y="218" width="284" height="572" rx="34"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rich deep green Cuban domino table felt -->
+  <rect width="1024" height="1024" fill="url(#felt)"/>
+
+  <!-- Subtle outer felt glow -->
+  <circle cx="512" cy="512" r="350" fill="#278B4C" opacity="0.16"/>
+
+  <!-- BACK TILE (classic ivory domino peeking behind/left, tilted -17 deg) -->
+  <g transform="translate(384 522) rotate(-17) translate(-384 -522)">
+    <!-- Soft table shadow -->
+    <rect x="220" y="216" width="332" height="632" rx="48" fill="#061D0F" opacity="0.42" transform="translate(-8 20)"/>
+    <!-- Thick side edge bevel -->
+    <rect x="218" y="206" width="332" height="632" rx="48" fill="#CFC6B6"/>
+    <!-- Ivory domino face -->
+    <rect x="218" y="198" width="332" height="624" rx="48" fill="url(#ivory)"/>
+
+    <!-- Center horizontal divider bar -->
+    <rect x="256" y="498" width="256" height="24" rx="12" fill="#102116"/>
+    <!-- Brass spinner pin -->
+    <circle cx="384" cy="510" r="18" fill="#F5C542"/>
+
+    <!-- Top half: 6 crisp domino pips (2 cols x 3 rows) -->
+    <g fill="#102116">
+      <circle cx="306" cy="278" r="28"/>
+      <circle cx="462" cy="278" r="28"/>
+      <circle cx="306" cy="356" r="28"/>
+      <circle cx="462" cy="356" r="28"/>
+      <circle cx="306" cy="434" r="28"/>
+      <circle cx="462" cy="434" r="28"/>
+    </g>
+
+    <!-- Bottom half: 5 crisp domino pips -->
+    <g fill="#102116">
+      <circle cx="306" cy="588" r="28"/>
+      <circle cx="462" cy="588" r="28"/>
+      <circle cx="384" cy="666" r="28"/>
+      <circle cx="306" cy="744" r="28"/>
+      <circle cx="462" cy="744" r="28"/>
+    </g>
+    <!-- Accent green center pip -->
+    <circle cx="384" cy="666" r="28" fill="#1B6B3A"/>
+  </g>
+
+  <!-- FRONT TILE (bold Cuban flag domino tile overlapping in front, tilted +11 deg) -->
+  <g transform="translate(586 504) rotate(11) translate(-586 -504)">
+    <!-- Soft shadow cast onto back tile and felt -->
+    <rect x="422" y="206" width="332" height="632" rx="48" fill="#061D0F" opacity="0.46" transform="translate(-20 22)"/>
+    <!-- Thick bottom edge bevel -->
+    <rect x="420" y="198" width="332" height="628" rx="48" fill="#D5CCB9"/>
+    <!-- Crisp ivory domino rim -->
+    <rect x="420" y="188" width="332" height="624" rx="48" fill="#FFFFFF"/>
+
+    <!-- Official Cuban flag artwork clipped cleanly inside the tile face (vertical banner orientation) -->
+    <g clip-path="url(#flagClip)">
+      <!-- 5 equal vertical stripes: Blue, White, Blue, White, Blue -->
+      <rect x="444" y="218" width="57" height="572" fill="#002A8F"/>
+      <rect x="501" y="218" width="57" height="572" fill="#FFFFFF"/>
+      <rect x="558" y="218" width="57" height="572" fill="#002A8F"/>
+      <rect x="615" y="218" width="57" height="572" fill="#FFFFFF"/>
+      <rect x="672" y="218" width="57" height="572" fill="#002A8F"/>
+
+      <!-- Red equilateral chevron triangle at top hoist -->
+      <polygon points="444,218 728,218 586,464" fill="#CF142B"/>
+
+      <!-- Crisp white 5-point Cuban star centered inside the red triangle -->
+      <polygon points="586,262 599,302 641,302 607,326 620,366 586,342 552,366 565,326 531,302 573,302"
+               fill="#FFFFFF"/>
+    </g>
+
+    <!-- Subtle inner glossy bevel border around the flag face -->
+    <rect x="444" y="218" width="284" height="572" rx="34" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.5"/>
+  </g>
+</svg>

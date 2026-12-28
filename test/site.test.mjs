@@ -8,9 +8,10 @@ const apps = JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.ur
 const files = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'));
 const read = (f) => readFileSync(dist + f, 'utf8');
 
-test('hay 108 apps y cada una tiene página, términos y privacidad', () => {
-  assert.equal(apps.length, 108);
-  assert.equal(new Set(apps.map((a) => a.package)).size, 108);
+test('hay 110 apps y cada una tiene página, términos y privacidad', () => {
+  assert.equal(apps.length, 110);
+  for (const { slug } of apps) assert.ok(existsSync(`${dist}iconos/webp/${slug}.webp`) && existsSync(`${dist}iconos/svg/${slug}.svg`), slug);
+  assert.equal(new Set(apps.map((a) => a.package)).size, 110);
   const home = read('index.html');
   for (const { slug, legal } of apps) {
     assert.ok(home.includes(`href="/apps/${slug}"`), slug);
@@ -29,11 +30,12 @@ test('las apps con función en línea no prometen que nada sale del teléfono', 
   }
 });
 
-test('las apps publicadas salen primero y enlazan a sus descargas', () => {
-  assert.deepEqual(apps.slice(0, 4).map((a) => a.slug), ['qvacell', 'doodleshooter', 'llama-con-99', 'casero']);
-  for (const { slug, package: id, github, web } of apps.filter((a) => a.status === 'available')) {
+test('las publicadas y pendientes salen primero y enlazan solo a lo que existe', () => {
+  assert.deepEqual(apps.slice(0, 6).map((a) => a.slug), ['qvacell', 'llama-con-99', 'doodleshooter', 'casero', '4gforce', 'sms-exporter']);
+  for (const { slug, package: id, github, web, status } of apps) {
     const html = read(`apps/${slug}.html`);
-    assert.ok(html.includes(`href="https://www.apklis.cu/application/${id}"`) && html.includes('/releases/latest"') === Boolean(github), slug);
+    assert.equal(html.includes(`href="https://www.apklis.cu/application/${id}"`), status === 'available', slug);
+    assert.ok( html.includes('/releases/latest"') === Boolean(github), slug);
     if (github) assert.ok(html.includes(`href="${github}/releases/latest"`), slug);
     if (web) assert.ok(html.includes(`href="${web}"`), slug);
   }

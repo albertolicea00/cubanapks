@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="470" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9A7400"/>
+      <stop offset="58%" stop-color="#7A5B00"/>
+      <stop offset="100%" stop-color="#4A3600"/>
+    </radialGradient>
+    <pattern id="baby-dots" width="128" height="128" patternUnits="userSpaceOnUse">
+      <circle cx="32" cy="32" r="6" fill="#F2C84B" opacity="0.08"/>
+      <circle cx="96" cy="96" r="6" fill="#F2C84B" opacity="0.08"/>
+    </pattern>
+  </defs>
+  <!-- Warm golden-ochre radial glow + soft polka dot texture -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#baby-dots)"/>
+
+  <!-- Super soft floating baby stars & tiny bubbles around margins -->
+  <g fill="#F2C84B" opacity="0.24">
+    <!-- Top-right star -->
+    <path d="M842,152 L852,182 L882,192 L852,202 L842,232 L832,202 L802,192 L832,182 Z"/>
+    <!-- Left margin star -->
+    <path d="M164,344 L173,370 L199,379 L173,388 L164,414 L155,388 L129,379 L155,370 Z"/>
+    <!-- Bottom-right small star -->
+    <path d="M852,756 L860,778 L882,786 L860,794 L852,816 L844,794 L822,786 L844,778 Z"/>
+    <!-- Top-left small star -->
+    <path d="M174,142 L181,160 L199,167 L181,174 L174,192 L167,174 L149,167 L167,160 Z"/>
+    <!-- Soft tiny bubbles -->
+    <circle cx="778" cy="320" r="14" opacity="0.7"/>
+    <circle cx="892" cy="430" r="22" opacity="0.5"/>
+    <circle cx="132" cy="640" r="20" opacity="0.55"/>
+    <circle cx="212" cy="792" r="13" opacity="0.65"/>
+    <circle cx="752" cy="862" r="11" opacity="0.6"/>
+  </g>
+  <!-- Crisp cream ring bubbles -->
+  <g fill="none" stroke="#FFF8E7" stroke-width="6" opacity="0.16">
+    <circle cx="816" cy="542" r="24"/>
+    <circle cx="182" cy="508" r="18"/>
+    <circle cx="268" cy="146" r="15"/>
+  </g>
+
+  <!-- Baby bottle tilted gently -->
+  <g transform="translate(512 512) rotate(-18) translate(-512 -512)">
+    <!-- Nipple -->
+    <path d="M446,272 C446,204 470,174 512,174 C554,174 578,204 578,272 Z" fill="#F2C84B"/>
+    <!-- Nipple tip dome -->
+    <circle cx="512" cy="198" r="34" fill="#F2C84B"/>
+
+    <!-- Bottle body -->
+    <rect x="348" y="388" width="328" height="444" rx="58" fill="#FFF8E7"/>
+
+    <!-- Warm milk fill inside lower bottle -->
+    <path d="M380,564 L644,564 L644,774 Q644,800 618,800 L406,800 Q380,800 380,774 Z" fill="#F2C84B"/>
+    <!-- Gentle milk wave crest -->
+    <path d="M380,564 Q446,536 512,564 T644,564 L644,592 L380,592 Z" fill="#F2C84B"/>
+
+    <!-- Measurement tick bars -->
+    <rect x="396" y="456" width="68" height="24" rx="12" fill="#7A5B00"/>
+    <rect x="396" y="518" width="44" height="24" rx="12" fill="#7A5B00"/>
+    <rect x="396" y="616" width="68" height="24" rx="12" fill="#7A5B00"/>
+    <rect x="396" y="678" width="44" height="24" rx="12" fill="#7A5B00"/>
+    <rect x="396" y="740" width="68" height="24" rx="12" fill="#7A5B00"/>
+
+    <!-- Screw collar ring -->
+    <rect x="330" y="318" width="364" height="84" rx="34" fill="#523C00"/>
+    <rect x="380" y="274" width="264" height="60" rx="28" fill="#F2C84B"/>
+    <!-- Subtle cream band on collar -->
+    <rect x="372" y="348" width="280" height="24" rx="12" fill="#FFF8E7"/>
+  </g>
+</svg>

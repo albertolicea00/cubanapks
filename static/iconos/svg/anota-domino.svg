@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#B91C1C"/>
+
+  <!-- Domino tile (shifted left to give pencil clean breathing room) -->
+  <g transform="translate(426 512) rotate(-6) translate(-426 -512)">
+    <rect x="256" y="196" width="340" height="632" rx="48" fill="#FDF9F3"/>
+    <!-- Center divider bar -->
+    <rect x="302" y="496" width="248" height="32" rx="16" fill="#1C1B18"/>
+    <!-- Top half: 1 red pip -->
+    <circle cx="426" cy="348" r="46" fill="#B91C1C"/>
+    <!-- Bottom half: 2 dark pips -->
+    <circle cx="354" cy="616" r="42" fill="#1C1B18"/>
+    <circle cx="498" cy="728" r="42" fill="#1C1B18"/>
+  </g>
+
+  <!-- Diagonal scoring pencil (cleanly beside domino with crisp silhouette) -->
+  <g transform="translate(698 524) rotate(26)">
+    <!-- Subtle shadow separation rim on red BG & tile -->
+    <rect x="-44" y="-232" width="88" height="360" rx="18" fill="#1C1B18"/>
+    <path d="M-44,116 L44,116 L0,224 Z" fill="#1C1B18"/>
+    <!-- Pencil body -->
+    <rect x="-36" y="-172" width="72" height="288" rx="10" fill="#F5B731"/>
+    <!-- Side bevel/center stripe -->
+    <rect x="-11" y="-172" width="22" height="288" fill="#E09E19"/>
+    <!-- Eraser cap -->
+    <rect x="-36" y="-224" width="72" height="52" rx="14" fill="#FDF9F3"/>
+    <rect x="-36" y="-184" width="72" height="20" fill="#1C1B18"/>
+    <!-- Wood tip -->
+    <path d="M-36,116 L36,116 L0,206 Z" fill="#FDF9F3"/>
+    <!-- Graphite point -->
+    <path d="M-14,170 L14,170 L0,206 Z" fill="#1C1B18"/>
+  </g>
+</svg>

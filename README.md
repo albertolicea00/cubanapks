@@ -1,6 +1,6 @@
 # CubanApks
 
-Web de las 108 apps: https://cubanapks.vercel.app
+Web de las 110 apps: https://cubanapks.vercel.app
 
 Página principal con buscador y categorías, y por cada app una página propia, términos y privacidad. Son páginas estáticas, sin dependencias que instalar. La única función de servidor es `api/subscribe.js`, que apunta correos en Brevo.
 
@@ -27,10 +27,10 @@ Los filtros de la portada van en la dirección, por ejemplo `/?categoria=juegos`
 
 ## Cambiar contenido
 
-- `data/apps.json`: textos, precio, permisos y avisos de cada app. Al publicar una en Apklis, cambia `"status": "soon"` por `"available"`: la página mostrará el enlace a Apklis en lugar de la lista de espera.
+- `data/apps.json`: textos, precio, permisos y avisos de cada app. `status` puede ser `soon` (lista de espera), `pending` (lista, a falta de salir en Apklis) o `available` (con el enlace a Apklis).
 - El orden de `data/apps.json` es el de la portada: las publicadas van primero.
-- Apps que también están en GitHub: `github` es la dirección del repositorio y añade el botón de descarga y el texto de apoyo voluntario. `web` añade un enlace a la web propia de la app. `internet`, `data` y `android` cambian esos datos de la ficha, y `legal` enlaza su privacidad y sus términos si están en otra web. Los de Doodleshooter están en `OWN`, en `data/legal.mjs`.
-- `static/iconos/<slug>.svg`: icono real de la app. Si no existe, se usa el símbolo de `static/icons.svg` que indique `icon`.
+- Apps que también están en GitHub: `github` es la dirección del repositorio y añade el botón de descarga. `support` añade el texto de apoyo voluntario, y `separate` avisa de que las versiones de Apklis y GitHub son apps distintas. `web` añade un enlace a la web propia de la app. `internet`, `data` y `android` cambian esos datos de la ficha, y `legal` enlaza su privacidad y sus términos si están en otra web. Los de Doodleshooter, 4GForce y SMS Exporter están en `OWN`, en `data/legal.mjs`.
+- `static/iconos/webp/<slug>.webp` (192 px): icono que usa la web, obligatorio. Su original va en `static/iconos/svg/<slug>.svg`.
 - Campos opcionales de `data/apps.json`: `online` describe una función que usa internet (para qué sirve, cómo se llama y qué envía), y `freeFor` y `paidFor` separan la parte gratis de la de pago, como en Elvira. Los textos legales se adaptan solos. Ningún servidor de esas funciones existe todavía: antes de publicar una, completa su privacidad.
 - `data/legal.mjs`: términos y privacidad. Si cambia el texto, actualiza la fecha en `data/site.mjs`.
 - `escenas/`: una carpeta por animación, con sus dibujos en `.svg` y su movimiento en `estilo.css`. Se incrustan al generar el sitio. Al editar un dibujo, conserva sus `class`: sin ellas deja de moverse. Para sumar un vecino, crea su `.svg` en `escenas/chismosas/vecinos/` y añádelo a la lista `cuadra` de `escenas/index.mjs`.

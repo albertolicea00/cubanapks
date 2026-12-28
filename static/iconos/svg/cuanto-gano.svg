@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="500" cy="480" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#008A67"/>
+      <stop offset="58%" stop-color="#006B50"/>
+      <stop offset="100%" stop-color="#004432"/>
+    </radialGradient>
+    <pattern id="profit-grid" width="128" height="128" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="64" x2="128" y2="64" stroke="#B3F9CC" stroke-width="4" opacity="0.07"/>
+      <line x1="64" y1="0" x2="64" y2="128" stroke="#B3F9CC" stroke-width="4" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <!-- Emerald radial gradient background + subtle grid -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#profit-grid)"/>
+
+  <!-- Subtle diagonal upward trend ribbons -->
+  <g fill="none" stroke="#B3F9CC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.11">
+    <path d="M96,920 L260,756 L360,820 L560,620"/>
+    <path d="M560,260 L740,80"/>
+    <polyline points="720,176 792,104 792,176" opacity="0.9"/>
+  </g>
+
+  <!-- Subtle inset frame -->
+  <rect x="64" y="64" width="896" height="896" rx="48" fill="none" stroke="#B3F9CC" stroke-width="8" opacity="0.14"/>
+
+  <!-- Subtle corner sparkle & profit chevron accents -->
+  <g fill="#B3F9CC" opacity="0.24">
+    <!-- Top-left 4-point sparkle -->
+    <path d="M138,116 L146,138 L168,146 L146,154 L138,176 L130,154 L108,146 L130,138 Z"/>
+    <!-- Bottom-right diamond -->
+    <polygon points="886,856 910,880 886,904 862,880"/>
+    <!-- Top-right subtle dot cluster -->
+    <circle cx="888" cy="128" r="10"/>
+    <circle cx="852" cy="128" r="7"/>
+    <circle cx="888" cy="164" r="7"/>
+  </g>
+  <!-- Bottom-left faint upward chevrons -->
+  <g fill="none" stroke="#B3F9CC" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.20">
+    <polyline points="116,892 146,862 176,892"/>
+    <polyline points="116,850 146,820 176,850"/>
+  </g>
+
+  <!-- Tilted price tag -->
+  <g transform="translate(512 512) rotate(-18) translate(-512 -512)">
+    <!-- Main tag body -->
+    <path d="M236,340 Q188,340 188,388 L188,636 Q188,684 236,684 L628,684 L824,512 L628,340 Z" fill="#B3F9CC"/>
+
+    <!-- Tag punch hole -->
+    <circle cx="688" cy="512" r="40" fill="#006B50"/>
+
+    <!-- Upward profit trend arrow -->
+    <polyline points="274,588 370,492 436,554 558,432" fill="none" stroke="#006B50" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="468,432 558,432 558,522" fill="none" stroke="#006B50" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

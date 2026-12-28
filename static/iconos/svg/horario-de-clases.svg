@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="46%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#133A8E"/>
+    </radialGradient>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F2357"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich royal-blue radial background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Subtle lined notebook texture in background -->
+  <g stroke="#FFFFFF" stroke-width="4" opacity="0.09">
+    <line x1="0" y1="140" x2="1024" y2="140"/>
+    <line x1="0" y1="248" x2="1024" y2="248"/>
+    <line x1="0" y1="356" x2="1024" y2="356"/>
+    <line x1="0" y1="464" x2="1024" y2="464"/>
+    <line x1="0" y1="572" x2="1024" y2="572"/>
+    <line x1="0" y1="680" x2="1024" y2="680"/>
+    <line x1="0" y1="788" x2="1024" y2="788"/>
+    <line x1="0" y1="896" x2="1024" y2="896"/>
+  </g>
+  <line x1="128" y1="0" x2="128" y2="1024" stroke="#F87171" stroke-width="5" opacity="0.16"/>
+
+  <!-- Card drop shadow -->
+  <rect x="182" y="232" width="606" height="608" rx="54" fill="#0A1E52" opacity="0.34"/>
+
+  <!-- School spiral notebook / timetable card -->
+  <rect x="166" y="210" width="606" height="608" rx="54" fill="#FFFFFF"/>
+
+  <!-- Header band -->
+  <path d="M166,264 Q166,210 220,210 L718,210 Q772,210 772,264 L772,348 L166,348 Z" fill="url(#headerGrad)"/>
+
+  <!-- Subtle abstract column header pills inside dark bar -->
+  <rect x="242" y="286" width="128" height="24" rx="12" fill="#93C5FD" opacity="0.85"/>
+  <rect x="404" y="286" width="128" height="24" rx="12" fill="#93C5FD" opacity="0.85"/>
+  <rect x="566" y="286" width="128" height="24" rx="12" fill="#93C5FD" opacity="0.85"/>
+
+  <!-- 5 Spiral binder ring holes + metallic loops -->
+  <g>
+    <circle cx="256" cy="242" r="20" fill="#09183E"/>
+    <rect x="242" y="148" width="28" height="96" rx="14" fill="url(#ringGrad)"/>
+
+    <circle cx="362" cy="242" r="20" fill="#09183E"/>
+    <rect x="348" y="148" width="28" height="96" rx="14" fill="url(#ringGrad)"/>
+
+    <circle cx="469" cy="242" r="20" fill="#09183E"/>
+    <rect x="455" y="148" width="28" height="96" rx="14" fill="url(#ringGrad)"/>
+
+    <circle cx="576" cy="242" r="20" fill="#09183E"/>
+    <rect x="562" y="148" width="28" height="96" rx="14" fill="url(#ringGrad)"/>
+
+    <circle cx="682" cy="242" r="20" fill="#09183E"/>
+    <rect x="668" y="148" width="28" height="96" rx="14" fill="url(#ringGrad)"/>
+  </g>
+
+  <!-- Colorful crisp school class blocks (3x3 grid) -->
+  <!-- Row 1 -->
+  <rect x="226" y="394" width="150" height="106" rx="22" fill="#F59E0B"/>
+  <rect x="396" y="394" width="150" height="106" rx="22" fill="#F87171"/>
+  <rect x="566" y="394" width="150" height="106" rx="22" fill="#38BDF8"/>
+
+  <!-- Row 2 -->
+  <rect x="226" y="524" width="150" height="106" rx="22" fill="#10B981"/>
+  <rect x="396" y="524" width="150" height="106" rx="22" fill="#DBEAFE"/>
+  <rect x="566" y="524" width="150" height="106" rx="22" fill="#F59E0B"/>
+
+  <!-- Row 3 -->
+  <rect x="226" y="654" width="150" height="106" rx="22" fill="#DBEAFE"/>
+  <rect x="396" y="654" width="150" height="106" rx="22" fill="#38BDF8"/>
+  <rect x="566" y="654" width="150" height="106" rx="22" fill="#10B981"/>
+
+  <!-- Bright yellow school pencil angled across bottom-right side -->
+  <g transform="translate(742 648) rotate(36)">
+    <!-- Soft shadow cast onto card -->
+    <path d="M-42,-176 L42,-176 L42,158 L0,256 L-42,158 Z" fill="#0A1E52" opacity="0.28" transform="translate(-14 18)"/>
+
+    <!-- Coral-pink eraser top -->
+    <rect x="-46" y="-228" width="92" height="72" rx="26" fill="#FB7185"/>
+    <rect x="-46" y="-196" width="30" height="36" fill="#FDA4AF" opacity="0.6"/>
+
+    <!-- Silver metal ferrule -->
+    <rect x="-46" y="-176" width="92" height="58" fill="#CBD5E1"/>
+    <rect x="-46" y="-176" width="30" height="58" fill="#F1F5F9"/>
+    <line x1="-46" y1="-156" x2="46" y2="-156" stroke="#64748B" stroke-width="6"/>
+    <line x1="-46" y1="-136" x2="46" y2="-136" stroke="#64748B" stroke-width="6"/>
+
+    <!-- Hexagonal bright yellow pencil barrel (3 crisp facets) -->
+    <rect x="-46" y="-118" width="31" height="278" fill="#FEF08A"/>
+    <rect x="-15" y="-118" width="31" height="278" fill="#FACC15"/>
+    <rect x="16" y="-118" width="30" height="278" fill="#EAB308"/>
+
+    <!-- Sharpened wood cone -->
+    <polygon points="-46,160 46,160 0,256" fill="#FDE68A"/>
+    <polygon points="16,160 46,160 0,256" fill="#D69E58" opacity="0.72"/>
+
+    <!-- Crisp dark graphite tip -->
+    <polygon points="-16,222 16,222 0,256" fill="#1E293B"/>
+  </g>
+</svg>

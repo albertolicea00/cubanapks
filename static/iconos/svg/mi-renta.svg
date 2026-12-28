@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#0E7490"/>
+      <stop offset="60%" stop-color="#0B4F66"/>
+      <stop offset="100%" stop-color="#062C3B"/>
+    </radialGradient>
+    <pattern id="blueprint" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M96,0 L0,0 0,96" fill="none" stroke="#67E8F9" stroke-width="3" opacity="0.11"/>
+      <path d="M48,0 L48,96 M0,48 L96,48" fill="none" stroke="#67E8F9" stroke-width="1.5" opacity="0.06"/>
+    </pattern>
+    <linearGradient id="roof" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCF0F5"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="48%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ocean-teal radial gradient + blueprint grid -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#blueprint)"/>
+  <circle cx="480" cy="480" r="340" fill="#22D3EE" opacity="0.08"/>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="476" cy="792" rx="280" ry="38" fill="#031922" opacity="0.46"/>
+
+  <!-- Modern house (shifted slightly upper-left to balance golden key) -->
+  <g transform="translate(-28 -18)">
+    <!-- Chimney -->
+    <rect x="614" y="246" width="68" height="148" rx="14" fill="#C2410C"/>
+    <rect x="602" y="238" width="92" height="32" rx="12" fill="#F97316"/>
+
+    <!-- House wall bevel + main facade -->
+    <rect x="268" y="452" width="448" height="332" rx="34" fill="#B6D8E3"/>
+    <rect x="268" y="440" width="448" height="330" rx="34" fill="url(#wall)"/>
+
+    <!-- Recessed gable triangle -->
+    <polygon points="268,452 492,262 716,452" fill="#FFFFFF"/>
+    <polygon points="268,452 492,276 716,452" fill="url(#wall)"/>
+
+    <!-- Subtle roof drop shadow on facade -->
+    <path d="M268,448 L492,268 L716,448 L716,482 L492,306 L268,482 Z" fill="#0B4F66" opacity="0.14"/>
+
+    <!-- Crisp modern pitched roof -->
+    <path d="M198,468 L492,226 L786,468"
+          fill="none" stroke="#9A3412" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 12)"/>
+    <path d="M198,468 L492,226 L786,468"
+          fill="none" stroke="url(#roof)" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Roof highlight rim -->
+    <path d="M214,454 L492,226 L770,454"
+          fill="none" stroke="#FED7AA" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+
+    <!-- Attic round window -->
+    <circle cx="492" cy="378" r="38" fill="#0B4F66"/>
+    <circle cx="492" cy="378" r="26" fill="url(#win)"/>
+
+    <!-- Two warm glowing side windows -->
+    <rect x="314" y="492" width="110" height="106" rx="22" fill="#0B4F66"/>
+    <rect x="328" y="506" width="82" height="78" rx="14" fill="url(#win)"/>
+    <line x1="369" y1="504" x2="369" y2="586" stroke="#0B4F66" stroke-width="9"/>
+    <line x1="326" y1="545" x2="412" y2="545" stroke="#0B4F66" stroke-width="9"/>
+
+    <!-- Modern front door -->
+    <path d="M466,770 L466,544 Q466,500 510,500 L560,500 Q604,500 604,544 L604,770 Z" fill="#0B4F66"/>
+    <path d="M482,770 L482,548 Q482,516 514,516 L556,516 Q588,516 588,548 L588,770 Z" fill="#155E75"/>
+    <circle cx="562" cy="642" r="14" fill="url(#gold)"/>
+  </g>
+
+  <!-- Warm golden house key overlapping bottom-right -->
+  <g transform="translate(698 632) rotate(38)">
+    <!-- Deep shadow halo for crisp separation -->
+    <g transform="translate(-8 14)" opacity="0.45">
+      <circle cx="0" cy="-120" r="102" fill="#031922"/>
+      <rect x="-28" y="-42" width="56" height="236" rx="20" fill="#031922"/>
+      <rect x="14" y="88" width="66" height="36" rx="14" fill="#031922"/>
+      <rect x="14" y="140" width="52" height="34" rx="14" fill="#031922"/>
+    </g>
+
+    <!-- Key bow dark outline rim -->
+    <circle cx="0" cy="-120" r="102" fill="#92400E"/>
+    <rect x="-28" y="-42" width="56" height="236" rx="20" fill="#92400E"/>
+    <rect x="14" y="88" width="66" height="36" rx="14" fill="#92400E"/>
+    <rect x="14" y="140" width="52" height="34" rx="14" fill="#92400E"/>
+
+    <!-- Key golden body -->
+    <circle cx="0" cy="-120" r="90" fill="url(#gold)"/>
+    <rect x="-18" y="-44" width="36" height="226" rx="14" fill="url(#gold)"/>
+    <rect x="8" y="96" width="60" height="24" rx="10" fill="url(#gold)"/>
+    <rect x="8" y="146" width="46" height="22" rx="10" fill="url(#gold)"/>
+
+    <!-- Clean circular cutout in key bow -->
+    <circle cx="0" cy="-128" r="34" fill="#083B4C"/>
+    <circle cx="0" cy="-128" r="34" fill="none" stroke="#92400E" stroke-width="8"/>
+
+    <!-- Specular shine on key bow and shaft -->
+    <path d="M-56,-156 A64,64 0 0,1 -6,-184" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.72"/>
+    <rect x="-9" y="-12" width="9" height="170" rx="4" fill="#FFFFFF" opacity="0.5"/>
+  </g>
+</svg>

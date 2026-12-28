@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#141614"/>
+
+  <!-- Stopwatch top crown button -->
+  <rect x="444" y="182" width="136" height="44" rx="20" fill="#C6F432"/>
+  <rect x="480" y="218" width="64" height="54" fill="#C6F432"/>
+
+  <!-- Stopwatch side pusher button -->
+  <rect x="698" y="266" width="68" height="40" rx="18" fill="#C6F432" transform="rotate(42 732 286)"/>
+
+  <!-- Stopwatch main ring -->
+  <circle cx="512" cy="548" r="286" fill="none" stroke="#C6F432" stroke-width="50"/>
+
+  <!-- Dynamic exercising figure (white) -->
+  <!-- Head -->
+  <circle cx="586" cy="396" r="44" fill="#FFFFFF"/>
+  <!-- Torso -->
+  <line x1="544" y1="476" x2="478" y2="594" stroke="#FFFFFF" stroke-width="54" stroke-linecap="round"/>
+  <!-- Front leg (bent knee) -->
+  <polyline points="478,594 568,618 544,724" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back leg -->
+  <polyline points="478,594 426,668 354,668" fill="none" stroke="#FFFFFF" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front arm -->
+  <polyline points="544,476 604,538 666,512" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Back arm -->
+  <polyline points="544,476 446,466 396,526" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

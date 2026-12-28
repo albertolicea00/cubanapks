@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Original teal base background -->
+  <rect width="1024" height="1024" fill="#0B6E8A"/>
+
+  <!-- Sleek sweeping layered wave ribbons in original teal tones -->
+  <path d="M-40,290 C210,120 460,360 720,210 C860,130 960,150 1064,190 L1064,1064 L-40,1064 Z" fill="#095F78"/>
+  <path d="M-40,460 C240,620 510,270 810,410 C920,460 990,420 1064,370 L1064,1064 L-40,1064 Z" fill="#0E84A5"/>
+  <path d="M-40,690 C260,570 500,820 790,640 C910,566 990,590 1064,620 L1064,1064 L-40,1064 Z" fill="#085970"/>
+  <!-- Subtle flowing aqua ribbon highlights -->
+  <path d="M-60,390 C190,190 470,450 760,260 C890,174 990,220 1080,260" fill="none" stroke="#28A9CA" stroke-width="26" stroke-linecap="round" opacity="0.45"/>
+  <path d="M-60,640 C220,500 520,760 820,560 C940,480 1010,520 1080,550" fill="none" stroke="#45C4E0" stroke-width="16" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Pothole oval on the street below -->
+  <ellipse cx="512" cy="792" rx="176" ry="38" fill="#074759"/>
+  <ellipse cx="512" cy="784" rx="112" ry="18" fill="#053240"/>
+
+  <!-- Classic 1950s Cuban almendron (front view, tilted slightly dodging) -->
+  <g transform="translate(512 478) rotate(-5) translate(-512 -478)">
+    <!-- Tires -->
+    <rect x="242" y="592" width="84" height="106" rx="28" fill="#074759"/>
+    <rect x="698" y="592" width="84" height="106" rx="28" fill="#074759"/>
+
+    <!-- Side mirrors -->
+    <rect x="218" y="394" width="60" height="36" rx="18" fill="#FFFFFF"/>
+    <rect x="746" y="394" width="60" height="36" rx="18" fill="#FFFFFF"/>
+
+    <!-- White cabin roof -->
+    <path d="M294,404 L334,264 Q346,222 396,222 L628,222 Q678,222 690,264 L730,404 Z" fill="#FFFFFF"/>
+
+    <!-- Windshield -->
+    <path d="M332,394 L362,284 Q368,262 396,262 L628,262 Q656,262 662,284 L692,394 Z" fill="#0B6E8A"/>
+
+    <!-- Main yellow almendron body -->
+    <path d="M214,494 Q214,394 316,394 L708,394 Q810,394 810,494 L810,602 Q810,642 768,642 L256,642 Q214,642 214,602 Z" fill="#FFD166"/>
+
+    <!-- Rounded center hood bump -->
+    <path d="M366,394 L658,394 Q648,434 512,434 Q376,434 366,394 Z" fill="#F4B93B"/>
+
+    <!-- Big round chrome headlights -->
+    <circle cx="310" cy="494" r="56" fill="#074759"/>
+    <circle cx="310" cy="494" r="40" fill="#FFFFFF"/>
+    <circle cx="714" cy="494" r="56" fill="#074759"/>
+    <circle cx="714" cy="494" r="40" fill="#FFFFFF"/>
+
+    <!-- Classic wide chrome grille -->
+    <rect x="404" y="486" width="216" height="66" rx="33" fill="#074759"/>
+    <rect x="424" y="508" width="176" height="22" rx="11" fill="#FFFFFF"/>
+
+    <!-- Chrome bumper -->
+    <rect x="196" y="582" width="632" height="44" rx="22" fill="#FFFFFF"/>
+  </g>
+</svg>

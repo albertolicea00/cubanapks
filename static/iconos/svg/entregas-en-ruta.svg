@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="mapBg" cx="50%" cy="48%" r="72%">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="100%" stop-color="#F2E4CE"/>
+    </radialGradient>
+    <linearGradient id="pinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8A2B"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF8F00"/>
+      <stop offset="100%" stop-color="#FF5500"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp warm-cream flat street map canvas -->
+  <rect width="1024" height="1024" fill="url(#mapBg)"/>
+
+  <!-- Subtle city blocks (large bold shapes so the map reads cleanly even at 48 px) -->
+  <g>
+    <!-- Subtle green park block top-left -->
+    <rect x="-24" y="-24" width="320" height="270" rx="34" fill="#CBE4C6"/>
+    <!-- Warm beige city blocks -->
+    <rect x="356" y="-24" width="300" height="240" rx="34" fill="#E8D8C2"/>
+    <rect x="716" y="-24" width="332" height="296" rx="34" fill="#E3D0B8"/>
+
+    <rect x="-24" y="308" width="276" height="310" rx="34" fill="#E6D5BE"/>
+    <rect x="312" y="276" width="336" height="256" rx="34" fill="#ECDFCC"/>
+    <rect x="708" y="334" width="340" height="260" rx="34" fill="#CBE4C6"/>
+
+    <rect x="-24" y="678" width="356" height="370" rx="34" fill="#E2CEB5"/>
+    <rect x="392" y="592" width="286" height="456" rx="34" fill="#E8D8C2"/>
+    <rect x="738" y="654" width="310" height="394" rx="34" fill="#ECDFCC"/>
+  </g>
+
+  <!-- Wide crisp white road avenues connecting the map blocks -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round">
+    <path d="M-20,278 L1044,306" stroke-width="56"/>
+    <path d="M-20,648 L1044,622" stroke-width="56"/>
+    <path d="M326,-20 L282,1044" stroke-width="56"/>
+    <path d="M686,-20 L708,1044" stroke-width="56"/>
+  </g>
+
+  <!-- Delivery route outer crisp white casing -->
+  <path d="M238,798 C238,632 542,738 538,568 C534,404 676,466 712,388"
+        fill="none" stroke="#FFFFFF" stroke-width="76" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bold sweeping orange delivery route path -->
+  <path d="M238,798 C238,632 542,738 538,568 C534,404 676,466 712,388"
+        fill="none" stroke="url(#routeGrad)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Crisp white dashed center chevrons inside route for motion -->
+  <path d="M238,798 C238,632 542,738 538,568 C534,404 676,466 712,388"
+        fill="none" stroke="#FFF4E5" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 36" opacity="0.88"/>
+
+  <!-- Starting point dot (emerald green with crisp white ring + subtle shadow) -->
+  <circle cx="238" cy="806" r="68" fill="#1F2937" opacity="0.16"/>
+  <circle cx="238" cy="798" r="62" fill="#FFFFFF"/>
+  <circle cx="238" cy="798" r="42" fill="#10B981"/>
+  <circle cx="238" cy="798" r="16" fill="#FFFFFF"/>
+
+  <!-- Ground shadow under destination pin -->
+  <ellipse cx="712" cy="480" rx="68" ry="22" fill="#1F2937" opacity="0.18"/>
+
+  <!-- Unmistakable bold orange location map pin at destination -->
+  <g transform="translate(0 -16)">
+    <path d="M712,118 C610,118 534,194 534,290 C534,404 684,518 698,528 C706,534 718,534 726,528 C740,518 890,404 890,290 C890,194 814,118 712,118 Z"
+          fill="#FFFFFF"/>
+    <path d="M712,134 C619,134 550,203 550,290 C550,394 684,496 712,516 C740,496 874,394 874,290 C874,203 805,134 712,134 Z"
+          fill="url(#pinGrad)"/>
+    <!-- Pin inner white circle -->
+    <circle cx="712" cy="290" r="62" fill="#FFFFFF"/>
+    <circle cx="712" cy="290" r="26" fill="#FF6D00"/>
+  </g>
+</svg>

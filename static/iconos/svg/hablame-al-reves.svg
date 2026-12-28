@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="480" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#874CD6"/>
+      <stop offset="60%" stop-color="#6B35B5"/>
+      <stop offset="100%" stop-color="#411978"/>
+    </radialGradient>
+  </defs>
+  <!-- Rich violet radial gradient -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle floating rewind chevrons in background -->
+  <g fill="none" stroke="#8FE388" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity="0.22">
+    <path d="M168,128 L124,166 L168,204"/>
+    <path d="M214,128 L170,166 L214,204"/>
+    <path d="M846,118 L802,156 L846,194"/>
+    <path d="M892,118 L848,156 L892,194"/>
+    <path d="M808,810 L764,848 L808,886"/>
+    <path d="M854,810 L810,848 L854,886"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.16">
+    <circle cx="116" cy="520" r="14"/>
+    <circle cx="910" cy="492" r="14"/>
+    <circle cx="496" cy="126" r="11"/>
+    <circle cx="520" cy="872" r="12"/>
+  </g>
+
+  <!-- Bold speech bubble with bottom-left tail -->
+  <rect x="184" y="232" width="656" height="464" rx="110" fill="#FFFFFF"/>
+  <path d="M266,646 L232,812 L428,676 Z" fill="#FFFFFF"/>
+  <path d="M266,646 L232,812 L428,676 Z" fill="none" stroke="#FFFFFF" stroke-width="32" stroke-linejoin="round"/>
+
+  <!-- Double rewind chevrons inside speech bubble -->
+  <g fill="#471D82" stroke="#471D82" stroke-width="26" stroke-linejoin="round">
+    <!-- Left triangle -->
+    <polygon points="484,358 308,464 484,570"/>
+    <!-- Right triangle -->
+    <polygon points="698,358 522,464 698,570"/>
+  </g>
+
+  <!-- Crisp mint highlight triangle on front rewind arrow -->
+  <polygon points="484,358 308,464 484,570" fill="#8FE388" stroke="#8FE388" stroke-width="26" stroke-linejoin="round"/>
+</svg>

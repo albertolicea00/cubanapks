@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="steelBg" cx="46%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#386C94"/>
+      <stop offset="60%" stop-color="#254C6B"/>
+      <stop offset="100%" stop-color="#142B3E"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rich steel-blue radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#steelBg)"/>
+
+  <!-- Subtle workshop blueprint grid -->
+  <g stroke="#FFFFFF" stroke-width="2" opacity="0.06">
+    <line x1="256" y1="0" x2="256" y2="1024"/>
+    <line x1="512" y1="0" x2="512" y2="1024"/>
+    <line x1="768" y1="0" x2="768" y2="1024"/>
+    <line x1="0" y1="256" x2="1024" y2="256"/>
+    <line x1="0" y1="512" x2="1024" y2="512"/>
+    <line x1="0" y1="768" x2="1024" y2="768"/>
+  </g>
+
+  <!-- Faint background gear motif (left-upper) -->
+  <g transform="translate(278 300)" fill="#FFFFFF" opacity="0.07">
+    <circle cx="0" cy="0" r="102"/>
+    <rect x="-22" y="-134" width="44" height="48" rx="12"/>
+    <rect x="-22" y="86" width="44" height="48" rx="12"/>
+    <rect x="-134" y="-22" width="48" height="44" rx="12"/>
+    <rect x="86" y="-22" width="48" height="44" rx="12"/>
+    <g transform="rotate(45)">
+      <rect x="-22" y="-134" width="44" height="48" rx="12"/>
+      <rect x="-22" y="86" width="44" height="48" rx="12"/>
+      <rect x="-134" y="-22" width="48" height="44" rx="12"/>
+      <rect x="86" y="-22" width="48" height="44" rx="12"/>
+    </g>
+    <circle cx="0" cy="0" r="44" fill="#254C6B"/>
+  </g>
+
+  <!-- Subtle ground horizon line -->
+  <line x1="120" y1="752" x2="904" y2="752" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity="0.22"/>
+
+  <!-- Classic 1950s Cuban almendron (side profile facing right) -->
+  <g transform="translate(0 18)">
+    <!-- Soft shadow beneath car -->
+    <ellipse cx="512" cy="730" rx="340" ry="26" fill="#0B1B28" opacity="0.35"/>
+
+    <!-- Cream-white 1950s rounded cabin roof -->
+    <path d="M276,518 C306,422 384,386 488,386 L588,386 C648,386 704,424 734,518 Z"
+          fill="#FFF6E9"/>
+
+    <!-- Tinted cabin windows -->
+    <path d="M326,506 C348,444 398,422 470,422 L500,422 L500,506 Z" fill="#1C405B"/>
+    <path d="M528,422 L582,422 C632,422 670,446 692,506 L528,506 Z" fill="#1C405B"/>
+
+    <!-- Coral-red sculpted 1950s body with classic tailfin -->
+    <path d="M138,502 L192,510 L768,510 C826,510 868,538 874,592 L878,654 Q878,684 846,684 L178,684 Q146,684 146,652 L138,502 Z"
+          fill="#EE6C4D"/>
+
+    <!-- Classic cream-white sweeping side trim stripe -->
+    <path d="M158,566 L856,566 Q868,566 868,582 L868,596 Q868,610 854,610 L166,610 Z"
+          fill="#FFF6E9"/>
+
+    <!-- Front round headlight glow -->
+    <circle cx="854" cy="596" r="24" fill="#FFD166"/>
+
+    <!-- Rear coral taillight accent -->
+    <rect x="136" y="534" width="22" height="44" rx="10" fill="#FFD166"/>
+
+    <!-- Rounded chrome bumpers front & rear -->
+    <rect x="116" y="642" width="66" height="44" rx="22" fill="#DCE6EF"/>
+    <rect x="838" y="642" width="66" height="44" rx="22" fill="#DCE6EF"/>
+
+    <!-- Rear wheel (dark tire + classic whitewall + chrome hubcap) -->
+    <circle cx="304" cy="680" r="80" fill="#142634"/>
+    <circle cx="304" cy="680" r="54" fill="#FFF6E9"/>
+    <circle cx="304" cy="680" r="32" fill="#BACBD9"/>
+
+    <!-- Front wheel (dark tire + classic whitewall + chrome hubcap) -->
+    <circle cx="716" cy="680" r="80" fill="#142634"/>
+    <circle cx="716" cy="680" r="54" fill="#FFF6E9"/>
+    <circle cx="716" cy="680" r="32" fill="#BACBD9"/>
+  </g>
+
+  <!-- Clean open-end mechanic wrench badge (top-right) -->
+  <g transform="translate(744 264)">
+    <!-- Subtle outer ring separator -->
+    <circle cx="0" cy="0" r="144" fill="#1B3C54"/>
+    <!-- Warm amber workshop badge -->
+    <circle cx="0" cy="0" r="124" fill="#FFA25C"/>
+    <!-- Angled bold open-end wrench inside badge -->
+    <g transform="rotate(-45)">
+      <rect x="-76" y="-22" width="110" height="44" rx="22" fill="#173349"/>
+      <circle cx="38" cy="0" r="46" fill="#173349"/>
+      <!-- Open jaw cutout -->
+      <path d="M30,-20 L92,-20 L92,20 L30,20 Q22,20 22,12 L22,-12 Q22,-20 30,-20 Z" fill="#FFA25C"/>
+    </g>
+  </g>
+</svg>

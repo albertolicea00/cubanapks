@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="542" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#AC33CC"/>
+      <stop offset="58%" stop-color="#8E24AA"/>
+      <stop offset="100%" stop-color="#58116B"/>
+    </radialGradient>
+    <!-- Seamless cutout mask around the top pointer arrow -->
+    <mask id="wheel-pointer-mask">
+      <rect width="1024" height="1024" fill="#FFFFFF"/>
+      <path d="M512,356 L422,196 Q410,174 436,174 L588,174 Q614,174 602,196 Z" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle radiating sunburst wedge rays behind the wheel -->
+  <g fill="#E9B3F7" opacity="0.09" transform="translate(512 542)">
+    <polygon points="0,0 -110,-820 110,-820"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(30)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(60)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(90)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(120)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(150)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(180)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(210)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(240)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(270)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(300)"/>
+    <polygon points="0,0 -110,-820 110,-820" transform="rotate(330)"/>
+  </g>
+
+  <!-- Tiny celebratory corner dots & diamonds -->
+  <g fill="#FFD54F" opacity="0.34">
+    <circle cx="152" cy="176" r="14"/>
+    <circle cx="872" cy="176" r="14"/>
+    <circle cx="152" cy="848" r="14"/>
+    <circle cx="872" cy="848" r="14"/>
+    <polygon points="248,140 264,156 248,172 232,156"/>
+    <polygon points="776,140 792,156 776,172 760,156"/>
+  </g>
+  <g fill="#E9B3F7" opacity="0.26">
+    <circle cx="122" cy="542" r="11"/>
+    <circle cx="902" cy="542" r="11"/>
+    <polygon points="248,872 264,888 248,904 232,888"/>
+    <polygon points="776,872 792,888 776,904 760,888"/>
+    <path d="M512,884 Q512,906 534,906 Q512,906 512,928 Q512,906 490,906 Q512,906 512,884 Z"/>
+  </g>
+
+  <!-- Wheel group (masked cleanly for top pointer arrow) -->
+  <g mask="url(#wheel-pointer-mask)">
+    <!-- Outer rim -->
+    <circle cx="512" cy="542" r="286" fill="#FFFFFF"/>
+
+    <!-- Wheel wedges (6 clean segments) -->
+    <path d="M512,542 L512,290 A252,252 0 0,1 730,416 Z" fill="#E9B3F7"/>
+    <path d="M512,542 L730,416 A252,252 0 0,1 730,668 Z" fill="#6A1B82"/>
+    <path d="M512,542 L730,668 A252,252 0 0,1 512,794 Z" fill="#E9B3F7"/>
+    <path d="M512,542 L512,794 A252,252 0 0,1 294,668 Z" fill="#6A1B82"/>
+    <path d="M512,542 L294,668 A252,252 0 0,1 294,416 Z" fill="#E9B3F7"/>
+    <path d="M512,542 L294,416 A252,252 0 0,1 512,290 Z" fill="#6A1B82"/>
+
+    <!-- Clean white inner spoke dividers -->
+    <circle cx="512" cy="542" r="252" fill="none" stroke="#FFFFFF" stroke-width="20"/>
+    <line x1="512" y1="290" x2="512" y2="794" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+    <line x1="294" y1="416" x2="730" y2="668" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+    <line x1="730" y1="416" x2="294" y2="668" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- Center hub -->
+    <circle cx="512" cy="542" r="78" fill="#FFFFFF"/>
+    <circle cx="512" cy="542" r="42" fill="#8E24AA"/>
+  </g>
+
+  <!-- Top pointer arrow (gold fill) -->
+  <path d="M512,326 L444,202 Q436,188 452,188 L572,188 Q588,188 580,202 Z" fill="#FFD54F"/>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="sage" cx="50%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#6D8759"/>
+      <stop offset="56%" stop-color="#485B3A"/>
+      <stop offset="100%" stop-color="#283420"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0A565"/>
+      <stop offset="52%" stop-color="#B87336"/>
+      <stop offset="100%" stop-color="#7F481B"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="100%" stop-color="#EFE5CF"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE88A"/>
+      <stop offset="100%" stop-color="#CF8C18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich olive-sage radial gradient -->
+  <rect width="1024" height="1024" fill="url(#sage)"/>
+
+  <!-- Subtle warm acoustic concentric wave rings -->
+  <g fill="none" stroke="#E8F0DC" stroke-width="10" opacity="0.11">
+    <circle cx="512" cy="544" r="350"/>
+    <circle cx="512" cy="544" r="446" stroke-dasharray="28 32"/>
+  </g>
+  <circle cx="512" cy="530" r="310" fill="#FFE6A3" opacity="0.08"/>
+
+  <!-- Warm cream/gold voice soundwaves radiating from top-right -->
+  <g fill="none" stroke="#FFE49E" stroke-width="26" stroke-linecap="round">
+    <path d="M684,290 A106,106 0 0,1 756,368"/>
+    <path d="M718,214 A192,192 0 0,1 838,342" opacity="0.72"/>
+  </g>
+
+  <!-- Small antenna / handle arch on top of vintage radio -->
+  <path d="M352,334 L352,276 Q352,232 396,232 L572,232 Q616,232 616,276 L616,334"
+        fill="none" stroke="#E5DEC9" stroke-width="28" stroke-linecap="round"/>
+
+  <!-- Radio shadow -->
+  <rect x="164" y="346" width="696" height="476" rx="76" fill="#182112" opacity="0.46" transform="translate(0 22)"/>
+
+  <!-- Vintage rounded wooden cabinet -->
+  <rect x="164" y="330" width="696" height="476" rx="76" fill="#703E16"/>
+  <rect x="164" y="318" width="696" height="476" rx="76" fill="url(#wood)"/>
+
+  <!-- Subtle wooden cabinet rubber feet -->
+  <rect x="236" y="794" width="96" height="32" rx="14" fill="#59300F"/>
+  <rect x="692" y="794" width="96" height="32" rx="14" fill="#59300F"/>
+
+  <!-- Cream-ivory recessed front faceplate -->
+  <rect x="210" y="366" width="604" height="380" rx="52" fill="url(#face)"/>
+
+  <!-- Large circular speaker grille (left side) -->
+  <circle cx="384" cy="556" r="144" fill="#3D4F30"/>
+  <circle cx="384" cy="556" r="130" fill="#2A3820"/>
+  <!-- Crisp horizontal cream/brass speaker slats -->
+  <g stroke="#E6DEC8" stroke-width="18" stroke-linecap="round">
+    <line x1="286" y1="496" x2="482" y2="496"/>
+    <line x1="266" y1="536" x2="502" y2="536"/>
+    <line x1="266" y1="576" x2="502" y2="576"/>
+    <line x1="286" y1="616" x2="482" y2="616"/>
+  </g>
+  <!-- Center brass speaker crest ring -->
+  <circle cx="384" cy="556" r="140" fill="none" stroke="url(#brass)" stroke-width="14"/>
+
+  <!-- Glowing amber tuning dial window (right top) -->
+  <rect x="572" y="422" width="196" height="106" rx="26" fill="#3D4F30"/>
+  <rect x="586" y="436" width="168" height="78" rx="18" fill="#FFE699"/>
+  <!-- Scale ticks + red needle -->
+  <g stroke="#7F481B" stroke-width="8" stroke-linecap="round">
+    <line x1="614" y1="464" x2="614" y2="486"/>
+    <line x1="646" y1="458" x2="646" y2="492"/>
+    <line x1="710" y1="458" x2="710" y2="492"/>
+    <line x1="742" y1="464" x2="742" y2="486"/>
+  </g>
+  <line x1="676" y1="442" x2="676" y2="508" stroke="#D93829" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Two chunky brass control knobs (right bottom) -->
+  <circle cx="622" cy="614" r="46" fill="#703E16"/>
+  <circle cx="622" cy="608" r="42" fill="url(#brass)"/>
+  <line x1="622" y1="608" x2="644" y2="584" stroke="#5E3310" stroke-width="10" stroke-linecap="round"/>
+
+  <circle cx="722" cy="614" r="40" fill="#703E16"/>
+  <circle cx="722" cy="608" r="36" fill="#485B3A"/>
+  <circle cx="722" cy="608" r="14" fill="#FFE88A"/>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="48%" cy="44%" r="68%">
+      <stop offset="0%" stop-color="#2C6136"/>
+      <stop offset="100%" stop-color="#17381E"/>
+    </radialGradient>
+    <linearGradient id="cedar" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#F2B86B"/>
+      <stop offset="48%" stop-color="#D98A3C"/>
+      <stop offset="100%" stop-color="#B06224"/>
+    </linearGradient>
+    <linearGradient id="mahogany" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6E3314"/>
+      <stop offset="100%" stop-color="#3E1B08"/>
+    </linearGradient>
+    <linearGradient id="fretboard" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A210B"/>
+      <stop offset="50%" stop-color="#632E12"/>
+      <stop offset="100%" stop-color="#3A1806"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm forest-green radial background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Subtle faint musical wave lines in background -->
+  <g fill="none" stroke="#F5E6C4" stroke-linecap="round" opacity="0.11">
+    <path d="M-40,260 C180,140 360,360 580,230 C760,124 910,220 1064,170" stroke-width="18"/>
+    <path d="M-40,740 C200,620 410,870 640,720 C820,602 930,720 1064,660" stroke-width="18"/>
+    <path d="M120,860 C340,790 540,930 780,830" stroke-width="12"/>
+  </g>
+
+  <!-- Subtle acoustic sound waves radiating from the tres -->
+  <g fill="none" stroke="#F5E6C4" stroke-width="18" stroke-linecap="round" opacity="0.26">
+    <path d="M226,456 A150,150 0 0,0 198,592"/>
+    <path d="M168,418 A220,220 0 0,0 130,618"/>
+    <path d="M622,744 A160,160 0 0,0 718,656"/>
+  </g>
+
+  <!-- Diagonal Cuban Tres Guitar (tilted from bottom-left to top-right) -->
+  <g transform="translate(512 518) rotate(39) translate(-512 -518)">
+    <!-- Soft drop shadow -->
+    <g opacity="0.30" transform="translate(16 24)">
+      <path d="M512,386 C586,386 644,442 644,508 C644,552 620,584 624,616 C630,658 672,692 672,768 C672,866 604,918 512,918 C420,918 352,866 352,768 C352,692 394,658 400,616 C404,584 380,552 380,508 C380,442 438,386 512,386 Z"
+            fill="#0A1E0F"/>
+      <rect x="478" y="138" width="68" height="276" rx="8" fill="#0A1E0F"/>
+      <path d="M462,62 L562,62 L550,166 L474,166 Z" fill="#0A1E0F"/>
+    </g>
+
+    <!-- Classic Cuban Tres pear/figure-8 body: dark mahogany rim -->
+    <path d="M512,374 C594,374 656,432 656,506 C656,554 630,588 636,620 C644,662 686,698 686,772 C686,876 612,928 512,928 C412,928 338,876 338,772 C338,698 380,662 388,620 C394,588 368,554 368,506 C368,432 430,374 512,374 Z"
+          fill="url(#mahogany)"/>
+
+    <!-- Warm cedar soundboard top -->
+    <path d="M512,394 C582,394 634,444 634,508 C634,552 608,586 614,622 C622,664 662,698 662,768 C662,856 598,904 512,904 C426,904 362,856 362,768 C362,698 402,664 410,622 C416,586 390,552 390,508 C390,444 442,394 512,394 Z"
+          fill="url(#cedar)"/>
+
+    <!-- Delicate cream purfling outline -->
+    <path d="M512,408 C574,408 620,452 620,510 C620,550 596,582 602,622 C610,666 648,698 648,766 C648,844 590,890 512,890 C434,890 376,844 376,766 C376,698 414,666 422,622 C428,582 404,550 404,510 C404,452 450,408 512,408 Z"
+          fill="none" stroke="#FFF2D6" stroke-width="5" opacity="0.55"/>
+
+    <!-- Soundhole rosette ring -->
+    <circle cx="512" cy="596" r="88" fill="#5C2A10"/>
+    <circle cx="512" cy="596" r="78" fill="#F5E6C4"/>
+    <circle cx="512" cy="596" r="68" fill="#321406"/>
+
+    <!-- Neck / fretboard -->
+    <rect x="478" y="142" width="68" height="330" rx="6" fill="url(#fretboard)"/>
+
+    <!-- Crisp fret markers (gold wires) -->
+    <g stroke="#E9C77B" stroke-width="5" opacity="0.72">
+      <line x1="478" y1="204" x2="546" y2="204"/>
+      <line x1="478" y1="252" x2="546" y2="252"/>
+      <line x1="478" y1="298" x2="546" y2="298"/>
+      <line x1="478" y1="342" x2="546" y2="342"/>
+      <line x1="478" y1="384" x2="546" y2="384"/>
+      <line x1="478" y1="422" x2="546" y2="422"/>
+    </g>
+
+    <!-- Ivory nut at top of neck -->
+    <rect x="474" y="146" width="76" height="14" rx="5" fill="#FFF3D6"/>
+
+    <!-- Headstock -->
+    <path d="M462,48 Q512,30 562,48 L552,150 L472,150 Z" fill="url(#mahogany)"/>
+    <path d="M472,58 Q512,44 552,58 L544,142 L480,142 Z" fill="#5C2A10"/>
+
+    <!-- 6 Brass Tuning Pegs (3 left, 3 right — classic Cuban tres double-courses) -->
+    <g fill="#F4CE6A">
+      <!-- Left 3 pegs -->
+      <line x1="470" y1="74" x2="438" y2="74" stroke="#F4CE6A" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="436" cy="74" r="11"/>
+      <line x1="472" y1="102" x2="440" y2="102" stroke="#F4CE6A" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="438" cy="102" r="11"/>
+      <line x1="474" y1="130" x2="442" y2="130" stroke="#F4CE6A" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="440" cy="130" r="11"/>
+      <!-- Right 3 pegs -->
+      <line x1="554" y1="74" x2="586" y2="74" stroke="#F4CE6A" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="588" cy="74" r="11"/>
+      <line x1="552" y1="102" x2="584" y2="102" stroke="#F4CE6A" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="586" cy="102" r="11"/>
+      <line x1="550" y1="130" x2="582" y2="130" stroke="#F4CE6A" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="584" cy="130" r="11"/>
+    </g>
+
+    <!-- Wooden Bridge + Cream Saddle -->
+    <rect x="424" y="758" width="176" height="44" rx="14" fill="#4A200C"/>
+    <rect x="444" y="768" width="136" height="12" rx="6" fill="#FFF3D6"/>
+
+    <!-- 3 DISTINCT PAIRED STRING COURSES (6 crisp ivory strings grouped in 3 pairs!) -->
+    <g stroke="#FFF8E7" stroke-linecap="round">
+      <!-- Left pair -->
+      <line x1="487" y1="146" x2="479" y2="770" stroke-width="5.5"/>
+      <line x1="496" y1="146" x2="490" y2="770" stroke-width="4.5"/>
+      <!-- Center pair -->
+      <line x1="507.5" y1="146" x2="506.5" y2="770" stroke-width="5.5"/>
+      <line x1="516.5" y1="146" x2="517.5" y2="770" stroke-width="4.5"/>
+      <!-- Right pair -->
+      <line x1="528" y1="146" x2="534" y2="770" stroke-width="4.5"/>
+      <line x1="537" y1="146" x2="545" y2="770" stroke-width="5.5"/>
+    </g>
+  </g>
+</svg>

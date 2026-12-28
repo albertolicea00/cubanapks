@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="460" r="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D5299"/>
+      <stop offset="60%" stop-color="#1F3A6E"/>
+      <stop offset="100%" stop-color="#112244"/>
+    </radialGradient>
+    <pattern id="ledger-grid" width="96" height="96" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="96" x2="96" y2="96" stroke="#8FB4F5" stroke-width="3" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <!-- Navy radial gradient + subtle ledger ruled lines -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#ledger-grid)"/>
+
+  <!-- Subtle corner diamonds -->
+  <g fill="#F2C14E" opacity="0.28">
+    <polygon points="116,112 134,130 116,148 98,130"/>
+    <polygon points="908,112 926,130 908,148 890,130"/>
+    <polygon points="116,876 134,894 116,912 98,894"/>
+    <polygon points="908,876 926,894 908,912 890,894"/>
+  </g>
+
+  <!-- Invoice sheet with scalloped bottom -->
+  <path d="M300,192 L724,192 Q768,192 768,236 L768,808 L704,764 L640,808 L576,764 L512,808 L448,764 L384,808 L320,764 L256,808 L256,236 Q256,192 300,192 Z" fill="#FFFFFF"/>
+
+  <!-- Gold header band -->
+  <rect x="328" y="264" width="368" height="92" rx="22" fill="#F2C14E"/>
+
+  <!-- Invoice line items -->
+  <line x1="340" y1="448" x2="544" y2="448" stroke="#1F3A6E" stroke-width="38" stroke-linecap="round"/>
+  <circle cx="662" cy="448" r="24" fill="#1F3A6E"/>
+
+  <line x1="340" y1="546" x2="544" y2="546" stroke="#1F3A6E" stroke-width="38" stroke-linecap="round"/>
+  <circle cx="662" cy="546" r="24" fill="#1F3A6E"/>
+
+  <!-- Total row -->
+  <line x1="340" y1="664" x2="452" y2="664" stroke="#F2C14E" stroke-width="44" stroke-linecap="round"/>
+  <line x1="532" y1="664" x2="676" y2="664" stroke="#1F3A6E" stroke-width="44" stroke-linecap="round"/>
+</svg>

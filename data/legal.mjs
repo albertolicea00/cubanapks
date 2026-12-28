@@ -25,26 +25,48 @@ const updates = 'Si cambia algo importante, actualizaremos esta página y su fec
 
 // Apps ya publicadas que no encajan en los textos comunes.
 const OWN = {
+  '4gforce': {
+    privacy: {
+      summary: '4GForce no recoge, guarda ni envía ningún dato. No pide permisos y no se conecta a internet.',
+      sections: [
+        ['Qué datos guarda la app', ['Ninguno. No tiene cuentas, publicidad, analítica ni servicios de terceros.']],
+        ['Permisos', ['No pide ninguno.']],
+        ['Qué hace en tu teléfono', ['Abre el menú de red que ya trae Android. No cambia ningún ajuste por su cuenta: lo cambias tú.']],
+        ['Cambios y contacto', [updates, contact]],
+      ],
+    },
+  },
+  'sms-exporter': {
+    privacy: {
+      summary: 'SMS Exporter lee tus mensajes solo para crear los archivos que pides. No los envía a ninguna parte, y no tiene cuentas, publicidad ni analítica.',
+      sections: [
+        ['Qué datos usa la app', ['Lee tus SMS y, si lo permites, los nombres de tus contactos. Todo ocurre en el teléfono y nosotros no lo recibimos.']],
+        ['Permisos', [['SMS, para leer y exportar tus mensajes', 'Contactos, opcional, para poner el nombre en lugar del número', 'Internet, para buscar versiones nuevas en GitHub']]],
+        ['Cuándo salen datos del teléfono', ['Al buscar actualizaciones, la app consulta GitHub, que recibe datos técnicos como tu dirección IP, pero no tus mensajes.', 'Los archivos exportados se guardan en Descargas/SMS Export, sin cifrar. Otras apps con acceso a tus archivos podrían leerlos, y una copia de seguridad de esa carpeta los incluiría.']],
+        ['Datos de otras personas', ['Tus conversaciones incluyen mensajes y números de otras personas. Exporta solo lo que necesites y no lo compartas sin su permiso.']],
+        ['Cómo borrar tus datos', ['Borra los archivos de Descargas/SMS Export. Desinstalar la app no los elimina.']],
+        ['Cambios y contacto', [updates, contact]],
+      ],
+    },
+  },
   doodleshooter: {
     privacy: {
-      summary: 'El juego guarda tu progreso en tu teléfono. No tiene cuentas, publicidad ni analítica. Solo usa internet si juegas en línea, buscas actualizaciones o decides apoyar el port.',
+      summary: 'El juego guarda tu progreso en tu teléfono. No tiene cuentas, publicidad ni analítica. Solo usa internet si juegas en línea o buscas actualizaciones.',
       sections: [
         ['Qué datos guarda el juego', ['Guarda en su espacio privado tu progreso, tu apodo, tus ajustes y la repetición de la última partida.', 'No pide permisos especiales, no crea una cuenta y no incluye herramientas de seguimiento.']],
         ['Cuándo salen datos del teléfono', ['Solo cuando usas una de estas funciones:', [
           'Partidas por wifi o en línea: tu apodo y lo que haces en la partida llegan al teléfono que la crea o al servidor cuya dirección escribas, y a los demás jugadores. No tenemos ningún servidor público. Usa un apodo que no te identifique.',
           'Buscar actualizaciones: el juego consulta GitHub, que recibe datos técnicos como tu dirección IP.',
-          'Apoyar el port, solo en la versión de Apklis: se explica a continuación.',
         ]]],
-        ['Aportes con Apklis', ['Si decides aportar, el juego usa la librería oficial de Apklis. Esa librería lee de la aplicación Apklis los datos de tu sesión, como el usuario, el identificador del dispositivo y la credencial de acceso, y consulta los servidores de Apklis.', 'El pago se completa en Transfermóvil. El juego no ve ni guarda tus datos bancarios.']],
         ['Cómo borrar tus datos', ['Borra el almacenamiento del juego en los ajustes de Android o desinstálalo. No podemos recuperar esos datos.']],
         ['Cambios y contacto', [updates, contact]],
       ],
     },
     terms: {
-      summary: 'Doodleshooter Port es gratis y es un port no oficial de Doodle District. Aportar es voluntario y no desbloquea nada.',
+      summary: 'Doodleshooter Port es gratis, sin anuncios ni compras, y es un port no oficial de Doodle District.',
       sections: [
         ['Qué es el juego', ['Es una adaptación no oficial de <a href="https://doodleshooter.vercel.app/" rel="noopener">Doodle District</a> para Android 7.0 o superior. El concepto, los mapas originales, las armas y el estilo son de sus creadores. No estamos afiliados a ellos ni nos respaldan.']],
-        ['Precio y aportes', ['El juego es gratis. En la versión de Apklis puedes hacer un aporte voluntario: no desbloquea nada y va a @albertolicea00, que hizo este port, no a los creadores del juego original.', 'Los aportes se hacen en Apklis y se pagan con Transfermóvil. Cada uno aparece allí como una licencia de un día. Las devoluciones dependen también de las reglas de Apklis.', 'Si pagaste y el juego no lo confirma, no vuelvas a pagar. Escríbenos con la fecha y tu usuario de Apklis, nunca con contraseñas ni datos de tarjeta.']],
+        ['Precio', ['El juego es gratis. No tiene anuncios, compras ni suscripciones.']],
         ['Jugar con otras personas', ['El juego en línea es experimental y puede fallar. Las partidas dependen de quien las crea, y no controlamos lo que hacen los demás jugadores.']],
         ['Responsabilidad', ['El juego puede tener errores y no garantizamos que esté siempre disponible. Si pierdes el teléfono o borras el juego, no podemos recuperar tu progreso. Nada de esto limita los derechos que la ley te reconoce.']],
         ['Relación con Apklis', ['Apklis distribuye la app, pero no la desarrolla. CubanApks es un proyecto independiente y no representa a Apklis, Transfermóvil ni ETECSA.']],
@@ -55,7 +77,7 @@ const OWN = {
 };
 
 export function appPrivacy(app) {
-  if (OWN[app.slug]) return OWN[app.slug].privacy;
+  if (OWN[app.slug]?.privacy) return OWN[app.slug].privacy;
   const paid = app.price > 0;
   const permissions = [...(app.permissions || []), ...(app.online ? [`Internet, para ${app.online.purpose}`] : []), ...(paid ? ['Internet, para comprar o comprobar la licencia'] : [])];
   return {
@@ -98,7 +120,7 @@ export function appPrivacy(app) {
 }
 
 export function appTerms(app) {
-  if (OWN[app.slug]) return OWN[app.slug].terms;
+  if (OWN[app.slug]?.terms) return OWN[app.slug].terms;
   const paid = app.price > 0;
   return {
     summary: app.freeFor
@@ -107,7 +129,7 @@ export function appTerms(app) {
       ? `${app.name} se paga una sola vez en Apklis. Funciona en tu teléfono, tus datos son tuyos y conviene que revises los resultados antes de tomar decisiones.`
       : `${app.name} es gratis, sin anuncios ni compras. Úsala libremente para ti y revisa los datos importantes antes de confiar en ellos.`,
     sections: [
-      ['Qué es la app', [`${app.summary} Estos términos se aplican a la versión 1.0 para Android 8.0 o superior.`, 'Lo que hace:', app.does, 'Lo que no hace:', app.doesNot]],
+      ['Qué es la app', [`${app.summary} Estos términos se aplican ${app.github ? 'a la app' : 'a la versión 1.0'} para Android ${app.android || '8.0 o superior'}.`, 'Lo que hace:', app.does, 'Lo que no hace:', app.doesNot]],
       paid
         ? ['Precio y licencia', [
           `${app.freeFor ? `La app es gratis para ${app.freeFor}. Para ${app.paidFor}, el` : 'El'} precio previsto es de ${app.price} CUP en un pago único, sin suscripción. El precio válido es el que muestre Apklis al comprar.`,
@@ -119,7 +141,7 @@ export function appTerms(app) {
       ['Uso permitido', ['Puedes usar la app para fines personales o de trabajo. No puedes revenderla, publicarla con otro nombre ni modificarla para saltarte la licencia o engañar a otras personas. Las licencias de software libre de sus componentes conservan sus propias condiciones.']],
       ['Lo que debes tener en cuenta', [app.warning]],
       ['Tus datos y copias', [
-        'Lo que escribes es tuyo y se guarda en tu teléfono. Si pierdes el teléfono, borras la app o se daña, no podemos recuperarlo.',
+        app.github ? 'La app no nos envía tus datos, así que no podemos recuperarlos si se pierden.' : 'Lo que escribes es tuyo y se guarda en tu teléfono. Si pierdes el teléfono, borras la app o se daña, no podemos recuperarlo.',
         ...(app.exports && /copia/.test(app.exports) ? ['Haz copias con frecuencia y guárdalas en un lugar seguro.'] : []),
         `Lee también la <a href="/apps/${app.slug}/privacidad">privacidad de ${app.name}</a>.`,
       ]],
@@ -155,7 +177,7 @@ export const sitePrivacy = {
 export const siteTerms = {
   summary: 'Esta web presenta nuestras apps y permite apuntarte a su lista de espera. Las descargas se hacen en Apklis o GitHub, y los pagos, en Apklis.',
   sections: [
-    ['Qué ofrece la web', ['CubanApks muestra apps publicadas o en preparación. Una app marcada como «Próximamente» todavía no se puede descargar. Sus funciones, precio y fecha pueden cambiar.']],
+    ['Qué ofrece la web', ['CubanApks muestra apps publicadas o en preparación. Una app marcada como «Pendiente» está lista, pero aún no ha salido en Apklis. Una marcada como «Próximamente» todavía no se puede descargar. Sus funciones, precio y fecha pueden cambiar.']],
     ['Precios', ['Los precios en CUP son orientativos. El precio válido es el que muestre Apklis en el momento de la compra. En esta web no se cobra nada.']],
     ['Listas de espera', ['Apuntarte no te obliga a comprar ni reserva una copia. Escribe solo tu propio correo.']],
     ['Independencia', ['CubanApks es un proyecto independiente. No es un sitio oficial de Apklis, Transfermóvil ni ETECSA, y sus nombres pertenecen a sus titulares.', 'Los dibujos de la portada muestran los logotipos de Android, Samsung, Xiaomi y Huawei. Son marcas de sus titulares, que no patrocinan ni respaldan esta web. El robot de Android se reproduce o modifica a partir del trabajo creado y compartido por Google, y se usa según los términos de la licencia Creative Commons Atribución 3.0.']],

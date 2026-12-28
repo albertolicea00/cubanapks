@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0BE4C"/>
+      <stop offset="55%" stop-color="#D9A02B"/>
+      <stop offset="100%" stop-color="#B87A14"/>
+    </linearGradient>
+  </defs>
+  <!-- Smooth gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Secondary dark olive speech bubble peeking upper-right -->
+  <rect x="382" y="214" width="440" height="304" rx="84" fill="#1F3312"/>
+  <!-- Tail for secondary bubble -->
+  <path d="M718,480 L792,586 Q800,598 784,598 L650,518 Z" fill="#1F3312"/>
+
+  <!-- Subtle separation halo matching gradient -->
+  <rect x="180" y="346" width="516" height="378" rx="92" fill="url(#bg-grad)"/>
+
+  <!-- Primary warm cream speech bubble -->
+  <rect x="202" y="368" width="472" height="334" rx="84" fill="#FFFAEC"/>
+  <!-- Tail pointing bottom-left -->
+  <path d="M266,668 L224,798 Q220,810 236,804 L366,698 Z" fill="#FFFAEC"/>
+
+  <!-- Bold quotation mark glyphs drawn as vector paths -->
+  <!-- Left quote comma -->
+  <path d="M364,462 C314,462 288,494 288,546 L288,608 C288,622 298,632 312,632 L368,632 C384,632 396,620 396,604 L396,552 C396,536 384,524 368,524 L344,524 C346,506 356,496 376,494 C386,493 394,484 394,474 C394,466 386,462 364,462 Z" fill="#1F3312"/>
+  <!-- Right quote comma -->
+  <path d="M524,462 C474,462 448,494 448,546 L448,608 C448,622 458,632 472,632 L528,632 C544,632 556,620 556,604 L556,552 C556,536 544,524 528,524 L504,524 C506,506 516,496 536,494 C546,493 554,484 554,474 C554,466 546,462 524,462 Z" fill="#1F3312"/>
+</svg>

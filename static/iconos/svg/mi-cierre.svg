@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="440" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E447A"/>
+      <stop offset="58%" stop-color="#0F254A"/>
+      <stop offset="100%" stop-color="#071329"/>
+    </radialGradient>
+    <pattern id="navy-grid" width="84" height="84" patternUnits="userSpaceOnUse">
+      <path d="M 84 0 L 0 0 0 84" fill="none" stroke="#6EE59B" stroke-width="3" opacity="0.09"/>
+    </pattern>
+    <linearGradient id="pos-body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="screen-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EE59B"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="badge-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86F2B2"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep navy radial gradient background + subtle grid -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#navy-grid)"/>
+  <circle cx="512" cy="512" r="340" fill="#6EE59B" opacity="0.07"/>
+
+  <!-- Sleek tilted modern POS / cash closeout terminal -->
+  <g transform="translate(492 528) rotate(-7)">
+    <!-- Soft shadow -->
+    <rect x="-204" y="-216" width="408" height="486" rx="56" fill="#040C1C" opacity="0.48" transform="translate(10 26)"/>
+
+    <!-- Receipt paper peeking cleanly out the top slot -->
+    <path d="M-126,-216 L-126,-348 L-84,-322 L-42,-348 L0,-322 L42,-348 L84,-322 L126,-348 L126,-216 Z"
+          fill="#FFFFFF"/>
+    <!-- Subtle receipt printed lines -->
+    <rect x="-86" y="-294" width="112" height="16" rx="8" fill="#94A3B8" opacity="0.55"/>
+    <rect x="-86" y="-260" width="168" height="16" rx="8" fill="#CBD5E1" opacity="0.7"/>
+
+    <!-- Terminal outer slot rim -->
+    <rect x="-152" y="-224" width="304" height="28" rx="14" fill="#0F254A"/>
+
+    <!-- Terminal main body -->
+    <rect x="-204" y="-204" width="408" height="466" rx="54" fill="url(#pos-body)"/>
+
+    <!-- Dark slate inner bezel for screen -->
+    <rect x="-166" y="-164" width="332" height="186" rx="30" fill="#0F254A"/>
+
+    <!-- Glowing mint-green POS screen -->
+    <rect x="-150" y="-148" width="300" height="154" rx="22" fill="url(#screen-grad)"/>
+
+    <!-- Crisp minimal bar chart inside glowing screen -->
+    <g fill="#063B25" opacity="0.78">
+      <rect x="-112" y="-56" width="44" height="42" rx="10"/>
+      <rect x="-48" y="-86" width="44" height="72" rx="10"/>
+      <rect x="16" y="-114" width="44" height="100" rx="10"/>
+      <rect x="80" y="-128" width="44" height="114" rx="10"/>
+    </g>
+
+    <!-- Tactile 3x2 keypad buttons -->
+    <g fill="#94A3B8">
+      <rect x="-152" y="64" width="84" height="62" rx="16"/>
+      <rect x="-42" y="64" width="84" height="62" rx="16"/>
+      <rect x="68" y="64" width="84" height="62" rx="16"/>
+      <rect x="-152" y="148" width="84" height="62" rx="16"/>
+      <rect x="-42" y="148" width="84" height="62" rx="16"/>
+      <rect x="68" y="148" width="84" height="62" rx="16" fill="#10B981"/>
+    </g>
+  </g>
+
+  <!-- Crisp circular emerald closeout checkmark badge -->
+  <g transform="translate(720 714)">
+    <circle cx="0" cy="0" r="144" fill="#0B1D3B"/>
+    <circle cx="0" cy="0" r="122" fill="url(#badge-grad)"/>
+    <path d="M-54,2 L-14,42 L58,-38" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

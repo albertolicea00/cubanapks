@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="460" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#477BB3"/>
+      <stop offset="60%" stop-color="#35608F"/>
+      <stop offset="100%" stop-color="#1F3C5C"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Soft dawn light rays radiating gently from behind the open book -->
+  <g fill="#F5DC98" opacity="0.08" transform="translate(512 480)">
+    <polygon points="0,0 -84,-720 84,-720"/>
+    <polygon points="0,0 -84,-720 84,-720" transform="rotate(-32)"/>
+    <polygon points="0,0 -84,-720 84,-720" transform="rotate(32)"/>
+    <polygon points="0,0 -84,-720 84,-720" transform="rotate(-64)"/>
+    <polygon points="0,0 -84,-720 84,-720" transform="rotate(64)"/>
+    <polygon points="0,0 -84,-720 84,-720" transform="rotate(-100)"/>
+    <polygon points="0,0 -84,-720 84,-720" transform="rotate(100)"/>
+    <polygon points="0,0 -84,-720 84,-720" transform="rotate(180)"/>
+  </g>
+  <!-- Warm serene halo behind the book -->
+  <circle cx="512" cy="480" r="350" fill="#F5DC98" opacity="0.08"/>
+
+  <!-- Crisp faint inner gold frame border -->
+  <rect x="64" y="64" width="896" height="896" rx="48" fill="none" stroke="#F5DC98" stroke-width="8" opacity="0.20"/>
+  <!-- Corner diamond accents matching CuadreDeBilletes polish -->
+  <g fill="#F5DC98" opacity="0.26">
+    <polygon points="120,104 140,124 120,144 100,124"/>
+    <polygon points="904,104 924,124 904,144 884,124"/>
+    <polygon points="120,880 140,900 120,920 100,900"/>
+    <polygon points="904,880 924,900 904,920 884,900"/>
+  </g>
+
+  <!-- Gold bookmark ribbon below spine -->
+  <path d="M474,690 L550,690 L550,836 L512,796 L474,836 Z" fill="#F5DC98"/>
+
+  <!-- Outer gold book cover -->
+  <rect x="184" y="256" width="656" height="464" rx="46" fill="#F5DC98"/>
+
+  <!-- Left ivory page -->
+  <path d="M236,304 Q374,274 490,322 L490,664 Q374,616 236,646 Z" fill="#FFFBF1"/>
+
+  <!-- Right ivory page -->
+  <path d="M788,304 Q650,274 534,322 L534,664 Q650,616 788,646 Z" fill="#FFFBF1"/>
+
+  <!-- Subtle page text lines (left) -->
+  <line x1="292" y1="398" x2="434" y2="398" stroke="#35608F" stroke-width="28" stroke-linecap="round"/>
+  <line x1="292" y1="478" x2="434" y2="478" stroke="#35608F" stroke-width="28" stroke-linecap="round"/>
+  <line x1="292" y1="558" x2="396" y2="558" stroke="#35608F" stroke-width="28" stroke-linecap="round"/>
+
+  <!-- Subtle page text lines (right) -->
+  <line x1="590" y1="398" x2="732" y2="398" stroke="#35608F" stroke-width="28" stroke-linecap="round"/>
+  <line x1="590" y1="478" x2="732" y2="478" stroke="#35608F" stroke-width="28" stroke-linecap="round"/>
+  <line x1="590" y1="558" x2="694" y2="558" stroke="#35608F" stroke-width="28" stroke-linecap="round"/>
+</svg>

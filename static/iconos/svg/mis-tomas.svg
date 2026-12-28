@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#1565A8"/>
+
+  <!-- Diagonal two-tone capsule pill (NO red cross) -->
+  <defs>
+    <clipPath id="pill-clip">
+      <rect x="-152" y="-328" width="304" height="656" rx="152"/>
+    </clipPath>
+  </defs>
+
+  <g transform="translate(512 512) rotate(42)">
+    <!-- Base lower half (bright aqua cyan) -->
+    <rect x="-152" y="-328" width="304" height="656" rx="152" fill="#7AD0F5"/>
+
+    <!-- Clipped upper half and flat shading -->
+    <g clip-path="url(#pill-clip)">
+      <!-- Upper half (crisp white) -->
+      <rect x="-160" y="-340" width="320" height="340" fill="#FFFFFF"/>
+      <!-- Center seam shadow band -->
+      <rect x="-160" y="-10" width="320" height="20" fill="#0D4B82"/>
+      <!-- Subtle flat right-side depth strip -->
+      <rect x="88" y="10" width="80" height="340" fill="#52B7E8"/>
+      <rect x="88" y="-340" width="80" height="330" fill="#E3F1FC"/>
+    </g>
+
+    <!-- Crisp glossy flat highlight arc inside upper-left white half -->
+    <path d="M-86,-168 L-86,-222 A64,64 0 0,1 -28,-286" fill="none" stroke="#B6DFF7" stroke-width="26" stroke-linecap="round"/>
+
+    <!-- Crisp glossy flat highlight bar on lower-left cyan half -->
+    <line x1="-86" y1="68" x2="-86" y2="188" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round"/>
+  </g>
+</svg>

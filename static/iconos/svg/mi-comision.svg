@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="55%" stop-color="#5B21B6"/>
+      <stop offset="100%" stop-color="#3B0D82"/>
+    </linearGradient>
+    <pattern id="growth-lines" width="128" height="128" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="128" stroke="#C4B5FD" stroke-width="10" opacity="0.10"/>
+    </pattern>
+  </defs>
+  <!-- Royal violet gradient + subtle diagonal sheen lines -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#growth-lines)"/>
+
+  <!-- Subtle glowing aura centered behind % arrow -->
+  <circle cx="512" cy="512" r="360" fill="#C4B5FD" opacity="0.06"/>
+
+  <!-- Diagonal slash + upward growth arrow -->
+  <path d="M276,748 L732,292" fill="none" stroke="#FFFFFF" stroke-width="78" stroke-linecap="round"/>
+  <path d="M540,280 L744,280 L744,484" fill="none" stroke="#FFFFFF" stroke-width="78" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Top-left % dot (hollow thick ring with soft violet fill) -->
+  <circle cx="348" cy="368" r="96" fill="#C4B5FD"/>
+  <circle cx="348" cy="368" r="96" fill="none" stroke="#FFFFFF" stroke-width="58"/>
+
+  <!-- Bottom-right % dot (hollow thick ring with soft violet fill) -->
+  <circle cx="676" cy="692" r="96" fill="#C4B5FD"/>
+  <circle cx="676" cy="692" r="96" fill="none" stroke="#FFFFFF" stroke-width="58"/>
+</svg>

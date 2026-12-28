@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DF6E1D"/>
+      <stop offset="56%" stop-color="#C75B12"/>
+      <stop offset="100%" stop-color="#8C3B07"/>
+    </linearGradient>
+    <pattern id="blueprint-grid" width="128" height="128" patternUnits="userSpaceOnUse">
+      <path d="M128,0 L0,0 0,128" fill="none" stroke="#FFD2A6" stroke-width="4" opacity="0.09"/>
+      <line x1="64" y1="0" x2="64" y2="128" stroke="#FFD2A6" stroke-width="2" opacity="0.05"/>
+      <line x1="0" y1="64" x2="128" y2="64" stroke="#FFD2A6" stroke-width="2" opacity="0.05"/>
+    </pattern>
+  </defs>
+  <!-- Warm construction orange gradient + subtle blueprint/masonry grid -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#blueprint-grid)"/>
+
+  <!-- Crisp corner blueprint level ticks -->
+  <g fill="none" stroke="#FFD2A6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.24">
+    <polyline points="84,156 84,84 156,84"/>
+    <polyline points="868,84 940,84 940,156"/>
+    <polyline points="84,868 84,940 156,940"/>
+    <polyline points="868,940 940,940 940,868"/>
+  </g>
+  <!-- Subtle ruler measurement ticks along top & bottom margins -->
+  <g stroke="#FFD2A6" stroke-width="6" stroke-linecap="round" opacity="0.16">
+    <line x1="256" y1="84" x2="256" y2="112"/>
+    <line x1="384" y1="84" x2="384" y2="104"/>
+    <line x1="512" y1="84" x2="512" y2="118"/>
+    <line x1="640" y1="84" x2="640" y2="104"/>
+    <line x1="768" y1="84" x2="768" y2="112"/>
+    <line x1="256" y1="912" x2="256" y2="940"/>
+    <line x1="384" y1="920" x2="384" y2="940"/>
+    <line x1="512" y1="906" x2="512" y2="940"/>
+    <line x1="640" y1="920" x2="640" y2="940"/>
+    <line x1="768" y1="912" x2="768" y2="940"/>
+  </g>
+
+  <!-- Bottom row: 2 wide masonry blocks -->
+  <rect x="200" y="622" width="290" height="146" rx="26" fill="#FFFFFF"/>
+  <rect x="534" y="622" width="290" height="146" rx="26" fill="#FFD2A6"/>
+
+  <!-- Middle row: half + full + half (staggered bond) -->
+  <rect x="200" y="438" width="136" height="146" rx="26" fill="#FFD2A6"/>
+  <rect x="380" y="438" width="264" height="146" rx="26" fill="#FFFFFF"/>
+  <rect x="688" y="438" width="136" height="146" rx="26" fill="#FFD2A6"/>
+
+  <!-- Top row: 2 wide masonry blocks -->
+  <rect x="200" y="254" width="290" height="146" rx="26" fill="#FFFFFF"/>
+  <rect x="534" y="254" width="290" height="146" rx="26" fill="#FFFFFF"/>
+</svg>

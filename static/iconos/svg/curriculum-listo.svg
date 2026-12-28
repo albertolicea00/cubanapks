@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D6BBA"/>
+      <stop offset="55%" stop-color="#1F4E8C"/>
+      <stop offset="100%" stop-color="#102C54"/>
+    </linearGradient>
+    <pattern id="cv-grid" width="88" height="88" patternUnits="userSpaceOnUse">
+      <rect width="88" height="88" fill="none" stroke="#8FC0FF" stroke-width="2" opacity="0.12"/>
+    </pattern>
+    <!-- Seamless gap cutout mask around checkmark badge -->
+    <mask id="page-mask">
+      <rect width="1024" height="1024" fill="#FFFFFF"/>
+      <circle cx="708" cy="708" r="134" fill="#000000"/>
+    </mask>
+  </defs>
+  <!-- Royal blue gradient + subtle structured grid -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#cv-grid)"/>
+
+  <!-- Subtle inset corner ticks -->
+  <g fill="none" stroke="#8FC0FF" stroke-width="10" stroke-linecap="round" opacity="0.22">
+    <path d="M84,156 L84,84 L156,84"/>
+    <path d="M868,84 L940,84 L940,156"/>
+    <path d="M84,868 L84,940 L156,940"/>
+  </g>
+
+  <!-- Resume white page (masked seamlessly around green check badge) -->
+  <g mask="url(#page-mask)">
+    <path d="M276,192 L608,192 L748,332 L748,768 Q748,816 700,816 L276,816 Q228,816 228,768 L228,240 Q228,192 276,192 Z"
+          fill="#FFFFFF"/>
+    <!-- Folded page corner triangle -->
+    <path d="M608,192 L608,296 Q608,332 644,332 L748,332 Z"
+          fill="#8FC0FF"/>
+
+    <!-- Candidate avatar badge -->
+    <circle cx="356" cy="364" r="68" fill="#8FC0FF"/>
+    <circle cx="356" cy="342" r="24" fill="#1F4E8C"/>
+    <path d="M308,408 Q322,374 356,374 Q390,374 404,408 A68,68 0 0 1 308,408 Z" fill="#1F4E8C"/>
+
+    <!-- Header name/title lines beside avatar -->
+    <rect x="456" y="334" width="196" height="32" rx="16" fill="#1F4E8C"/>
+    <rect x="456" y="388" width="142" height="24" rx="12" fill="#8FC0FF"/>
+
+    <!-- Resume body lines -->
+    <rect x="292" y="492" width="388" height="28" rx="14" fill="#1F4E8C"/>
+    <rect x="292" y="556" width="320" height="28" rx="14" fill="#8FC0FF"/>
+    <rect x="292" y="620" width="268" height="28" rx="14" fill="#8FC0FF"/>
+    <rect x="292" y="684" width="220" height="28" rx="14" fill="#8FC0FF"/>
+  </g>
+
+  <!-- Ready checkmark badge bottom-right -->
+  <circle cx="708" cy="708" r="106" fill="#3ECF8E"/>
+  <path d="M658,712 L694,748 L762,670"
+        fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

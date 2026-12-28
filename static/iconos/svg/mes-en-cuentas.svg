@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="450" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#197280"/>
+      <stop offset="58%" stop-color="#0D4552"/>
+      <stop offset="100%" stop-color="#05252E"/>
+    </radialGradient>
+    <linearGradient id="cal-header" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="coin-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE899"/>
+      <stop offset="55%" stop-color="#F5B82E"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="paper-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E6F2F2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep teal radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle background ledger lines -->
+  <g stroke="#5EEAD4" stroke-width="5" opacity="0.10">
+    <line x1="72" y1="220" x2="952" y2="220"/>
+    <line x1="72" y1="340" x2="952" y2="340"/>
+    <line x1="72" y1="460" x2="952" y2="460"/>
+    <line x1="72" y1="580" x2="952" y2="580"/>
+    <line x1="72" y1="700" x2="952" y2="700"/>
+    <line x1="72" y1="820" x2="952" y2="820"/>
+  </g>
+  <circle cx="512" cy="512" r="340" fill="#2DD4BF" opacity="0.07"/>
+
+  <!-- Soft shadow under calendar -->
+  <rect x="200" y="256" width="568" height="568" rx="68" fill="#02181E" opacity="0.45"/>
+
+  <!-- Crisp monthly calendar sheet -->
+  <rect x="196" y="230" width="568" height="568" rx="64" fill="url(#paper-grad)"/>
+
+  <!-- Teal header bar -->
+  <path d="M196,294 Q196,230 260,230 L700,230 Q764,230 764,294 L764,368 L196,368 Z" fill="url(#cal-header)"/>
+
+  <!-- Two glossy golden binder rings -->
+  <rect x="314" y="170" width="58" height="118" rx="29" fill="#08333D"/>
+  <rect x="322" y="178" width="42" height="102" rx="21" fill="url(#coin-gold)"/>
+  <rect x="588" y="170" width="58" height="118" rx="29" fill="#08333D"/>
+  <rect x="596" y="178" width="42" height="102" rx="21" fill="url(#coin-gold)"/>
+
+  <!-- Header subtle bar indicator -->
+  <rect x="386" y="294" width="188" height="22" rx="11" fill="#FFFFFF" opacity="0.5"/>
+
+  <!-- Crisp 3x2 grid of monthly bill squares -->
+  <g>
+    <rect x="256" y="424" width="124" height="112" rx="22" fill="#CBD5E1"/>
+    <rect x="418" y="424" width="124" height="112" rx="22" fill="#2DD4BF"/>
+    <rect x="580" y="424" width="124" height="112" rx="22" fill="#CBD5E1"/>
+
+    <rect x="256" y="576" width="124" height="112" rx="22" fill="#CBD5E1"/>
+    <rect x="418" y="576" width="124" height="112" rx="22" fill="#CBD5E1"/>
+    <rect x="580" y="576" width="124" height="112" rx="22" fill="#0F766E" opacity="0.25"/>
+  </g>
+
+  <!-- Overlapping sleek golden coin badge at bottom-right -->
+  <g transform="translate(716 694)">
+    <!-- Outer cutout halo so coin cleanly pops over calendar -->
+    <circle cx="0" cy="0" r="168" fill="#0A3A45"/>
+    <!-- Thick gold outer coin body -->
+    <circle cx="0" cy="0" r="144" fill="url(#coin-gold)"/>
+    <!-- Recessed inner coin face -->
+    <circle cx="0" cy="0" r="108" fill="#D97706" opacity="0.45"/>
+    <circle cx="0" cy="0" r="98" fill="#FBBF24"/>
+    <!-- Pure vector "$" dollar glyph (zero <text>) -->
+    <line x1="0" y1="-72" x2="0" y2="72" stroke="#5C3206" stroke-width="22" stroke-linecap="round"/>
+    <path d="M36,-34 C26,-50 -24,-52 -32,-26 C-40,2 34,-2 34,30 C34,58 -24,58 -38,34"
+          fill="none" stroke="#5C3206" stroke-width="24" stroke-linecap="round"/>
+  </g>
+</svg>

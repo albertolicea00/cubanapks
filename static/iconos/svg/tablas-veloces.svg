@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="60%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F1F5C"/>
+    </radialGradient>
+    <linearGradient id="frontCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="backCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="xGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich cobalt-blue radial gradient -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Subtle radiating speed rays from center -->
+  <g fill="#93C5FD" opacity="0.1">
+    <polygon points="512,512 40,0 240,0"/>
+    <polygon points="512,512 680,0 920,0"/>
+    <polygon points="512,512 1024,340 1024,560"/>
+    <polygon points="512,512 960,1024 720,1024"/>
+    <polygon points="512,512 260,1024 40,1024"/>
+    <polygon points="512,512 0,580 0,340"/>
+  </g>
+
+  <!-- Bright central halo -->
+  <circle cx="512" cy="512" r="340" fill="#60A5FA" opacity="0.12"/>
+
+  <!-- Back flashcard tilted -14 deg -->
+  <g transform="translate(448 504) rotate(-14)">
+    <rect x="-226" y="-264" width="452" height="528" rx="56" fill="#0B1642" opacity="0.45" transform="translate(-16 24)"/>
+    <rect x="-226" y="-264" width="452" height="528" rx="56" fill="url(#backCard)"/>
+  </g>
+
+  <!-- Front crisp ivory flashcard tilted +5 deg -->
+  <g transform="translate(510 526) rotate(5)">
+    <!-- Soft deep drop shadow -->
+    <rect x="-236" y="-268" width="472" height="536" rx="58" fill="#0B1642" opacity="0.45" transform="translate(-14 26)"/>
+    <!-- Thick bottom bevel edge -->
+    <rect x="-236" y="-256" width="472" height="536" rx="58" fill="#BFDBFE"/>
+    <!-- Card face -->
+    <rect x="-236" y="-270" width="472" height="536" rx="58" fill="url(#frontCard)"/>
+
+    <!-- Subtle top card corner dot accents -->
+    <circle cx="-170" cy="-204" r="18" fill="#93C5FD"/>
+    <circle cx="170" cy="200" r="18" fill="#93C5FD"/>
+
+    <!-- Bold chunky multiplication × emblem -->
+    <g stroke="url(#xGrad)" stroke-width="88" stroke-linecap="round">
+      <line x1="-116" y1="-116" x2="116" y2="116"/>
+      <line x1="116" y1="-116" x2="-116" y2="116"/>
+    </g>
+    <!-- Crisp inner highlight glint on × -->
+    <g stroke="#60A5FA" stroke-width="18" stroke-linecap="round" opacity="0.35">
+      <line x1="-108" y1="-124" x2="-16" y2="-32"/>
+      <line x1="108" y1="-124" x2="16" y2="-32"/>
+    </g>
+  </g>
+
+  <!-- Glowing golden lightning bolt bursting off the top-right corner -->
+  <g transform="translate(744 292) rotate(8)">
+    <!-- Dark cobalt halo behind bolt for razor-sharp separation -->
+    <polygon points="36,-172 -118,22 -6,22 -44,174 118,-28 6,-28"
+             fill="#0F1F5C" stroke="#0F1F5C" stroke-width="28" stroke-linejoin="round"/>
+    <!-- Golden lightning bolt -->
+    <polygon points="36,-172 -118,22 -6,22 -44,174 118,-28 6,-28"
+             fill="url(#bolt)" stroke="#FEF9C3" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+</svg>

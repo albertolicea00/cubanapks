@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="390" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3BA14F"/>
+      <stop offset="56%" stop-color="#1E662F"/>
+      <stop offset="100%" stop-color="#0D3818"/>
+    </radialGradient>
+    <linearGradient id="hill-back" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2B853D"/>
+      <stop offset="100%" stop-color="#154A22"/>
+    </linearGradient>
+    <linearGradient id="hill-front" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1D662C"/>
+      <stop offset="100%" stop-color="#0A2B12"/>
+    </linearGradient>
+    <linearGradient id="pig-face" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFDDE4"/>
+      <stop offset="100%" stop-color="#F6A2B5"/>
+    </linearGradient>
+    <linearGradient id="pig-ear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7A8BA"/>
+      <stop offset="100%" stop-color="#E56F8C"/>
+    </linearGradient>
+    <linearGradient id="pig-snout" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F27997"/>
+      <stop offset="100%" stop-color="#D94F73"/>
+    </linearGradient>
+    <linearGradient id="wood-rail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D89B5B"/>
+      <stop offset="55%" stop-color="#C17F3E"/>
+      <stop offset="100%" stop-color="#9A5F28"/>
+    </linearGradient>
+    <linearGradient id="wood-post" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E7B379"/>
+      <stop offset="58%" stop-color="#CC8A49"/>
+      <stop offset="100%" stop-color="#A6672C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich pasture green radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle sunlit halo behind pig emblem -->
+  <circle cx="512" cy="450" r="335" fill="#A7F3A0" opacity="0.11"/>
+
+  <!-- Rolling pasture hill arcs along the bottom -->
+  <path d="M0,740 Q280,620 600,720 Q820,788 1024,690 L1024,1024 L0,1024 Z" fill="url(#hill-back)"/>
+  <path d="M0,828 Q420,720 1024,846 L1024,1024 L0,1024 Z" fill="url(#hill-front)"/>
+
+  <!-- Subtle cream emblem shadow behind pig head -->
+  <circle cx="512" cy="516" r="268" fill="#0B2E14" opacity="0.32"/>
+
+  <!-- Charming crisp vector farm pig emblem -->
+  <g transform="translate(512 496)">
+    <!-- Left rounded ear -->
+    <path d="M-214,-116 C-288,-192 -272,-282 -192,-288 C-118,-292 -82,-222 -78,-154 Z" fill="url(#pig-ear)"/>
+    <path d="M-196,-146 C-240,-192 -232,-242 -184,-246 C-140,-250 -122,-206 -118,-168 Z" fill="#D94F73" opacity="0.45"/>
+
+    <!-- Right rounded ear -->
+    <path d="M214,-116 C288,-192 272,-282 192,-288 C118,-292 82,-222 78,-154 Z" fill="url(#pig-ear)"/>
+    <path d="M196,-146 C240,-192 232,-242 184,-246 C140,-250 122,-206 118,-168 Z" fill="#D94F73" opacity="0.45"/>
+
+    <!-- Plump friendly pig head -->
+    <ellipse cx="0" cy="0" rx="258" ry="236" fill="url(#pig-face)"/>
+
+    <!-- Subtle glossy forehead sheen -->
+    <ellipse cx="0" cy="-136" rx="112" ry="38" fill="#FFFFFF" opacity="0.42"/>
+
+    <!-- Warm rosy cheek blush ovals -->
+    <ellipse cx="-164" cy="48" rx="44" ry="28" fill="#F27997" opacity="0.4"/>
+    <ellipse cx="164" cy="48" rx="44" ry="28" fill="#F27997" opacity="0.4"/>
+
+    <!-- Expressive dark-plum eyes with bright catchlights -->
+    <circle cx="-106" cy="-54" r="28" fill="#2A101E"/>
+    <circle cx="-96" cy="-64" r="9" fill="#FFFFFF"/>
+    <circle cx="106" cy="-54" r="28" fill="#2A101E"/>
+    <circle cx="116" cy="-64" r="9" fill="#FFFFFF"/>
+
+    <!-- Bold signature rounded snout -->
+    <ellipse cx="0" cy="78" rx="134" ry="96" fill="url(#pig-snout)"/>
+    <ellipse cx="0" cy="64" rx="110" ry="68" fill="#F992AB" opacity="0.32"/>
+
+    <!-- Crisp oval nostrils -->
+    <ellipse cx="-48" cy="76" rx="22" ry="34" fill="#4A1529"/>
+    <ellipse cx="48" cy="76" rx="22" ry="34" fill="#4A1529"/>
+  </g>
+
+  <!-- Crisp warm wooden farm fence across the front bottom -->
+  <g id="farm-fence">
+    <!-- Subtle shadow cast behind fence onto pasture & pig chin -->
+    <rect x="-10" y="758" width="1044" height="44" rx="10" fill="#082410" opacity="0.34"/>
+    <rect x="-10" y="864" width="1044" height="44" rx="10" fill="#082410" opacity="0.34"/>
+
+    <!-- Two horizontal wooden rails -->
+    <rect x="-10" y="746" width="1044" height="42" rx="10" fill="url(#wood-rail)"/>
+    <rect x="-10" y="852" width="1044" height="42" rx="10" fill="url(#wood-rail)"/>
+    <!-- Subtle warm top rail highlights -->
+    <rect x="-10" y="746" width="1044" height="8" rx="4" fill="#F2CFA0" opacity="0.55"/>
+    <rect x="-10" y="852" width="1044" height="8" rx="4" fill="#F2CFA0" opacity="0.55"/>
+
+    <!-- Four evenly spaced rounded-top vertical fence posts -->
+    <g>
+      <!-- Post shadows onto rails -->
+      <rect x="130" y="698" width="60" height="374" rx="30" fill="#082410" opacity="0.28"/>
+      <rect x="370" y="698" width="60" height="374" rx="30" fill="#082410" opacity="0.28"/>
+      <rect x="610" y="698" width="60" height="374" rx="30" fill="#082410" opacity="0.28"/>
+      <rect x="850" y="698" width="60" height="374" rx="30" fill="#082410" opacity="0.28"/>
+
+      <!-- Vertical posts (extend well past y=1024 so bottom stays flush) -->
+      <rect x="122" y="692" width="60" height="380" rx="30" fill="url(#wood-post)"/>
+      <rect x="362" y="692" width="60" height="380" rx="30" fill="url(#wood-post)"/>
+      <rect x="602" y="692" width="60" height="380" rx="30" fill="url(#wood-post)"/>
+      <rect x="842" y="692" width="60" height="380" rx="30" fill="url(#wood-post)"/>
+
+      <!-- Subtle rounded cap sheen on each post -->
+      <path d="M138,720 A16,16 0 0,1 166,708" fill="none" stroke="#F6DFC0" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+      <path d="M378,720 A16,16 0 0,1 406,708" fill="none" stroke="#F6DFC0" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+      <path d="M618,720 A16,16 0 0,1 646,708" fill="none" stroke="#F6DFC0" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+      <path d="M858,720 A16,16 0 0,1 886,708" fill="none" stroke="#F6DFC0" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- Crisp small nail dots where posts meet rails -->
+      <g fill="#5E3512" opacity="0.7">
+        <circle cx="152" cy="767" r="6"/>
+        <circle cx="152" cy="873" r="6"/>
+        <circle cx="392" cy="767" r="6"/>
+        <circle cx="392" cy="873" r="6"/>
+        <circle cx="632" cy="767" r="6"/>
+        <circle cx="632" cy="873" r="6"/>
+        <circle cx="872" cy="767" r="6"/>
+        <circle cx="872" cy="873" r="6"/>
+      </g>
+    </g>
+  </g>
+</svg>

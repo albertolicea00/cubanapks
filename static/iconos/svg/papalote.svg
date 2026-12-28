@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1CA3EC"/>
+      <stop offset="55%" stop-color="#1278C8"/>
+      <stop offset="100%" stop-color="#0A4D9C"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="22%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#8CE2FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#1CA3EC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cool vibrant sky background -->
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <rect width="1024" height="1024" fill="url(#sunGlow)"/>
+
+  <!-- Subtle gentle breeze arcs -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.24">
+    <path d="M96,356 Q178,312 276,334" stroke-width="20"/>
+    <path d="M126,422 Q196,386 258,402" stroke-width="14"/>
+    <path d="M748,214 Q824,180 908,196" stroke-width="18"/>
+  </g>
+
+  <!-- Soft stylized clouds -->
+  <g fill="#FFFFFF" opacity="0.22">
+    <rect x="64" y="760" width="276" height="84" rx="42"/>
+    <circle cx="152" cy="754" r="56"/>
+    <circle cx="238" cy="762" r="46"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.18">
+    <rect x="688" y="646" width="264" height="78" rx="39"/>
+    <circle cx="776" cy="642" r="52"/>
+    <circle cx="860" cy="648" r="42"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.12">
+    <rect x="652" y="846" width="220" height="62" rx="31"/>
+    <circle cx="732" cy="842" r="40"/>
+  </g>
+
+  <!-- Minimal flowing kite tail -->
+  <path d="M461,618 C374,712 562,726 516,806 C488,854 416,858 344,826"
+        fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="round"/>
+
+  <!-- Simple iconic diamond Cuban kite (papalote) -->
+  <g transform="translate(534 396) rotate(18)">
+    <!-- Soft subtle drop shadow -->
+    <polygon points="10,-212 204,10 10,238 -184,10" fill="#063166" opacity="0.22"/>
+    <!-- Four crisp flat panels -->
+    <polygon points="0,-220 194,0 0,0" fill="#FFD166"/>
+    <polygon points="0,-220 -194,0 0,0" fill="#FFFFFF"/>
+    <polygon points="-194,0 0,0 0,230" fill="#EF5340"/>
+    <polygon points="194,0 0,0 0,230" fill="#FFFFFF"/>
+
+    <!-- Cross spars -->
+    <line x1="0" y1="-220" x2="0" y2="230" stroke="#0C4F99" stroke-width="22" stroke-linecap="round"/>
+    <line x1="-194" y1="0" x2="194" y2="0" stroke="#0C4F99" stroke-width="22" stroke-linecap="round"/>
+
+    <!-- Center knot -->
+    <circle cx="0" cy="0" r="24" fill="#FFD166"/>
+  </g>
+</svg>

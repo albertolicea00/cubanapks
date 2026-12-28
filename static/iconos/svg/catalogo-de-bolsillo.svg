@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="480" cy="460" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CC4938"/>
+      <stop offset="58%" stop-color="#B23A2B"/>
+      <stop offset="100%" stop-color="#7E2318"/>
+    </radialGradient>
+    <pattern id="catalog-dots" width="96" height="96" patternUnits="userSpaceOnUse">
+      <rect x="34" y="34" width="28" height="28" rx="8" fill="#FFB4A6" opacity="0.08"/>
+    </pattern>
+  </defs>
+  <!-- Terracotta/crimson gradient background + subtle catalog tile grid -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#catalog-dots)"/>
+
+  <!-- Subtle inset frame -->
+  <rect x="64" y="64" width="896" height="896" rx="48" fill="none" stroke="#FFB4A6" stroke-width="8" opacity="0.14"/>
+
+  <!-- Subtle corner tag sparkles & mini catalog squares -->
+  <g fill="#FFB4A6" opacity="0.22">
+    <!-- Top-left mini 2x2 swatch -->
+    <rect x="108" y="108" width="22" height="22" rx="6"/>
+    <rect x="138" y="108" width="22" height="22" rx="6" opacity="0.6"/>
+    <rect x="108" y="138" width="22" height="22" rx="6" opacity="0.6"/>
+    <rect x="138" y="138" width="22" height="22" rx="6"/>
+    <!-- Top-right sparkle -->
+    <path d="M884,108 L893,131 L916,140 L893,149 L884,172 L875,149 L852,140 L875,131 Z"/>
+    <!-- Bottom-left diamond -->
+    <polygon points="136,862 160,886 136,910 112,886"/>
+    <!-- Bottom-right mini swatch -->
+    <rect x="866" y="864" width="22" height="22" rx="6"/>
+    <rect x="896" y="864" width="22" height="22" rx="6" opacity="0.6"/>
+    <rect x="866" y="894" width="22" height="22" rx="6" opacity="0.6"/>
+    <rect x="896" y="894" width="22" height="22" rx="6"/>
+  </g>
+
+  <!-- Bold diagonal catalog price tag -->
+  <g transform="translate(512 512) rotate(-45)">
+    <!-- Tag silhouette -->
+    <path d="M-212,-332 L212,-332 Q256,-332 256,-288 L256,146 L26,348 Q0,372 -26,348 L-256,146 L-256,-288 Q-256,-332 -212,-332 Z" fill="#FFFFFF"/>
+    <!-- Tag punch hole near pointed end -->
+    <circle cx="0" cy="218" r="46" fill="#B23A2B"/>
+
+    <!-- 2x2 catalog product tiles inside tag -->
+    <rect x="-178" y="-250" width="156" height="156" rx="28" fill="#B23A2B"/>
+    <rect x="22" y="-250" width="156" height="156" rx="28" fill="#FFB4A6"/>
+    <rect x="-178" y="-50" width="156" height="156" rx="28" fill="#FFB4A6"/>
+    <rect x="22" y="-50" width="156" height="156" rx="28" fill="#B23A2B"/>
+  </g>
+</svg>

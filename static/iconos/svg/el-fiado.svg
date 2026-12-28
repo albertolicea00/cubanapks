@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="emerald" cx="48%" cy="44%" r="72%">
+      <stop offset="0%" stop-color="#22855B"/>
+      <stop offset="56%" stop-color="#145A3C"/>
+      <stop offset="100%" stop-color="#0A3321"/>
+    </radialGradient>
+    <pattern id="ledgerBg" width="1024" height="72" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="70" x2="1024" y2="70" stroke="#8CE8BE" stroke-width="2.5" opacity="0.1"/>
+    </pattern>
+    <linearGradient id="pageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F5EEDB"/>
+    </linearGradient>
+    <linearGradient id="coinGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF099"/>
+      <stop offset="55%" stop-color="#F4B824"/>
+      <stop offset="100%" stop-color="#C47E06"/>
+    </linearGradient>
+    <linearGradient id="pencilBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="55%" stop-color="#F5A623"/>
+      <stop offset="100%" stop-color="#C9770A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich forest-emerald radial gradient + faint ledger lines -->
+  <rect width="1024" height="1024" fill="url(#emerald)"/>
+  <rect width="1024" height="1024" fill="url(#ledgerBg)"/>
+  <!-- Faint red margin rule in background -->
+  <line x1="164" y1="0" x2="164" y2="1024" stroke="#F87171" stroke-width="4" opacity="0.12"/>
+
+  <!-- Soft center glow halo -->
+  <circle cx="512" cy="512" r="330" fill="#52D69A" opacity="0.09"/>
+
+  <!-- Notebook shadow -->
+  <rect x="220" y="196" width="548" height="656" rx="48" fill="#041F13" opacity="0.48" transform="translate(8 22)"/>
+
+  <!-- Hardcover backing peeking out right & bottom -->
+  <rect x="234" y="198" width="548" height="648" rx="46" fill="#0E3D28"/>
+
+  <!-- Cream ledger notebook page -->
+  <rect x="218" y="182" width="540" height="640" rx="44" fill="url(#pageGrad)"/>
+
+  <!-- Left red vertical margin stripe inside notebook -->
+  <line x1="330" y1="224" x2="330" y2="780" stroke="#EF6461" stroke-width="8" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Crisp horizontal ledger lines -->
+  <g stroke="#BBD6C9" stroke-width="10" stroke-linecap="round">
+    <line x1="364" y1="316" x2="674" y2="316"/>
+    <line x1="364" y1="412" x2="652" y2="412"/>
+    <line x1="364" y1="508" x2="612" y2="508"/>
+    <line x1="364" y1="604" x2="564" y2="604"/>
+    <line x1="364" y1="700" x2="516" y2="700"/>
+  </g>
+
+  <!-- Subtle check / dot indicators in margin column (abonos vs fiado) -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M268,314 L282,328 L306,298" stroke="#1E9E68" stroke-width="12"/>
+    <path d="M268,410 L282,424 L306,394" stroke="#1E9E68" stroke-width="12"/>
+    <circle cx="286" cy="508" r="14" fill="#EF6461"/>
+    <circle cx="286" cy="604" r="14" fill="#F5A623"/>
+  </g>
+
+  <!-- Spiral binder rings along left spine -->
+  <g>
+    <rect x="172" y="256" width="84" height="32" rx="16" fill="#0B3321"/>
+    <rect x="172" y="368" width="84" height="32" rx="16" fill="#0B3321"/>
+    <rect x="172" y="480" width="84" height="32" rx="16" fill="#0B3321"/>
+    <rect x="172" y="592" width="84" height="32" rx="16" fill="#0B3321"/>
+    <rect x="172" y="704" width="84" height="32" rx="16" fill="#0B3321"/>
+    <!-- Highlight tips on spiral rings -->
+    <g fill="#5EDBA3" opacity="0.65">
+      <rect x="182" y="262" width="44" height="10" rx="5"/>
+      <rect x="182" y="374" width="44" height="10" rx="5"/>
+      <rect x="182" y="486" width="44" height="10" rx="5"/>
+      <rect x="182" y="598" width="44" height="10" rx="5"/>
+      <rect x="182" y="710" width="44" height="10" rx="5"/>
+    </g>
+  </g>
+
+  <!-- GOLDEN COIN BADGE (upper-right corner) -->
+  <g transform="translate(756 266)">
+    <circle cx="0" cy="14" r="112" fill="#072618" opacity="0.42"/>
+    <circle cx="0" cy="8" r="108" fill="#A66A04"/>
+    <circle cx="0" cy="0" r="108" fill="url(#coinGold)"/>
+    <circle cx="0" cy="0" r="78" fill="none" stroke="#FFF4B8" stroke-width="10"/>
+    <!-- Crisp minimalist 4-point coin star mark (no currency text) -->
+    <polygon points="0,-48 13,-13 48,0 13,13 0,48 -13,13 -48,0 -13,-13" fill="#FFF9DB"/>
+  </g>
+
+  <!-- TILTED WOODEN PENCIL across lower-right -->
+  <g transform="translate(658 648) rotate(-42)">
+    <!-- Soft shadow -->
+    <rect x="-210" y="-24" width="420" height="72" rx="22" fill="#072618" opacity="0.34" transform="translate(0 18)"/>
+    <!-- Pink eraser -->
+    <rect x="148" y="-36" width="70" height="72" rx="24" fill="#F47288"/>
+    <!-- Brass ferrule -->
+    <rect x="114" y="-36" width="44" height="72" fill="#CBD5E1"/>
+    <line x1="128" y1="-36" x2="128" y2="36" stroke="#94A3B8" stroke-width="6"/>
+    <line x1="142" y1="-36" x2="142" y2="36" stroke="#94A3B8" stroke-width="6"/>
+    <!-- Golden pencil shaft -->
+    <rect x="-140" y="-36" width="256" height="72" fill="url(#pencilBody)"/>
+    <rect x="-140" y="-12" width="256" height="24" fill="#FFF2A6" opacity="0.5"/>
+    <!-- Sharpened wood cone -->
+    <polygon points="-140,-36 -140,36 -228,0" fill="#F6DFB8"/>
+    <!-- Dark graphite tip -->
+    <polygon points="-196,-13 -196,13 -228,0" fill="#1F2937"/>
+  </g>
+</svg>

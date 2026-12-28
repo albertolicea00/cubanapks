@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="crimsonBg" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#DE2F3D"/>
+      <stop offset="56%" stop-color="#AE1B26"/>
+      <stop offset="100%" stop-color="#751019"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rich crimson-red radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#crimsonBg)"/>
+
+  <!-- Warm dance-floor spotlight ellipse under dancers -->
+  <ellipse cx="512" cy="792" rx="340" ry="54" fill="#FF8C8C" opacity="0.16"/>
+
+  <!-- Sweeping golden dance-turn circular arcs framing the couple -->
+  <g fill="none" stroke="#FFC845" stroke-linecap="round">
+    <path d="M214,680 A348,348 0 0 1 326,220" stroke-width="26" opacity="0.48"/>
+    <path d="M812,690 A348,348 0 0 0 718,224" stroke-width="22" opacity="0.34"/>
+    <path d="M312,846 A356,356 0 0 0 718,842" stroke-width="18" opacity="0.28"/>
+  </g>
+
+  <!-- Tiny musical / joyful sparkles -->
+  <g fill="#FFC845">
+    <path d="M514,196 L526,228 L558,240 L526,252 L514,284 L502,252 L470,240 L502,228 Z"/>
+    <path d="M188,430 L196,452 L218,460 L196,468 L188,490 L180,468 L158,460 L180,452 Z" opacity="0.7"/>
+    <path d="M838,376 L846,396 L866,404 L846,412 L838,432 L830,412 L810,404 L830,396 Z" opacity="0.75"/>
+  </g>
+
+  <!-- LEFT DANCER (Leader, cream-white #FFF5EC) -->
+  <g stroke="#FFF5EC" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Head -->
+    <circle cx="352" cy="316" r="56" fill="#FFF5EC" stroke="none"/>
+    <!-- Tilted lively torso -->
+    <path d="M364,388 L398,576" stroke-width="48"/>
+    <!-- Free outer arm sweeping up/back -->
+    <path d="M368,426 L278,392 L224,332" stroke-width="38"/>
+    <!-- Leading arm reaching forward to join hands -->
+    <path d="M376,436 L448,478 L516,456" stroke-width="38"/>
+    <!-- Stepping dynamic legs -->
+    <path d="M398,576 L318,668 L286,772" stroke-width="42"/>
+    <path d="M398,576 L458,676 L444,782" stroke-width="42"/>
+  </g>
+
+  <!-- RIGHT DANCER (Follower, warm gold #FFC845) -->
+  <g stroke="#FFC845" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Head -->
+    <circle cx="668" cy="330" r="56" fill="#FFC845" stroke="none"/>
+    <!-- Lively angled torso -->
+    <path d="M648,402 L614,578" stroke-width="48"/>
+    <!-- Leading arm clasped with partner -->
+    <path d="M636,442 L572,478 L516,456" stroke-width="38"/>
+    <!-- Free arm raised high joyfully mid-turn -->
+    <path d="M648,434 L738,378 L786,278" stroke-width="38"/>
+    <!-- Dynamic kicking / spinning salsa legs -->
+    <path d="M614,578 L572,684 L588,782" stroke-width="42"/>
+    <path d="M614,578 L704,656 L752,756" stroke-width="42"/>
+  </g>
+
+  <!-- Subtle crisp hand-clasp highlight dot where the couple connects -->
+  <circle cx="516" cy="456" r="24" fill="#FFF5EC"/>
+</svg>

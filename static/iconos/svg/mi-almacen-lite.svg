@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E6CFF"/>
+      <stop offset="55%" stop-color="#0B57F0"/>
+      <stop offset="100%" stop-color="#063CB0"/>
+    </linearGradient>
+    <!-- Subtle isometric cube/chevron warehouse grid -->
+    <pattern id="box-grid" width="128" height="112" patternUnits="userSpaceOnUse">
+      <path d="M64,0 L128,32 L128,80 L64,112 L0,80 L0,32 Z" fill="none" stroke="#DCE7FF" stroke-width="5" opacity="0.09"/>
+      <path d="M0,32 L64,64 L128,32 M64,64 L64,112" fill="none" stroke="#DCE7FF" stroke-width="5" opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#box-grid)"/>
+
+  <!-- Subtle corner warehouse bracket accents -->
+  <g fill="none" stroke="#DCE7FF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.22">
+    <path d="M84,156 L84,96 Q84,84 96,84 L156,84"/>
+    <path d="M868,84 L928,84 Q940,84 940,96 L940,156"/>
+    <path d="M940,868 L940,928 Q940,940 928,940 L868,940"/>
+    <path d="M156,940 L96,940 Q84,940 84,928 L84,868"/>
+  </g>
+
+  <!-- Subtle shelf/pallet accent bar beneath boxes -->
+  <rect x="164" y="824" width="696" height="24" rx="12" fill="#DCE7FF" opacity="0.20"/>
+  <rect x="212" y="858" width="96" height="18" rx="9" fill="#DCE7FF" opacity="0.14"/>
+  <rect x="464" y="858" width="96" height="18" rx="9" fill="#DCE7FF" opacity="0.14"/>
+  <rect x="716" y="858" width="96" height="18" rx="9" fill="#DCE7FF" opacity="0.14"/>
+
+  <!-- Top box -->
+  <rect x="364" y="218" width="296" height="262" rx="36" fill="#FFFFFF"/>
+  <!-- Top box tape strip -->
+  <rect x="470" y="218" width="84" height="84" rx="14" fill="#0B57F0"/>
+  <rect x="470" y="218" width="84" height="24" fill="#0B57F0"/>
+
+  <!-- Bottom-left box -->
+  <rect x="192" y="524" width="298" height="268" rx="36" fill="#FFFFFF"/>
+  <!-- Bottom-left box tape strip -->
+  <rect x="299" y="524" width="84" height="84" rx="14" fill="#0B57F0"/>
+  <rect x="299" y="524" width="84" height="24" fill="#0B57F0"/>
+
+  <!-- Bottom-right box -->
+  <rect x="534" y="524" width="298" height="268" rx="36" fill="#DCE7FF"/>
+  <!-- Bottom-right box tape strip -->
+  <rect x="641" y="524" width="84" height="84" rx="14" fill="#0B57F0"/>
+  <rect x="641" y="524" width="84" height="24" fill="#0B57F0"/>
+</svg>

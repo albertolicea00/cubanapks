@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="430" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E02D82"/>
+      <stop offset="56%" stop-color="#8F186A"/>
+      <stop offset="100%" stop-color="#440A47"/>
+    </radialGradient>
+    <linearGradient id="bubble-back" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9A8D4"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="bubble-front" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </linearGradient>
+    <linearGradient id="quote-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C0267A"/>
+      <stop offset="100%" stop-color="#6B1056"/>
+    </linearGradient>
+    <linearGradient id="heart-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Vibrant magenta-to-plum radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle background pulse rings -->
+  <circle cx="512" cy="512" r="395" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.10"/>
+  <circle cx="512" cy="512" r="460" fill="none" stroke="#F9A8D4" stroke-width="4" opacity="0.08"/>
+  <circle cx="512" cy="492" r="300" fill="#F472B6" opacity="0.12"/>
+
+  <!-- Back tilted secondary bubble for playful depth -->
+  <g transform="translate(534 494) rotate(9) translate(-534 -494)">
+    <rect x="222" y="256" width="600" height="440" rx="108" fill="url(#bubble-back)" opacity="0.72"/>
+  </g>
+
+  <!-- Shadow under main front quote bubble -->
+  <path d="M292,250 L732,250 Q836,250 836,354 L836,574 Q836,678 732,678 L420,678 L270,806 Q244,828 242,792 L242,666 Q188,642 188,574 L188,354 Q188,250 292,250 Z"
+        fill="#2B052D" opacity="0.38" transform="translate(0 24)"/>
+
+  <!-- Crisp glossy front speech bubble -->
+  <path d="M292,250 L732,250 Q836,250 836,354 L836,574 Q836,678 732,678 L420,678 L270,806 Q244,828 242,792 L242,666 Q188,642 188,574 L188,354 Q188,250 292,250 Z"
+        fill="url(#bubble-front)"/>
+
+  <!-- Subtle glossy top sheen bar inside bubble -->
+  <rect x="274" y="276" width="440" height="24" rx="12" fill="#FFFFFF" opacity="0.85"/>
+
+  <!-- Bold crisp geometric double-quote marks centered inside bubble -->
+  <g fill="url(#quote-grad)">
+    <!-- Left quote glyph -->
+    <circle cx="404" cy="488" r="56"/>
+    <path d="M352,472 C346,406 376,360 442,338 L458,378 C416,396 402,424 406,456 Z"/>
+    <!-- Right quote glyph -->
+    <circle cx="574" cy="488" r="56"/>
+    <path d="M522,472 C516,406 546,360 612,338 L628,378 C586,396 572,424 576,456 Z"/>
+  </g>
+
+  <!-- Subtle short accent bar under quotes -->
+  <rect x="366" y="582" width="236" height="20" rx="10" fill="#EC4899" opacity="0.32"/>
+
+  <!-- Glossy golden heart badge perched at upper-right corner -->
+  <g transform="translate(778 268) rotate(12)">
+    <circle cx="0" cy="0" r="88" fill="#5A0D52"/>
+    <circle cx="0" cy="0" r="72" fill="#FFFFFF"/>
+    <path d="M0,38 C-42,6 -52,-22 -30,-38 C-14,-50 0,-36 0,-26 C0,-36 14,-50 30,-38 C52,-22 42,6 0,38 Z"
+          fill="url(#heart-grad)"/>
+  </g>
+
+  <!-- Small sparkle accent at lower-right -->
+  <path d="M812,732 L822,762 L852,772 L822,782 L812,812 L802,782 L772,772 L802,762 Z"
+        fill="#FFE082" opacity="0.9"/>
+</svg>

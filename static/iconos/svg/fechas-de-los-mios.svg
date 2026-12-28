@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="460" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D44D6B"/>
+      <stop offset="56%" stop-color="#B23A54"/>
+      <stop offset="100%" stop-color="#752034"/>
+    </radialGradient>
+    <radialGradient id="cake-halo" cx="512" cy="490" r="390" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD23F" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#F7A1B3" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#B23A54" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Warm rose/berry radial gradient + gentle halo behind cake -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <circle cx="512" cy="490" r="390" fill="url(#cake-halo)"/>
+
+  <!-- Soft floating confetti dots -->
+  <g opacity="0.45">
+    <circle cx="152" cy="212" r="14" fill="#FFD23F"/>
+    <circle cx="238" cy="148" r="10" fill="#FFF1DC"/>
+    <circle cx="876" cy="240" r="14" fill="#FFD23F"/>
+    <circle cx="792" cy="144" r="11" fill="#F7A1B3"/>
+    <circle cx="136" cy="472" r="12" fill="#F7A1B3"/>
+    <circle cx="888" cy="456" r="12" fill="#FFF1DC"/>
+    <circle cx="154" cy="656" r="10" fill="#FFD23F"/>
+    <circle cx="872" cy="642" r="10" fill="#F7A1B3"/>
+    <circle cx="290" cy="306" r="9" fill="#FFF1DC"/>
+    <circle cx="744" cy="322" r="9" fill="#FFD23F"/>
+  </g>
+
+  <!-- Tiny crisp 4-point sparkles -->
+  <g fill="#FFD23F" opacity="0.72">
+    <path d="M214,322 L222,348 L248,356 L222,364 L214,390 L206,364 L180,356 L206,348 Z"/>
+    <path d="M812,342 L818,362 L838,368 L818,374 L812,394 L806,374 L786,368 L806,362 Z"/>
+    <path d="M352,162 L357,178 L373,183 L357,188 L352,204 L347,188 L331,183 L347,178 Z"/>
+    <path d="M674,174 L679,190 L695,195 L679,200 L674,216 L669,200 L653,195 L669,190 Z"/>
+  </g>
+
+  <!-- Subtle bottom garland line -->
+  <line x1="180" y1="882" x2="844" y2="882" stroke="#FFF1DC" stroke-width="5" stroke-dasharray="14 22" stroke-linecap="round" opacity="0.18"/>
+
+  <!-- Candle flame -->
+  <path d="M512,188 C550,236 558,274 558,296 C558,324 538,342 512,342 C486,342 466,324 466,296 C466,274 474,236 512,188 Z" fill="#FFD23F"/>
+
+  <!-- Candle stick -->
+  <rect x="484" y="348" width="56" height="102" rx="18" fill="#FFF1DC"/>
+
+  <!-- Top cake tier -->
+  <rect x="304" y="438" width="416" height="164" rx="44" fill="#FFF1DC"/>
+  <!-- Top frosting cap -->
+  <path d="M304,482 Q304,438 348,438 L676,438 Q720,438 720,482 L720,510 Q668,546 616,510 Q564,546 512,510 Q460,546 408,510 Q356,546 304,510 Z" fill="#F7A1B3"/>
+
+  <!-- Bottom cake tier -->
+  <rect x="208" y="616" width="608" height="186" rx="48" fill="#FFF1DC"/>
+  <!-- Bottom frosting band -->
+  <path d="M208,664 Q208,616 256,616 L768,616 Q816,616 816,664 L816,688 Q748,728 680,688 Q612,728 544,688 Q476,728 408,688 Q340,728 272,688 Q232,708 208,688 Z" fill="#F7A1B3"/>
+
+  <!-- Cake plate base -->
+  <rect x="180" y="794" width="664" height="36" rx="18" fill="#FFF1DC"/>
+</svg>

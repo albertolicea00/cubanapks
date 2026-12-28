@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="night" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#2D2B78"/>
+      <stop offset="56%" stop-color="#19184B"/>
+      <stop offset="100%" stop-color="#0B0A26"/>
+    </radialGradient>
+    <linearGradient id="metalCap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="32%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="goldCap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE680"/>
+      <stop offset="35%" stop-color="#FFD166"/>
+      <stop offset="75%" stop-color="#E09F1F"/>
+      <stop offset="100%" stop-color="#A66A08"/>
+    </linearGradient>
+    <radialGradient id="glassGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#8EF6FF"/>
+      <stop offset="65%" stop-color="#22A8D6"/>
+      <stop offset="100%" stop-color="#10598A"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Deep midnight-indigo radial gradient -->
+  <rect width="1024" height="1024" fill="url(#night)"/>
+
+  <!-- Subtle orbit rings -->
+  <g fill="none" stroke="#9EA8FF" stroke-width="6" opacity="0.14">
+    <ellipse cx="512" cy="512" rx="390" ry="170" transform="rotate(-24 512 512)"/>
+    <circle cx="512" cy="512" r="356" stroke-dasharray="18 28"/>
+  </g>
+  <circle cx="512" cy="512" r="280" fill="#4FD8DE" opacity="0.09"/>
+
+  <!-- Scattered stars -->
+  <g fill="#FFE885">
+    <path d="M214,218 L226,252 L260,264 L226,276 L214,310 L202,276 L168,264 L202,252 Z"/>
+    <path d="M812,704 L822,732 L850,742 L822,752 L812,780 L802,752 L774,742 L802,732 Z"/>
+    <path d="M788,246 L796,268 L818,276 L796,284 L788,306 L780,284 L758,276 L780,268 Z" opacity="0.85"/>
+    <circle cx="242" cy="744" r="14" fill="#A5F3FC" opacity="0.8"/>
+    <circle cx="316" cy="186" r="10" fill="#FFFFFF" opacity="0.65"/>
+    <circle cx="714" cy="828" r="10" fill="#FFFFFF" opacity="0.6"/>
+  </g>
+
+  <!-- Sleek metallic & glass time capsule canister (tilted +16 deg) -->
+  <g transform="translate(512 512) rotate(16)">
+    <!-- Soft shadow -->
+    <rect x="-192" y="-338" width="384" height="696" rx="192" fill="#050417" opacity="0.52" transform="translate(-18 24)"/>
+
+    <!-- Glass core center cylinder -->
+    <rect x="-184" y="-176" width="368" height="352" fill="url(#glassGlow)"/>
+    <!-- Subtle inner glass reflection streak -->
+    <rect x="-126" y="-154" width="36" height="308" rx="18" fill="#FFFFFF" opacity="0.28"/>
+
+    <!-- Top brushed silver dome cap -->
+    <path d="M-184,-154 A184,184 0 0,1 184,-154 L184,-118 L-184,-118 Z" fill="url(#metalCap)"/>
+
+    <!-- Bottom brushed gold dome cap -->
+    <path d="M-184,118 L184,118 L184,154 A184,184 0 0,1 -184,154 Z" fill="url(#goldCap)"/>
+
+    <!-- Upper metallic collar flange -->
+    <rect x="-206" y="-138" width="412" height="44" rx="22" fill="#334155"/>
+    <rect x="-206" y="-146" width="412" height="40" rx="20" fill="url(#metalCap)"/>
+    <!-- Flange rivets -->
+    <circle cx="-152" cy="-126" r="9" fill="#475569"/>
+    <circle cx="152" cy="-126" r="9" fill="#475569"/>
+
+    <!-- Lower metallic collar flange -->
+    <rect x="-206" y="106" width="412" height="44" rx="22" fill="#7C4D06"/>
+    <rect x="-206" y="98" width="412" height="40" rx="20" fill="url(#goldCap)"/>
+    <circle cx="-152" cy="118" r="9" fill="#7C4D06"/>
+    <circle cx="152" cy="118" r="9" fill="#7C4D06"/>
+
+    <!-- Crisp clock seal dial centered inside the glass chamber -->
+    <circle cx="0" cy="0" r="106" fill="#0B1936"/>
+    <circle cx="0" cy="0" r="88" fill="#FFFFFF"/>
+    <!-- 4 cardinal ticks -->
+    <rect x="-7" y="-76" width="14" height="22" rx="7" fill="#19184B"/>
+    <rect x="-7" y="54" width="14" height="22" rx="7" fill="#19184B"/>
+    <rect x="-76" y="-7" width="22" height="14" rx="7" fill="#19184B"/>
+    <rect x="54" y="-7" width="22" height="14" rx="7" fill="#19184B"/>
+    <!-- Clock hands (10:10) -->
+    <line x1="0" y1="0" x2="-36" y2="-32" stroke="#19184B" stroke-width="18" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="44" y2="-36" stroke="#E09F1F" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="14" fill="#E09F1F"/>
+
+    <!-- Top capsule metallic grip ring -->
+    <path d="M-54,-336 A54,54 0 0,1 54,-336" fill="none" stroke="url(#goldCap)" stroke-width="26" stroke-linecap="round"/>
+  </g>
+</svg>

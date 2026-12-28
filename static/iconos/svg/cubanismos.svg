@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#006D70"/>
+
+  <!-- Back accent speech bubble (top-right) -->
+  <rect x="444" y="216" width="386" height="270" rx="126" fill="#F4B942"/>
+  <path d="M716,448 L792,526 Q798,532 790,536 L770,540 Q742,542 696,492 Z" fill="#F4B942"/>
+
+  <!-- Front cream speech bubble (main) -->
+  <rect x="194" y="346" width="516" height="356" rx="156" fill="#FFF3DC"/>
+  <path d="M324,668 L224,798 Q210,814 232,808 L398,700 Z" fill="#FFF3DC"/>
+
+  <!-- Expressive quote/speech bars inside main bubble -->
+  <circle cx="348" cy="524" r="34" fill="#006D70"/>
+  <circle cx="452" cy="524" r="34" fill="#006D70"/>
+  <circle cx="556" cy="524" r="34" fill="#006D70"/>
+</svg>

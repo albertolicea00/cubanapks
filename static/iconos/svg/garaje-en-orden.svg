@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BE5437"/>
+      <stop offset="56%" stop-color="#A4452C"/>
+      <stop offset="100%" stop-color="#702B1A"/>
+    </linearGradient>
+    <pattern id="shelf-lines" width="128" height="96" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="48" x2="128" y2="48" stroke="#FFF8EE" stroke-width="5" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <!-- Warm rust-terracotta gradient + subtle wardrobe/shelf ruled lines -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#shelf-lines)"/>
+
+  <!-- Subtle wardrobe closet rail accent across top -->
+  <line x1="88" y1="144" x2="936" y2="144" stroke="#FFF8EE" stroke-width="10" stroke-linecap="round" opacity="0.14"/>
+  <!-- Tiny hanging dots along rail -->
+  <g fill="#9ED8EE" opacity="0.24">
+    <circle cx="144" cy="144" r="14"/>
+    <circle cx="240" cy="144" r="9"/>
+    <circle cx="784" cy="144" r="9"/>
+    <circle cx="880" cy="144" r="14"/>
+    <!-- Bottom corner diamond accents -->
+    <polygon points="124,864 148,888 124,912 100,888"/>
+    <polygon points="900,864 924,888 900,912 876,888"/>
+  </g>
+  <!-- Subtle inset bottom shelf bar -->
+  <line x1="176" y1="888" x2="848" y2="888" stroke="#FFF8EE" stroke-width="8" stroke-linecap="round" opacity="0.12"/>
+
+  <!-- Hanger hook -->
+  <path d="M446,294 C446,228 476,188 514,188 C558,188 590,220 590,264 C590,310 552,332 512,358 L512,394" fill="none" stroke="#FFF8EE" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Hanger shoulders and bottom bar -->
+  <path d="M512,394 L808,568 Q824,578 818,596 Q812,612 792,612 L232,612 Q212,612 206,596 Q200,578 216,568 Z" fill="none" stroke="#FFF8EE" stroke-width="52" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Hanging tag string -->
+  <line x1="512" y1="612" x2="512" y2="674" stroke="#FFF8EE" stroke-width="28" stroke-linecap="round"/>
+
+  <!-- Chunky sky-blue price tag -->
+  <path d="M454,660 L570,660 L640,724 L640,822 Q640,842 620,842 L404,842 Q384,842 384,822 L384,724 Z" fill="#9ED8EE"/>
+
+  <!-- Punched hole in tag -->
+  <circle cx="512" cy="714" r="26" fill="#A4452C"/>
+  <!-- Tag price lines -->
+  <rect x="442" y="768" width="140" height="32" rx="16" fill="#A4452C"/>
+</svg>

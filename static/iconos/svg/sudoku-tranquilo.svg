@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Full-bleed calm Sudoku quadrant (3x3 edge-to-edge) -->
+  <rect width="1024" height="1024" fill="#F6F9FC"/>
+
+  <!-- Soft calm row & column highlight intersecting at center cell -->
+  <rect x="0" y="341" width="1024" height="342" fill="#E1EDF7"/>
+  <rect x="341" y="0" width="342" height="1024" fill="#E1EDF7"/>
+
+  <!-- Corner calm accent cells -->
+  <rect x="0" y="0" width="341" height="341" fill="#F6F9FC"/>
+  <rect x="683" y="0" width="341" height="341" fill="#F6F9FC"/>
+  <rect x="0" y="683" width="341" height="341" fill="#F6F9FC"/>
+  <rect x="683" y="683" width="341" height="341" fill="#F6F9FC"/>
+
+  <!-- Focal active center cell -->
+  <rect x="341" y="341" width="342" height="342" fill="#34526E"/>
+
+  <!-- Crisp full-bleed 3x3 Sudoku grid lines -->
+  <line x1="341" y1="0" x2="341" y2="1024" stroke="#34526E" stroke-width="26"/>
+  <line x1="683" y1="0" x2="683" y2="1024" stroke="#34526E" stroke-width="26"/>
+  <line x1="0" y1="341" x2="1024" y2="341" stroke="#34526E" stroke-width="26"/>
+  <line x1="0" y1="683" x2="1024" y2="683" stroke="#34526E" stroke-width="26"/>
+
+  <!-- Outer subtle crisp border frame -->
+  <rect x="13" y="13" width="998" height="998" fill="none" stroke="#34526E" stroke-width="26"/>
+
+  <!-- Numbers 1-9 drawn as pure SVG vector stroke paths (no <text> or fonts) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="28">
+    <!-- Row 1, Col 1 (174, 174): 5 -->
+    <g transform="translate(174 174)" stroke="#2A4661">
+      <path d="M40,-70 L-34,-70 L-42,-8 C-16,-24 46,-20 46,28 C46,74 -18,80 -46,56"/>
+    </g>
+
+    <!-- Row 1, Col 2 (512, 174): 3 -->
+    <g transform="translate(512 174)" stroke="#4C7CA6">
+      <path d="M-40,-56 C-18,-76 42,-76 42,-36 C42,-12 18,-2 -6,-2 C22,-2 46,12 46,40 C46,78 -18,80 -44,56"/>
+    </g>
+
+    <!-- Row 1, Col 3 (850, 174): 7 -->
+    <g transform="translate(850 174)" stroke="#2A4661">
+      <path d="M-44,-70 L46,-70 L-12,72"/>
+    </g>
+
+    <!-- Row 2, Col 1 (174, 512): 1 -->
+    <g transform="translate(174 512)" stroke="#4C7CA6">
+      <path d="M-24,-48 L10,-72 L10,72 M-32,72 L44,72"/>
+    </g>
+
+    <!-- Row 2, Col 2 (512, 512): 9 (FOCAL WHITE) -->
+    <g transform="translate(512 512)" stroke="#FFFFFF">
+      <path d="M-32,66 C14,76 46,38 46,-14 C46,-58 20,-74 -4,-74 C-32,-74 -46,-54 -46,-26 C-46,2 -26,18 -2,18 C22,18 38,6 44,-12"/>
+    </g>
+
+    <!-- Row 2, Col 3 (850, 512): 6 -->
+    <g transform="translate(850 512)" stroke="#4C7CA6">
+      <path d="M32,-66 C-14,-76 -46,-38 -46,14 C-46,58 -20,74 4,74 C32,74 46,54 46,26 C46,-2 26,-18 2,-18 C-22,-18 -38,-6 -44,12"/>
+    </g>
+
+    <!-- Row 3, Col 1 (174, 850): 4 -->
+    <g transform="translate(174 850)" stroke="#2A4661">
+      <path d="M24,72 L24,-72 L-48,26 L50,26"/>
+    </g>
+
+    <!-- Row 3, Col 2 (512, 850): 2 -->
+    <g transform="translate(512 850)" stroke="#4C7CA6">
+      <path d="M-44,-40 C-44,-76 46,-76 46,-34 C46,2 -42,24 -46,72 L48,72"/>
+    </g>
+
+    <!-- Row 3, Col 3 (850, 850): 8 -->
+    <g transform="translate(850 850)" stroke="#2A4661" stroke-width="26">
+      <ellipse cx="0" cy="-37" rx="34" ry="33"/>
+      <ellipse cx="0" cy="34" rx="42" ry="36"/>
+    </g>
+  </g>
+</svg>

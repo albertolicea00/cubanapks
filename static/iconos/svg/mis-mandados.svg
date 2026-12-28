@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#22A055"/>
+      <stop offset="60%" stop-color="#167940"/>
+      <stop offset="100%" stop-color="#0B4724"/>
+    </radialGradient>
+    <pattern id="dots" width="76" height="76" patternUnits="userSpaceOnUse">
+      <circle cx="19" cy="19" r="5.5" fill="#86EFAC" opacity="0.14"/>
+      <circle cx="57" cy="57" r="5.5" fill="#86EFAC" opacity="0.14"/>
+    </pattern>
+    <linearGradient id="baguette" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="tomato" x1="25%" y1="15%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="55%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+    <linearGradient id="basket" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#F5C76B"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <clipPath id="basketClip">
+      <path d="M214,478 L810,478 L754,748 Q744,798 692,798 L332,798 Q280,798 270,748 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Leafy-green radial gradient + subtle dot texture -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#dots)"/>
+  <circle cx="512" cy="512" r="350" fill="#4ADE80" opacity="0.09"/>
+
+  <!-- Basket handle arched overhead behind produce -->
+  <path d="M312,462 C312,210 712,210 712,462"
+        fill="none" stroke="#08331A" stroke-width="56" stroke-linecap="round" opacity="0.32" transform="translate(0 12)"/>
+  <path d="M312,462 C312,210 712,210 712,462"
+        fill="none" stroke="#FEF3C7" stroke-width="46" stroke-linecap="round"/>
+  <path d="M312,462 C312,210 712,210 712,462"
+        fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.6" transform="translate(0 -4)"/>
+
+  <!-- Leafy greens peeking left -->
+  <g transform="translate(340 434)">
+    <ellipse cx="-24" cy="-30" rx="54" ry="86" transform="rotate(-26 -24 -30)" fill="#4ADE80"/>
+    <ellipse cx="32" cy="-54" rx="48" ry="82" transform="rotate(8 32 -54)" fill="#86EFAC"/>
+    <ellipse cx="6" cy="-14" rx="60" ry="68" fill="#22C55E"/>
+    <path d="M-24,-10 L-44,-82 M32,-18 L34,-102" stroke="#14532D" stroke-width="10" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- Warm baguette poking out upper-right -->
+  <g transform="translate(646 378) rotate(28)">
+    <rect x="-56" y="-176" width="112" height="270" rx="56" fill="url(#baguette)"/>
+    <!-- Crisp diagonal crust scores -->
+    <g fill="none" stroke="#FFFBEB" stroke-width="14" stroke-linecap="round" opacity="0.82">
+      <line x1="-22" y1="-122" x2="22" y2="-92"/>
+      <line x1="-24" y1="-58" x2="24" y2="-26"/>
+      <line x1="-22" y1="8" x2="22" y2="38"/>
+    </g>
+  </g>
+
+  <!-- Bright orange citrus/pepper center-right -->
+  <circle cx="578" cy="436" r="78" fill="#F97316"/>
+  <circle cx="556" cy="410" r="24" fill="#FED7AA" opacity="0.5"/>
+
+  <!-- Glossy red tomato/apple center-left -->
+  <circle cx="436" cy="424" r="90" fill="url(#tomato)"/>
+  <ellipse cx="404" cy="388" rx="22" ry="14" transform="rotate(-32 404 388)" fill="#FFFFFF" opacity="0.62"/>
+  <path d="M436,344 C426,320 406,322 402,334 C422,340 434,352 436,364 C438,352 452,340 472,334 C466,322 446,320 436,344 Z" fill="#16A34A"/>
+
+  <!-- Ground shadow under basket -->
+  <ellipse cx="512" cy="804" rx="260" ry="34" fill="#062614" opacity="0.46"/>
+
+  <!-- Basket body shadow bevel -->
+  <path d="M214,492 L810,492 L754,758 Q744,808 692,808 L332,808 Q280,808 270,758 Z" fill="#072D17" opacity="0.32"/>
+
+  <!-- Woven shopping basket body -->
+  <path d="M214,478 L810,478 L754,748 Q744,798 692,798 L332,798 Q280,798 270,748 Z" fill="url(#basket)"/>
+
+  <!-- Clean bold woven wicker texture clipped inside basket -->
+  <g clip-path="url(#basketClip)">
+    <!-- Horizontal weave bands -->
+    <rect x="200" y="546" width="624" height="22" fill="#D97706" opacity="0.34"/>
+    <rect x="200" y="618" width="624" height="22" fill="#D97706" opacity="0.34"/>
+    <rect x="200" y="690" width="624" height="22" fill="#D97706" opacity="0.34"/>
+    <!-- Vertical weave ribs -->
+    <rect x="330" y="478" width="22" height="330" fill="#B45309" opacity="0.22"/>
+    <rect x="438" y="478" width="22" height="330" fill="#B45309" opacity="0.22"/>
+    <rect x="546" y="478" width="22" height="330" fill="#B45309" opacity="0.22"/>
+    <rect x="654" y="478" width="22" height="330" fill="#B45309" opacity="0.22"/>
+    <!-- Top rim shadow -->
+    <rect x="200" y="492" width="624" height="28" fill="#92400E" opacity="0.25"/>
+  </g>
+
+  <!-- Crisp thick rounded top rim -->
+  <rect x="176" y="438" width="672" height="68" rx="34" fill="#92400E" opacity="0.18" transform="translate(0 8)"/>
+  <rect x="176" y="434" width="672" height="68" rx="34" fill="url(#rim)"/>
+
+  <!-- Clean checklist checkmark badge anchored lower-right of basket -->
+  <g transform="translate(716 704)">
+    <circle cx="0" cy="8" r="102" fill="#072D17" opacity="0.34"/>
+    <circle cx="0" cy="0" r="102" fill="#FFFFFF"/>
+    <circle cx="0" cy="0" r="80" fill="#16A34A"/>
+    <path d="M-36,4 L-8,32 L40,-24" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

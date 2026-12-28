@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#2563A8"/>
+
+  <!-- Gently sagging clothesline -->
+  <path d="M188,266 Q512,344 836,266"
+        fill="none" stroke="#B7D4FF" stroke-width="28" stroke-linecap="round"/>
+
+  <!-- Crisp hanging white T-shirt -->
+  <path d="M376,304
+           L224,424
+           Q206,438 220,460
+           L282,542
+           Q296,560 318,546
+           L372,510
+           L372,764
+           Q372,800 408,800
+           L616,800
+           Q652,800 652,764
+           L652,510
+           L706,546
+           Q728,560 742,542
+           L804,460
+           Q818,438 800,424
+           L648,304
+           L584,304
+           Q556,374 512,374
+           Q468,374 440,304 Z"
+        fill="#FFFFFF"/>
+
+  <!-- Subtle shirt collar band -->
+  <path d="M440,304 Q468,374 512,374 Q556,374 584,304"
+        fill="none" stroke="#B7D4FF" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- Two warm golden clothespins -->
+  <rect x="386" y="230" width="46" height="122" rx="18" fill="#FFD166"/>
+  <rect x="592" y="230" width="46" height="122" rx="18" fill="#FFD166"/>
+
+  <!-- Crisp raindrops signaling the approaching shower -->
+  <path d="M770,582 C770,582 818,642 818,674 C818,702 796,722 770,722 C744,722 722,702 722,674 C722,642 770,582 770,582 Z"
+        fill="#B7D4FF"/>
+  <path d="M254,606 C254,606 294,656 294,682 C294,705 276,722 254,722 C232,722 214,705 214,682 C214,656 254,606 254,606 Z"
+        fill="#B7D4FF"/>
+</svg>

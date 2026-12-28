@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#FFC400"/>
+
+  <!-- Tires -->
+  <rect x="266" y="700" width="110" height="108" rx="36" fill="#1A1A1A"/>
+  <rect x="648" y="700" width="110" height="108" rx="36" fill="#1A1A1A"/>
+
+  <!-- Roof TAXI sign -->
+  <rect x="412" y="218" width="200" height="84" rx="28" fill="#1A1A1A"/>
+  <rect x="448" y="246" width="128" height="28" rx="14" fill="#FFFFFF"/>
+
+  <!-- Side mirrors -->
+  <rect x="190" y="468" width="84" height="44" rx="22" fill="#1A1A1A"/>
+  <rect x="750" y="468" width="84" height="44" rx="22" fill="#1A1A1A"/>
+
+  <!-- Upper cabin -->
+  <path d="M266,482 L322,324 Q338,284 380,284 L644,284 Q686,284 702,324 L758,482 Z" fill="#1A1A1A"/>
+  <!-- Windshield -->
+  <path d="M322,462 L364,344 Q374,322 398,322 L626,322 Q650,322 660,344 L702,462 Z" fill="#FFFFFF"/>
+
+  <!-- Lower body -->
+  <rect x="220" y="476" width="584" height="252" rx="58" fill="#1A1A1A"/>
+
+  <!-- Headlights -->
+  <circle cx="330" cy="596" r="46" fill="#FFFFFF"/>
+  <circle cx="694" cy="596" r="46" fill="#FFFFFF"/>
+
+  <!-- Front grille bars -->
+  <rect x="434" y="576" width="156" height="24" rx="12" fill="#FFC400"/>
+  <rect x="434" y="620" width="156" height="24" rx="12" fill="#FFC400"/>
+
+  <!-- Subtle bottom bumper line -->
+  <rect x="278" y="688" width="468" height="16" rx="8" fill="#3A3A3A"/>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="512" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#223D59"/>
+      <stop offset="100%" stop-color="#112030"/>
+    </radialGradient>
+
+    <!-- 3x3 rounded tile clipPaths (tile=316, gap=20, margin=18, rx=28) -->
+    <clipPath id="c-00"><rect x="18" y="18" width="316" height="316" rx="28"/></clipPath>
+    <clipPath id="c-01"><rect x="354" y="18" width="316" height="316" rx="28"/></clipPath>
+    <clipPath id="c-02"><rect x="690" y="18" width="316" height="316" rx="28"/></clipPath>
+    <clipPath id="c-10"><rect x="18" y="354" width="316" height="316" rx="28"/></clipPath>
+    <clipPath id="c-11"><rect x="354" y="354" width="316" height="316" rx="28"/></clipPath>
+    <clipPath id="c-12"><rect x="690" y="354" width="316" height="316" rx="28"/></clipPath>
+    <clipPath id="c-20"><rect x="18" y="690" width="316" height="316" rx="28"/></clipPath>
+    <clipPath id="c-21"><rect x="354" y="690" width="316" height="316" rx="28"/></clipPath>
+    <clipPath id="c-22"><rect x="690" y="690" width="316" height="316" rx="28"/></clipPath>
+  </defs>
+
+  <!-- Rich dark-navy gap backdrop -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- (0,0) Japan -->
+  <g clip-path="url(#c-00)">
+    <rect x="18" y="18" width="316" height="316" fill="#F8FAFC"/>
+    <circle cx="176" cy="176" r="94" fill="#BC002D"/>
+  </g>
+
+  <!-- (0,1) Brazil -->
+  <g clip-path="url(#c-01)">
+    <rect x="354" y="18" width="316" height="316" fill="#009C3B"/>
+    <polygon points="512,56 644,176 512,296 380,176" fill="#FFDF00"/>
+    <circle cx="512" cy="176" r="68" fill="#002776"/>
+    <path d="M440,162 Q512,134 584,186 L578,206 Q512,158 444,184 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- (0,2) Spain -->
+  <g clip-path="url(#c-02)">
+    <rect x="690" y="18" width="316" height="316" fill="#C60B1E"/>
+    <rect x="690" y="97" width="316" height="158" fill="#FFC400"/>
+    <rect x="752" y="138" width="54" height="68" rx="22" fill="#C60B1E"/>
+    <rect x="765" y="151" width="28" height="34" rx="10" fill="#FFC400"/>
+    <rect x="759" y="124" width="40" height="12" rx="6" fill="#C60B1E"/>
+  </g>
+
+  <!-- (1,0) Colombia -->
+  <g clip-path="url(#c-10)">
+    <rect x="18" y="354" width="316" height="158" fill="#FCD116"/>
+    <rect x="18" y="512" width="316" height="79" fill="#003893"/>
+    <rect x="18" y="591" width="316" height="79" fill="#CE1126"/>
+  </g>
+
+  <!-- (1,1) Cuba (CENTER HERO) -->
+  <g clip-path="url(#c-11)">
+    <rect x="354" y="354" width="316" height="316" fill="#002A8F"/>
+    <rect x="354" y="417.2" width="316" height="63.2" fill="#FFFFFF"/>
+    <rect x="354" y="543.6" width="316" height="63.2" fill="#FFFFFF"/>
+    <polygon points="354,354 538,512 354,670" fill="#CF142B"/>
+    <polygon points="424,462 436.3,499.9 476.2,499.9 443.9,523.3 456.2,561.2 424,537.8 391.8,561.2 404.1,523.3 371.8,499.9 411.7,499.9" fill="#FFFFFF"/>
+  </g>
+
+  <!-- (1,2) France -->
+  <g clip-path="url(#c-12)">
+    <rect x="690" y="354" width="106" height="316" fill="#0055A4"/>
+    <rect x="795" y="354" width="106" height="316" fill="#FFFFFF"/>
+    <rect x="900" y="354" width="106" height="316" fill="#EF4135"/>
+  </g>
+
+  <!-- (2,0) Italy -->
+  <g clip-path="url(#c-20)">
+    <rect x="18" y="690" width="106" height="316" fill="#009246"/>
+    <rect x="123" y="690" width="106" height="316" fill="#FFFFFF"/>
+    <rect x="228" y="690" width="106" height="316" fill="#CE2B37"/>
+  </g>
+
+  <!-- (2,1) Argentina -->
+  <g clip-path="url(#c-21)">
+    <rect x="354" y="690" width="316" height="316" fill="#74ACDF"/>
+    <rect x="354" y="795.3" width="316" height="105.4" fill="#FFFFFF"/>
+    <circle cx="512" cy="848" r="38" fill="#F6B40E"/>
+    <circle cx="512" cy="848" r="24" fill="#F9C74F"/>
+  </g>
+
+  <!-- (2,2) Mexico -->
+  <g clip-path="url(#c-22)">
+    <rect x="690" y="690" width="106" height="316" fill="#006847"/>
+    <rect x="795" y="690" width="106" height="316" fill="#FFFFFF"/>
+    <rect x="900" y="690" width="106" height="316" fill="#CE1126"/>
+    <circle cx="848" cy="848" r="30" fill="#8C5A2B"/>
+    <path d="M824,856 Q848,882 872,856" fill="none" stroke="#006847" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>

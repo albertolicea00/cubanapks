@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="430" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E6B47"/>
+      <stop offset="58%" stop-color="#0F442C"/>
+      <stop offset="100%" stop-color="#072216"/>
+    </radialGradient>
+    <linearGradient id="gold-stem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D99B26"/>
+    </linearGradient>
+    <linearGradient id="leaf-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EE59A"/>
+      <stop offset="100%" stop-color="#1A8A4E"/>
+    </linearGradient>
+    <linearGradient id="leaf-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+    <linearGradient id="petal-out" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCE7E3"/>
+    </linearGradient>
+    <linearGradient id="petal-mid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EEF2EE"/>
+    </linearGradient>
+    <linearGradient id="petal-center" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="quill-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#D4A44C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich Cuban forest-green radial background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle botanical background arcs & golden halo -->
+  <circle cx="512" cy="430" r="310" fill="#FDE68A" opacity="0.07"/>
+  <circle cx="512" cy="430" r="365" fill="none" stroke="#FDE68A" stroke-width="4" opacity="0.14"/>
+  <path d="M120,820 C240,620 784,620 904,820" fill="none" stroke="#5EE59A" stroke-width="6" opacity="0.10"/>
+  <path d="M90,260 C260,120 764,120 934,260" fill="none" stroke="#FDE68A" stroke-width="4" opacity="0.10"/>
+
+  <!-- Delicate golden stem curving gracefully down -->
+  <path d="M512,568 C512,670 492,768 468,856"
+        fill="none" stroke="url(#gold-stem)" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Delicate quill feather crossing softly at lower right -->
+  <g transform="translate(620 704) rotate(32)">
+    <path d="M0,-125 C46,-80 56,-12 36,68 C22,122 0,148 0,148 C0,148 -24,116 -36,64 C-52,-14 -38,-80 0,-125 Z"
+          fill="url(#quill-grad)" opacity="0.92"/>
+    <line x1="0" y1="-112" x2="0" y2="178" stroke="#92600E" stroke-width="8" stroke-linecap="round"/>
+    <path d="M0,-40 L26,-62 M0,10 L28,-10 M0,54 L22,38 M0,-24 L-24,-48 M0,26 L-26,6"
+          stroke="#0F442C" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- Crisp emerald rose leaves flanking the stem -->
+  <path d="M500,668 C428,618 332,626 276,684 C346,742 436,734 500,668 Z" fill="url(#leaf-l)"/>
+  <path d="M490,668 C416,672 348,680 294,684" fill="none" stroke="#0F442C" stroke-width="7" stroke-linecap="round" opacity="0.35"/>
+
+  <path d="M514,622 C586,574 684,580 738,634 C668,690 580,686 514,622 Z" fill="url(#leaf-r)"/>
+  <path d="M524,622 C598,626 664,632 718,634" fill="none" stroke="#072216" stroke-width="7" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Ground shadow behind the white rose blossom -->
+  <circle cx="512" cy="428" r="224" fill="#04160E" opacity="0.36"/>
+
+  <!-- Lush curved white rose blossom -->
+  <g transform="translate(512 414)">
+    <!-- LAYER 1: 5 lush broad cupped outer petals -->
+    <path d="M0,-22 C-86,-30 -144,-92 -128,-160 C-112,-216 -46,-230 0,-212 C46,-230 112,-216 128,-160 C144,-92 86,-30 0,-22 Z"
+          fill="url(#petal-out)" transform="rotate(0)"/>
+    <path d="M0,-22 C-86,-30 -144,-92 -128,-160 C-112,-216 -46,-230 0,-212 C46,-230 112,-216 128,-160 C144,-92 86,-30 0,-22 Z"
+          fill="#EBF2EF" transform="rotate(72)"/>
+    <path d="M0,-22 C-86,-30 -144,-92 -128,-160 C-112,-216 -46,-230 0,-212 C46,-230 112,-216 128,-160 C144,-92 86,-30 0,-22 Z"
+          fill="#DCE7E3" transform="rotate(144)"/>
+    <path d="M0,-22 C-86,-30 -144,-92 -128,-160 C-112,-216 -46,-230 0,-212 C46,-230 112,-216 128,-160 C144,-92 86,-30 0,-22 Z"
+          fill="#E4EDE9" transform="rotate(216)"/>
+    <path d="M0,-22 C-86,-30 -144,-92 -128,-160 C-112,-216 -46,-230 0,-212 C46,-230 112,-216 128,-160 C144,-92 86,-30 0,-22 Z"
+          fill="url(#petal-out)" transform="rotate(288)"/>
+
+    <!-- Soft shadow bowl under mid petals -->
+    <circle cx="0" cy="4" r="154" fill="#CBD8D3" opacity="0.72"/>
+
+    <!-- LAYER 2: 5 fuller overlapping mid petals (rotated off-phase) -->
+    <g transform="rotate(36)">
+      <path d="M0,-14 C-66,-22 -114,-66 -102,-120 C-90,-166 -38,-178 0,-162 C38,-178 90,-166 102,-120 C114,-66 66,-22 0,-14 Z"
+            fill="#FFFFFF" transform="rotate(0)"/>
+      <path d="M0,-14 C-66,-22 -114,-66 -102,-120 C-90,-166 -38,-178 0,-162 C38,-178 90,-166 102,-120 C114,-66 66,-22 0,-14 Z"
+            fill="#ECF3F0" transform="rotate(72)"/>
+      <path d="M0,-14 C-66,-22 -114,-66 -102,-120 C-90,-166 -38,-178 0,-162 C38,-178 90,-166 102,-120 C114,-66 66,-22 0,-14 Z"
+            fill="#DDE8E4" transform="rotate(144)"/>
+      <path d="M0,-14 C-66,-22 -114,-66 -102,-120 C-90,-166 -38,-178 0,-162 C38,-178 90,-166 102,-120 C114,-66 66,-22 0,-14 Z"
+            fill="#E8F0ED" transform="rotate(216)"/>
+      <path d="M0,-14 C-66,-22 -114,-66 -102,-120 C-90,-166 -38,-178 0,-162 C38,-178 90,-166 102,-120 C114,-66 66,-22 0,-14 Z"
+            fill="#F7FAF8" transform="rotate(288)"/>
+    </g>
+
+    <!-- LAYER 3: Inner rounded spiral whorl petals with soft shadow definition -->
+    <path d="M-98,-44 C-112,-112 -32,-148 34,-120 C88,-96 118,-36 96,26 C116,86 58,136 -14,124 C-86,136 -136,74 -116,4 C-112,-16 -106,-30 -98,-44 Z"
+          fill="#D3DFDA" opacity="0.62"/>
+    <path d="M-86,-10 C-92,-76 -22,-114 40,-88 C96,-64 102,16 52,60 C-4,108 -86,74 -86,-10 Z"
+          fill="#FFFFFF"/>
+    <path d="M-70,12 C-66,-50 -4,-84 46,-54 C24,-74 -28,-74 -58,-34 C-80,-4 -76,42 -42,68 C-62,54 -72,34 -70,12 Z"
+          fill="#DCE7E3" opacity="0.85"/>
+    <path d="M-54,-8 C-48,-62 12,-76 48,-40 C26,-62 -16,-56 -32,-20 C-44,6 -28,36 -2,40 C28,44 54,22 50,-10 C64,18 46,56 10,60 C-30,66 -60,34 -54,-8 Z"
+          fill="#F9FBF9"/>
+    <path d="M-28,-6 C-26,-34 10,-46 30,-24 C10,-32 -14,-18 -14,6 C-14,22 6,30 22,22 C12,34 -18,32 -28,14 C-32,6 -30,-2 -28,-6 Z"
+          fill="#DCE7E3"/>
+    <circle cx="0" cy="-2" r="24" fill="url(#petal-center)"/>
+    <path d="M-14,-10 C-6,-20 12,-18 16,-6" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Subtle tiny golden sparkle accents -->
+  <g fill="#FDE68A" opacity="0.85">
+    <path d="M266,246 L274,268 L296,276 L274,284 L266,306 L258,284 L236,276 L258,268 Z"/>
+    <path d="M770,224 L776,240 L792,246 L776,252 L770,268 L764,252 L748,246 L764,240 Z"/>
+  </g>
+</svg>

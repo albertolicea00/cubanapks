@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#C2261D"/>
+
+  <!-- Motion/slap speed lines behind the flip-flop -->
+  <line x1="204" y1="308" x2="296" y2="338" stroke="#FFC845" stroke-width="34" stroke-linecap="round"/>
+  <line x1="184" y1="448" x2="278" y2="458" stroke="#FFC845" stroke-width="34" stroke-linecap="round"/>
+  <line x1="216" y1="594" x2="298" y2="574" stroke="#FFC845" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Iconic Cuban flip-flop (chancleta) angled for action -->
+  <g transform="translate(546 516) rotate(26)">
+    <!-- Solid dark-red rim under sole for crisp pop -->
+    <path d="M0,-296 C116,-296 154,-196 144,-54 C138,34 114,92 108,184 C102,262 66,304 0,304 C-66,304 -102,262 -108,184 C-114,92 -138,34 -144,-54 C-154,-196 -116,-296 0,-296 Z"
+          fill="#6D1611" transform="translate(-14 14)"/>
+    <!-- Cream flip-flop sole -->
+    <path d="M0,-296 C116,-296 154,-196 144,-54 C138,34 114,92 108,184 C102,262 66,304 0,304 C-66,304 -102,262 -108,184 C-114,92 -138,34 -144,-54 C-154,-196 -116,-296 0,-296 Z"
+          fill="#FFF4E6"/>
+    <!-- Inner subtle golden footbed accent -->
+    <ellipse cx="0" cy="182" rx="68" ry="86" fill="#6D1611"/>
+    <ellipse cx="0" cy="182" rx="48" ry="64" fill="#FFF4E6"/>
+    <!-- Thick golden Y-shaped thong strap -->
+    <path d="M-112,26 C-92,-56 -44,-114 0,-132 C44,-114 92,-56 112,26"
+          fill="none" stroke="#FFC845" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Front toe post -->
+    <line x1="0" y1="-194" x2="0" y2="-118" stroke="#6D1611" stroke-width="46" stroke-linecap="round"/>
+    <circle cx="0" cy="-194" r="24" fill="#6D1611"/>
+    <!-- Side strap anchor rivets -->
+    <circle cx="-112" cy="26" r="22" fill="#6D1611"/>
+    <circle cx="112" cy="26" r="22" fill="#6D1611"/>
+  </g>
+</svg>

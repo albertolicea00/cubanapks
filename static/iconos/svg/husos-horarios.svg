@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="450" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#147D78"/>
+      <stop offset="58%" stop-color="#0A4D50"/>
+      <stop offset="100%" stop-color="#04262A"/>
+    </radialGradient>
+    <linearGradient id="day-side" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="55%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="night-side" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0B1536"/>
+    </linearGradient>
+    <linearGradient id="sun-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7B2"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <clipPath id="globe-clip">
+      <circle cx="512" cy="512" r="286"/>
+    </clipPath>
+    <clipPath id="moon-clip">
+      <circle cx="626" cy="482" r="76"/>
+    </clipPath>
+  </defs>
+
+  <!-- Deep emerald-teal radial background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle meridian / orbital rings behind globe -->
+  <ellipse cx="512" cy="512" rx="418" ry="154" transform="rotate(-18 512 512)"
+           fill="none" stroke="#5EEAD4" stroke-width="6" opacity="0.16"/>
+  <circle cx="512" cy="512" r="392" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.10" stroke-dasharray="18 20"/>
+  <circle cx="512" cy="512" r="332" fill="#5EEAD4" opacity="0.08"/>
+
+  <!-- Globe drop shadow -->
+  <circle cx="512" cy="532" r="296" fill="#02171A" opacity="0.45"/>
+
+  <!-- Crisp outer bezel ring -->
+  <circle cx="512" cy="512" r="308" fill="#CCFBF1"/>
+
+  <!-- Split day / night globe -->
+  <g clip-path="url(#globe-clip)">
+    <!-- Left hemisphere: DAY -->
+    <rect x="210" y="210" width="302" height="604" fill="url(#day-side)"/>
+    <!-- Right hemisphere: NIGHT -->
+    <rect x="512" y="210" width="302" height="604" fill="url(#night-side)"/>
+
+    <!-- Subtle latitude & meridian grid arcs across globe -->
+    <line x1="210" y1="512" x2="814" y2="512" stroke="#FFFFFF" stroke-width="8" opacity="0.16"/>
+    <ellipse cx="512" cy="512" rx="286" ry="132" fill="none" stroke="#FFFFFF" stroke-width="7" opacity="0.14"/>
+    <ellipse cx="512" cy="512" rx="146" ry="286" fill="none" stroke="#FFFFFF" stroke-width="7" opacity="0.14"/>
+
+    <!-- DAY: bright golden sun with clean rays -->
+    <g transform="translate(382 482)">
+      <circle cx="0" cy="0" r="62" fill="url(#sun-grad)"/>
+      <g stroke="#FFF7B2" stroke-width="18" stroke-linecap="round">
+        <line x1="0" y1="-98" x2="0" y2="-82"/>
+        <line x1="0" y1="82" x2="0" y2="98"/>
+        <line x1="-98" y1="0" x2="-82" y2="0"/>
+        <line x1="82" y1="0" x2="98" y2="0"/>
+        <line x1="-68" y1="-68" x2="-56" y2="-56"/>
+        <line x1="56" y1="56" x2="68" y2="68"/>
+        <line x1="-68" y1="68" x2="-56" y2="56"/>
+        <line x1="56" y1="-56" x2="68" y2="-68"/>
+      </g>
+    </g>
+
+    <!-- NIGHT: crisp cream crescent moon + tiny stars -->
+    <g>
+      <path d="M642,412 A74,74 0 1,0 704,528 A58,58 0 1,1 642,412 Z" fill="#FEF3C7"/>
+      <circle cx="716" cy="402" r="10" fill="#FFFFFF" opacity="0.9"/>
+      <circle cx="584" cy="390" r="8" fill="#BAE6FD" opacity="0.8"/>
+      <circle cx="678" cy="600" r="9" fill="#FFFFFF" opacity="0.75"/>
+    </g>
+
+    <!-- Crisp dividing meridian bar -->
+    <rect x="502" y="210" width="20" height="604" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Subtle clock ticks at cardinal points on outer ring -->
+  <g fill="#0A4D50">
+    <rect x="498" y="180" width="28" height="44" rx="14"/>
+    <rect x="498" y="800" width="28" height="44" rx="14"/>
+    <rect x="180" y="498" width="44" height="28" rx="14"/>
+    <rect x="800" y="498" width="44" height="28" rx="14"/>
+  </g>
+</svg>

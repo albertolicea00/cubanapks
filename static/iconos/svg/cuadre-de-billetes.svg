@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="460" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#298751"/>
+      <stop offset="60%" stop-color="#1F6B3F"/>
+      <stop offset="100%" stop-color="#134729"/>
+    </radialGradient>
+    <pattern id="bill-lines" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+      <line x1="0" y1="0" x2="0" y2="96" stroke="#7FD8A4" stroke-width="10" opacity="0.09"/>
+    </pattern>
+  </defs>
+  <!-- Banknote radial gradient background + subtle diagonal security lines -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#bill-lines)"/>
+
+  <!-- Subtle corner banknote diamond accents -->
+  <g fill="#7FD8A4" opacity="0.22">
+    <polygon points="120,108 144,132 120,156 96,132"/>
+    <polygon points="904,108 928,132 904,156 880,132"/>
+    <polygon points="120,868 144,892 120,916 96,892"/>
+    <polygon points="904,868 928,892 904,916 880,892"/>
+  </g>
+  <!-- Subtle inset frame border -->
+  <rect x="64" y="64" width="896" height="896" rx="48" fill="none" stroke="#7FD8A4" stroke-width="8" opacity="0.16"/>
+
+  <!-- Stacked bill layers underneath -->
+  <rect x="274" y="694" width="476" height="58" rx="28" fill="#7FD8A4"/>
+  <rect x="234" y="608" width="556" height="58" rx="28" fill="#7FD8A4"/>
+
+  <!-- Front banknote -->
+  <rect x="196" y="256" width="632" height="320" rx="46" fill="#FBF6E6"/>
+
+  <!-- Subtle corner bill dots -->
+  <circle cx="272" cy="416" r="24" fill="#7FD8A4"/>
+  <circle cx="752" cy="416" r="24" fill="#7FD8A4"/>
+
+  <!-- Central circle band -->
+  <circle cx="512" cy="416" r="118" fill="#7FD8A4"/>
+
+  <!-- Bold checkmark -->
+  <path d="M454,418 L496,460 L576,374" fill="none" stroke="#1F6B3F" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

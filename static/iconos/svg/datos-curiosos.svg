@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#7A2FB0"/>
+
+  <!-- Subtle floating vector question marks in background -->
+  <g fill="none" stroke="#9F5AD1" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+    <!-- Top left ? -->
+    <g transform="translate(158 176) rotate(-16) scale(0.9)">
+      <path d="M-32,-44 C-32,-76 32,-76 32,-40 C32,-12 0,-6 0,20"/>
+      <circle cx="0" cy="56" r="10" fill="#9F5AD1" stroke="none"/>
+    </g>
+    <!-- Top right ? -->
+    <g transform="translate(866 190) rotate(18) scale(0.95)">
+      <path d="M-32,-44 C-32,-76 32,-76 32,-40 C32,-12 0,-6 0,20"/>
+      <circle cx="0" cy="56" r="10" fill="#9F5AD1" stroke="none"/>
+    </g>
+    <!-- Mid left ? -->
+    <g transform="translate(148 548) rotate(12) scale(0.75)">
+      <path d="M-32,-44 C-32,-76 32,-76 32,-40 C32,-12 0,-6 0,20"/>
+      <circle cx="0" cy="56" r="10" fill="#9F5AD1" stroke="none"/>
+    </g>
+    <!-- Mid right ? -->
+    <g transform="translate(882 542) rotate(-14) scale(0.72)">
+      <path d="M-32,-44 C-32,-76 32,-76 32,-40 C32,-12 0,-6 0,20"/>
+      <circle cx="0" cy="56" r="10" fill="#9F5AD1" stroke="none"/>
+    </g>
+    <!-- Bottom left ? -->
+    <g transform="translate(216 838) rotate(-20) scale(0.88)">
+      <path d="M-32,-44 C-32,-76 32,-76 32,-40 C32,-12 0,-6 0,20"/>
+      <circle cx="0" cy="56" r="10" fill="#9F5AD1" stroke="none"/>
+    </g>
+    <!-- Bottom right ? -->
+    <g transform="translate(812 832) rotate(15) scale(0.82)">
+      <path d="M-32,-44 C-32,-76 32,-76 32,-40 C32,-12 0,-6 0,20"/>
+      <circle cx="0" cy="56" r="10" fill="#9F5AD1" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Bright idea rays -->
+  <line x1="512" y1="184" x2="512" y2="232" stroke="#FFD23F" stroke-width="40" stroke-linecap="round"/>
+  <line x1="258" y1="292" x2="294" y2="328" stroke="#FFD23F" stroke-width="40" stroke-linecap="round"/>
+  <line x1="766" y1="292" x2="730" y2="328" stroke="#FFD23F" stroke-width="40" stroke-linecap="round"/>
+
+  <!-- Lightbulb glass silhouette -->
+  <path d="M512,284 C394,284 310,368 310,480 C310,554 352,612 406,650 Q422,662 422,686 L422,704 L602,704 L602,686 Q602,662 618,650 C672,612 714,554 714,480 C714,368 630,284 512,284 Z" fill="#FFD23F"/>
+
+  <!-- Crisp inner highlight arc -->
+  <path d="M394,468 C394,406 436,364 494,358" fill="none" stroke="#FFF8DC" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Screw base bands -->
+  <rect x="404" y="726" width="216" height="44" rx="22" fill="#FFF8DC"/>
+  <path d="M446,796 Q512,846 578,796 Z" fill="#FFF8DC"/>
+</svg>

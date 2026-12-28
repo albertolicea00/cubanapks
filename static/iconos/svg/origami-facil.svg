@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#1AB3C9"/>
+      <stop offset="100%" stop-color="#0A4A66"/>
+    </radialGradient>
+    <filter id="boatShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#062C3D" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Rich teal-blue radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Subtle folded-paper geometric crease lines in background -->
+  <g stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="4" fill="none">
+    <line x1="0" y1="260" x2="1024" y2="680"/>
+    <line x1="1024" y1="180" x2="0" y2="640"/>
+    <line x1="512" y1="0" x2="512" y2="1024"/>
+    <polygon points="512,60 940,512 512,964 84,512" stroke-opacity="0.06"/>
+  </g>
+
+  <!-- Origami paper boat -->
+  <g filter="url(#boatShadow)" stroke-linejoin="round">
+    <!-- Inner back hull rim (darker ice-blue paper inside the fold) -->
+    <polygon points="148,478 512,424 512,566" fill="#7CB9E3"/>
+    <polygon points="876,478 512,424 512,566" fill="#5A9FD1"/>
+
+    <!-- Center tall triangular sail (two crisp flat facets) -->
+    <polygon points="512,196 312,520 512,560" fill="#FFFFFF"/>
+    <polygon points="512,196 712,520 512,560" fill="#D5ECFB"/>
+
+    <!-- Subtle inner collar crease shadow along sail base -->
+    <polygon points="312,520 512,478 512,560" fill="#C2E2F7" opacity="0.55"/>
+    <polygon points="712,520 512,478 512,560" fill="#9ECAEC" opacity="0.55"/>
+
+    <!-- Front folded hull wings -->
+    <polygon points="140,474 512,562 512,728 286,728" fill="#F4FAFF"/>
+    <polygon points="884,474 512,562 512,728 738,728" fill="#BFE0F6"/>
+
+    <!-- Subtle origami front diamond flap crease -->
+    <polygon points="512,562 396,612 512,728" fill="#FFFFFF" opacity="0.45"/>
+    <polygon points="512,562 628,612 512,728" fill="#95C7EA" opacity="0.45"/>
+
+    <!-- Crisp thin center fold line -->
+    <line x1="512" y1="196" x2="512" y2="728" stroke="#0E5A7A" stroke-opacity="0.16" stroke-width="5"/>
+  </g>
+
+  <!-- Minimal clean waterline waves beneath boat -->
+  <path d="M 212 786 Q 312 764, 412 786 T 612 786 T 812 786" fill="none" stroke="#E0F7FA" stroke-width="22" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 308 836 Q 410 818, 512 836 T 716 836" fill="none" stroke="#E0F7FA" stroke-width="18" stroke-linecap="round" opacity="0.30"/>
+</svg>

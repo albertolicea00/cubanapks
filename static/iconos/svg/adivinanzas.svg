@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="500" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8649D9"/>
+      <stop offset="60%" stop-color="#6B35B5"/>
+      <stop offset="100%" stop-color="#421D75"/>
+    </radialGradient>
+    <!-- Seamless gap cutout mask for middle card around front card -->
+    <mask id="mid-card-mask">
+      <rect width="1024" height="1024" fill="#FFFFFF"/>
+      <g transform="translate(572 522) rotate(10) translate(-572 -522)">
+        <rect x="378" y="226" width="388" height="592" rx="58" fill="#000000"/>
+      </g>
+    </mask>
+    <!-- Seamless gap cutout mask for back card around middle & front cards -->
+    <mask id="back-card-mask">
+      <rect width="1024" height="1024" fill="#FFFFFF"/>
+      <g transform="translate(496 516) rotate(-5) translate(-496 -516)">
+        <rect x="302" y="220" width="388" height="584" rx="58" fill="#000000"/>
+      </g>
+      <g transform="translate(572 522) rotate(10) translate(-572 -522)">
+        <rect x="378" y="226" width="388" height="592" rx="58" fill="#000000"/>
+      </g>
+    </mask>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle radial aura behind the cards -->
+  <circle cx="512" cy="512" r="370" fill="#FFD84A" opacity="0.06"/>
+
+  <!-- Subtle floating vector question marks in margins (NO <text>) -->
+  <g opacity="0.17" fill="none" stroke="#FFD84A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-left -->
+    <g transform="translate(168 186) rotate(-18) scale(0.76)">
+      <path d="M-28,-38 C-28,-66 -4,-82 22,-82 C50,-82 70,-64 70,-38 C70,-16 54,-2 34,12 C20,22 14,32 14,48"/>
+      <circle cx="14" cy="84" r="10" fill="#FFD84A" stroke="none"/>
+    </g>
+    <!-- Bottom-right -->
+    <g transform="translate(866 802) rotate(16) scale(0.80)">
+      <path d="M-28,-38 C-28,-66 -4,-82 22,-82 C50,-82 70,-64 70,-38 C70,-16 54,-2 34,12 C20,22 14,32 14,48"/>
+      <circle cx="14" cy="84" r="10" fill="#FFD84A" stroke="none"/>
+    </g>
+  </g>
+  <g opacity="0.13" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-right -->
+    <g transform="translate(848 198) rotate(22) scale(0.68)">
+      <path d="M-28,-38 C-28,-66 -4,-82 22,-82 C50,-82 70,-64 70,-38 C70,-16 54,-2 34,12 C20,22 14,32 14,48"/>
+      <circle cx="14" cy="84" r="10" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <!-- Bottom-left -->
+    <g transform="translate(154 794) rotate(-14) scale(0.66)">
+      <path d="M-28,-38 C-28,-66 -4,-82 22,-82 C50,-82 70,-64 70,-38 C70,-16 54,-2 34,12 C20,22 14,32 14,48"/>
+      <circle cx="14" cy="84" r="10" fill="#FFFFFF" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Tiny 4-point sparkles & subtle dots -->
+  <g fill="#FFD84A" opacity="0.34">
+    <path d="M352,118 Q352,140 374,140 Q352,140 352,162 Q352,140 330,140 Q352,140 352,118 Z"/>
+    <path d="M876,472 Q876,494 898,494 Q876,494 876,516 Q876,494 854,494 Q876,494 876,472 Z"/>
+    <circle cx="136" cy="496" r="11"/>
+    <circle cx="672" cy="896" r="10"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.24">
+    <path d="M134,370 Q134,390 154,390 Q134,390 134,410 Q134,390 114,390 Q134,390 134,370 Z"/>
+    <circle cx="716" cy="144" r="10"/>
+    <circle cx="888" cy="602" r="9"/>
+    <circle cx="310" cy="884" r="11"/>
+  </g>
+
+  <!-- Back card (golden, tilted -20°) -->
+  <g mask="url(#back-card-mask)">
+    <g transform="translate(418 524) rotate(-20) translate(-418 -524)">
+      <rect x="242" y="248" width="352" height="548" rx="46" fill="#FFD84A"/>
+    </g>
+  </g>
+
+  <!-- Middle card (vibrant coral red, high contrast against purple BG, tilted -5°) -->
+  <g mask="url(#mid-card-mask)">
+    <g transform="translate(496 516) rotate(-5) translate(-496 -516)">
+      <rect x="320" y="238" width="352" height="548" rx="46" fill="#EF476F"/>
+    </g>
+  </g>
+
+  <!-- Front card (crisp white, tilted +10°) -->
+  <g transform="translate(572 522) rotate(10) translate(-572 -522)">
+    <rect x="396" y="244" width="352" height="556" rx="46" fill="#FFFFFF"/>
+    <!-- Question mark curve -->
+    <path d="M492,422 C492,360 536,326 590,326 C648,326 690,362 690,418 C690,466 658,496 614,526 C584,546 572,568 572,604" fill="none" stroke="#6B35B5" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Question mark dot -->
+    <circle cx="572" cy="702" r="36" fill="#6B35B5"/>
+  </g>
+</svg>

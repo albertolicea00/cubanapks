@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </radialGradient>
+    <filter id="signShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020617" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Crisp dark charcoal-slate radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+
+  <!-- Classic iconic No-Smoking sign badge -->
+  <g filter="url(#signShadow)">
+    <!-- Crisp pure white sign disc -->
+    <circle cx="512" cy="512" r="344" fill="#FFFFFF"/>
+
+    <!-- Subtle curling smoke wisps rising from cigarette tip -->
+    <path d="M 326 462 C 296 426, 356 392, 324 352 C 304 328, 322 302, 342 292"
+          fill="none" stroke="#64748B" stroke-width="26" stroke-linecap="round"/>
+    <path d="M 378 446 C 356 420, 404 394, 382 362"
+          fill="none" stroke="#94A3B8" stroke-width="20" stroke-linecap="round"/>
+
+    <!-- Bold simple horizontal cigarette -->
+    <!-- Glowing ember tip -->
+    <rect x="292" y="492" width="44" height="82" rx="14" fill="#DC2626"/>
+    <!-- Dark slate cigarette body (maximum contrast on white sign) -->
+    <rect x="334" y="492" width="248" height="82" fill="#1E293B"/>
+    <!-- Clean white paper divider band -->
+    <rect x="582" y="492" width="22" height="82" fill="#FFFFFF"/>
+    <!-- Warm amber-orange filter tip -->
+    <path d="M 604 492 L 716 492 C 728 492, 738 502, 738 514 L 738 552 C 738 564, 728 574, 716 574 L 604 574 Z" fill="#E88B28"/>
+
+    <!-- White knockout edge strictly inside the circle behind diagonal slash -->
+    <line x1="316" y1="316" x2="708" y2="708" stroke="#FFFFFF" stroke-width="104" stroke-linecap="butt"/>
+
+    <!-- Iconic thick red prohibition circle + diagonal slash -->
+    <line x1="296" y1="296" x2="728" y2="728" stroke="#DC2626" stroke-width="76" stroke-linecap="butt"/>
+    <circle cx="512" cy="512" r="298" fill="none" stroke="#DC2626" stroke-width="76"/>
+  </g>
+</svg>

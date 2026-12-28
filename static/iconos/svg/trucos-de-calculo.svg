@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3C8262"/>
+      <stop offset="55%" stop-color="#2A5D45"/>
+      <stop offset="100%" stop-color="#173829"/>
+    </linearGradient>
+  </defs>
+  <!-- Smooth gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Crisp golden idea rays around top of bulb -->
+  <line x1="512" y1="184" x2="512" y2="226" stroke="#F5C242" stroke-width="34" stroke-linecap="round"/>
+  <line x1="286" y1="274" x2="318" y2="306" stroke="#F5C242" stroke-width="34" stroke-linecap="round"/>
+  <line x1="738" y1="274" x2="706" y2="306" stroke="#F5C242" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Lightbulb glass silhouette -->
+  <path d="M512,268 C392,268 304,358 304,474 C304,548 348,608 394,650 C408,664 416,684 416,704 L608,704 C608,684 616,664 630,650 C676,608 720,548 720,474 C720,358 632,268 512,268 Z"
+        fill="#F5C242"/>
+
+  <!-- Bold % symbol inside the bulb (classic mental math shortcut) -->
+  <line x1="446" y1="548" x2="578" y2="394" stroke="#24503B" stroke-width="46" stroke-linecap="round"/>
+  <circle cx="446" cy="404" r="36" fill="#24503B"/>
+  <circle cx="578" cy="538" r="36" fill="#24503B"/>
+
+  <!-- Crisp cream screw base -->
+  <rect x="408" y="704" width="208" height="44" rx="20" fill="#FAFBF8"/>
+  <rect x="424" y="760" width="176" height="40" rx="20" fill="#FAFBF8"/>
+  <!-- Bottom contact nub -->
+  <path d="M464,800 L560,800 Q548,840 512,840 Q476,840 464,800 Z" fill="#132F22"/>
+</svg>

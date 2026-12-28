@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="450" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7B2F68"/>
+      <stop offset="58%" stop-color="#4A1840"/>
+      <stop offset="100%" stop-color="#260A21"/>
+    </radialGradient>
+    <linearGradient id="gold-arc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE48A"/>
+      <stop offset="55%" stop-color="#F7B733"/>
+      <stop offset="100%" stop-color="#E08E1B"/>
+    </linearGradient>
+    <linearGradient id="gold-arc-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="box-front" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFE7F0"/>
+    </linearGradient>
+    <linearGradient id="box-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE7F3"/>
+      <stop offset="100%" stop-color="#E9D5E6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich plum radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle background orbital texture -->
+  <circle cx="512" cy="512" r="415" fill="none" stroke="#F7B733" stroke-width="6" opacity="0.12" stroke-dasharray="28 24"/>
+  <circle cx="512" cy="512" r="315" fill="#F7B733" opacity="0.06"/>
+  <circle cx="512" cy="512" r="478" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.06"/>
+
+  <!-- Soft corner diamond accents -->
+  <g fill="#FFD166" opacity="0.22">
+    <polygon points="132,124 152,144 132,164 112,144"/>
+    <polygon points="892,124 912,144 892,164 872,144"/>
+    <polygon points="132,860 152,880 132,900 112,880"/>
+    <polygon points="892,860 912,880 892,900 872,880"/>
+  </g>
+
+  <!-- Ground shadow under turnaround arrows -->
+  <circle cx="512" cy="532" r="292" fill="#160412" opacity="0.34"/>
+
+  <!-- Bold Top Return / Turnaround Arc (clockwise from left to right) -->
+  <path d="M254,424 A278,278 0 0,1 744,368"
+        fill="none" stroke="url(#gold-arc)" stroke-width="68" stroke-linecap="round"/>
+  <!-- Top arrowhead pointing right-down -->
+  <path d="M776,274 L778,412 L646,386 Z"
+        fill="#FFE48A" stroke="#FFE48A" stroke-width="24" stroke-linejoin="round"/>
+
+  <!-- Bold Bottom Return / Turnaround Arc (clockwise from right to left) -->
+  <path d="M770,600 A278,278 0 0,1 280,656"
+        fill="none" stroke="url(#gold-arc-2)" stroke-width="68" stroke-linecap="round"/>
+  <!-- Bottom arrowhead pointing left-up -->
+  <path d="M248,750 L246,612 L378,638 Z"
+        fill="#FFD166" stroke="#FFD166" stroke-width="24" stroke-linejoin="round"/>
+
+  <!-- Crisp central lent parcel / object box ("lo que prestaste") -->
+  <g transform="translate(512 516)">
+    <!-- Soft shadow behind box -->
+    <rect x="-132" y="-120" width="264" height="252" rx="44" fill="#1D0618" opacity="0.45" transform="translate(0 16)"/>
+    <!-- Box body -->
+    <rect x="-132" y="-122" width="264" height="244" rx="42" fill="url(#box-front)"/>
+    <!-- Top flap bevel band -->
+    <path d="M-132,-80 Q-132,-122 -90,-122 L90,-122 Q132,-122 132,-80 L132,-46 L-132,-46 Z" fill="url(#box-top)"/>
+    <!-- Vertical tape ribbon -->
+    <rect x="-26" y="-122" width="52" height="128" rx="8" fill="#E84A7F"/>
+    <!-- Subtle inner flap line -->
+    <line x1="-132" y1="-46" x2="132" y2="-46" stroke="#D8BFD6" stroke-width="6" opacity="0.6"/>
+    <!-- Small card/tag lines on lower box -->
+    <rect x="-78" y="34" width="104" height="18" rx="9" fill="#4A1840" opacity="0.22"/>
+    <rect x="-78" y="66" width="66" height="16" rx="8" fill="#4A1840" opacity="0.16"/>
+    <!-- Bold circular checkmark/returned seal dot on bottom-right corner of box -->
+    <circle cx="88" cy="72" r="56" fill="#4A1840"/>
+    <circle cx="88" cy="72" r="44" fill="#E84A7F"/>
+    <path d="M68,74 L82,88 L110,58" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

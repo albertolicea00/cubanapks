@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="480" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#273330"/>
+      <stop offset="56%" stop-color="#111615"/>
+      <stop offset="100%" stop-color="#050707"/>
+    </radialGradient>
+    <linearGradient id="beam-mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86F2B2"/>
+      <stop offset="100%" stop-color="#2AC77A"/>
+    </linearGradient>
+    <linearGradient id="beam-white" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D7E0E4"/>
+    </linearGradient>
+    <linearGradient id="beam-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#246A52"/>
+      <stop offset="100%" stop-color="#0E382B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep obsidian radial gradient background -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+
+  <!-- Subtle hypnotic concentric geometric rings -->
+  <circle cx="512" cy="540" r="415" fill="none" stroke="#6EE59B" stroke-width="4" opacity="0.11"/>
+  <circle cx="512" cy="540" r="332" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.08"/>
+  <circle cx="512" cy="540" r="245" fill="#6EE59B" opacity="0.07"/>
+
+  <!-- Soft outer glow behind the triangle -->
+  <polygon points="467,202.3 557,202.3 827,669.9 782,747.8 242,747.8 197,669.9"
+           fill="#000000" opacity="0.45" transform="translate(0 18)"/>
+
+  <!--
+    Mathematically exact Penrose Impossible Triangle (lattice N=8, exact 120° rotational symmetry).
+    Three interlocking L-beams of equal area (19 tri-units each; sum 57 = outer 61 - hole 4).
+  -->
+  <g stroke="#080B0A" stroke-width="10" stroke-linejoin="round" transform="translate(0 28) scale(1.06) translate(-29 -32)">
+    <!-- Beam 1 (Bottom + Inner Left): luminous mint green -->
+    <polygon fill="url(#beam-mint)"
+      points="242.0,747.8 782.0,747.8 827.0,669.9 377.0,669.9 512.0,436.1 467.0,358.1"/>
+
+    <!-- Beam 2 (Right + Inner Bottom): crisp white -->
+    <polygon fill="url(#beam-white)"
+      points="827.0,669.9 557.0,202.3 467.0,202.3 692.0,592.0 422.0,592.0 377.0,669.9"/>
+
+    <!-- Beam 3 (Left + Inner Right): deep emerald slate -->
+    <polygon fill="url(#beam-dark)"
+      points="467.0,202.3 197.0,669.9 242.0,747.8 467.0,358.1 602.0,592.0 692.0,592.0"/>
+  </g>
+</svg>

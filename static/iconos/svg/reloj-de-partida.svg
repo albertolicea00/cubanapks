@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg-grad" cx="512" cy="500" r="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#523320"/>
+      <stop offset="65%" stop-color="#3B2416"/>
+      <stop offset="100%" stop-color="#24140B"/>
+    </radialGradient>
+    <pattern id="chess-checks" width="256" height="256" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="128" height="128" fill="#FFB74D" opacity="0.06"/>
+      <rect x="128" y="128" width="128" height="128" fill="#FFB74D" opacity="0.06"/>
+    </pattern>
+  </defs>
+  <!-- Rich walnut radial gradient + super subtle chessboard pattern -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#chess-checks)"/>
+
+  <!-- Top plunger buttons (left raised, right pressed down) -->
+  <!-- Left plunger (raised) -->
+  <rect x="278" y="254" width="160" height="86" rx="28" fill="#FFB74D"/>
+  <!-- Right plunger (pressed down) -->
+  <rect x="586" y="294" width="160" height="52" rx="22" fill="#FFB74D"/>
+
+  <!-- Main ivory chess clock housing -->
+  <rect x="192" y="330" width="640" height="404" rx="58" fill="#FBF5E6"/>
+
+  <!-- Two subtle clock feet -->
+  <rect x="248" y="718" width="96" height="46" rx="20" fill="#FFB74D"/>
+  <rect x="680" y="718" width="96" height="46" rx="20" fill="#FFB74D"/>
+
+  <!-- Left clock face (recessed dark walnut circle) -->
+  <circle cx="364" cy="532" r="126" fill="#3B2416"/>
+  <!-- Left clock hands (12:00 / 3:00-ish) -->
+  <line x1="364" y1="532" x2="364" y2="444" stroke="#FFB74D" stroke-width="28" stroke-linecap="round"/>
+  <line x1="364" y1="532" x2="424" y2="532" stroke="#FBF5E6" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="364" cy="532" r="18" fill="#FFB74D"/>
+
+  <!-- Right clock face (recessed dark walnut circle) -->
+  <circle cx="660" cy="532" r="126" fill="#3B2416"/>
+  <!-- Right clock hands (12:00 / 7:30-ish) -->
+  <line x1="660" y1="532" x2="660" y2="444" stroke="#FFB74D" stroke-width="28" stroke-linecap="round"/>
+  <line x1="660" y1="532" x2="616" y2="578" stroke="#FBF5E6" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="660" cy="532" r="18" fill="#FFB74D"/>
+</svg>

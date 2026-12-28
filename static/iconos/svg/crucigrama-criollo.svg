@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <pattern id="bg-checks" width="256" height="256" patternUnits="userSpaceOnUse">
+      <rect width="256" height="256" fill="#2B2B2B"/>
+      <rect x="0" y="0" width="128" height="128" fill="#363636"/>
+      <rect x="128" y="128" width="128" height="128" fill="#363636"/>
+    </pattern>
+  </defs>
+  <!-- Background with super subtle light squares -->
+  <rect width="1024" height="1024" fill="url(#bg-checks)"/>
+
+  <!-- Bold rounded outer frame -->
+  <rect x="200" y="200" width="624" height="624" rx="56" fill="#E04F3E"/>
+
+  <!-- 3x3 crossword cells (cell=176, gap=20, inset=28) -->
+  <!-- Row 1: white, white, blocked(dark) -->
+  <rect x="228" y="228" width="176" height="176" rx="22" fill="#F6F1E7"/>
+  <rect x="424" y="228" width="176" height="176" rx="22" fill="#F6F1E7"/>
+  <rect x="620" y="228" width="176" height="176" rx="22" fill="#2B2B2B"/>
+
+  <!-- Row 2: white, GOLDEN ACTIVE, white -->
+  <rect x="228" y="424" width="176" height="176" rx="22" fill="#F6F1E7"/>
+  <rect x="424" y="424" width="176" height="176" rx="22" fill="#F2B735"/>
+  <rect x="620" y="424" width="176" height="176" rx="22" fill="#F6F1E7"/>
+
+  <!-- Row 3: blocked(dark), white, white -->
+  <rect x="228" y="620" width="176" height="176" rx="22" fill="#2B2B2B"/>
+  <rect x="424" y="620" width="176" height="176" rx="22" fill="#F6F1E7"/>
+  <rect x="620" y="620" width="176" height="176" rx="22" fill="#F6F1E7"/>
+
+  <!-- Crisp geometric vector letters: "SOL" across middle row -->
+  <!-- S -->
+  <path d="M348,476 C348,458 284,458 284,484 C284,510 348,504 348,538 C348,566 284,568 282,544"
+        fill="none" stroke="#2B2B2B" stroke-width="26" stroke-linecap="round"/>
+  <!-- O (in golden center active cell) -->
+  <ellipse cx="512" cy="512" rx="40" ry="48"
+           fill="none" stroke="#2B2B2B" stroke-width="26"/>
+  <!-- L -->
+  <path d="M680,464 L680,558 L742,558"
+        fill="none" stroke="#2B2B2B" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="#B23A6B"/>
+
+  <!-- Dropping gold coin above slot -->
+  <circle cx="496" cy="264" r="76" fill="#FFD166"/>
+  <circle cx="496" cy="264" r="46" fill="none" stroke="#B23A6B" stroke-width="18"/>
+
+  <!-- Piggy bank legs -->
+  <rect x="330" y="694" width="84" height="118" rx="34" fill="#FFB0CB"/>
+  <rect x="556" y="694" width="84" height="118" rx="34" fill="#FFB0CB"/>
+
+  <!-- Cute curled tail -->
+  <path d="M236,522 C182,522 182,456 228,456" fill="none" stroke="#FFB0CB" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Pointed ear -->
+  <path d="M602,374 L676,326 L688,434 Z" fill="#FFB0CB" stroke="#FFB0CB" stroke-width="30" stroke-linejoin="round"/>
+
+  <!-- Main rounded piggy bank body -->
+  <rect x="234" y="384" width="526" height="352" rx="176" fill="#FFB0CB"/>
+
+  <!-- Snout extending right -->
+  <rect x="708" y="486" width="112" height="132" rx="48" fill="#FFD4E3"/>
+  <circle cx="780" cy="552" r="18" fill="#781F44"/>
+
+  <!-- Friendly eye -->
+  <circle cx="656" cy="496" r="24" fill="#781F44"/>
+
+  <!-- Dark coin slot on back -->
+  <rect x="424" y="416" width="144" height="34" rx="17" fill="#781F44"/>
+</svg>

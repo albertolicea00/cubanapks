@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="58%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#022C22"/>
+    </radialGradient>
+    <pattern id="grid" width="84" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="84" stroke="#A7F3D0" stroke-width="3" opacity="0.1"/>
+      <line x1="0" y1="0" x2="84" y2="0" stroke="#A7F3D0" stroke-width="3" opacity="0.1"/>
+    </pattern>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="48%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="brassPan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="weightBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="bundle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rich emerald-green radial gradient + subtle diamond grid -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#grid)"/>
+  <circle cx="512" cy="500" r="350" fill="#34D399" opacity="0.09"/>
+
+  <!-- Soft shadow beneath entire scale -->
+  <ellipse cx="512" cy="836" rx="280" ry="32" fill="#011A14" opacity="0.45"/>
+
+  <!-- Top hanging brass ring & hook -->
+  <circle cx="512" cy="186" r="46" fill="none" stroke="#78350F" stroke-width="26" opacity="0.35" transform="translate(0 8)"/>
+  <circle cx="512" cy="182" r="46" fill="none" stroke="url(#brass)" stroke-width="24"/>
+  <rect x="494" y="216" width="36" height="102" rx="18" fill="url(#brass)"/>
+
+  <!-- Central vertical support pillar (subtle modern anchor) -->
+  <rect x="492" y="294" width="40" height="474" rx="20" fill="#011A14" opacity="0.28" transform="translate(0 12)"/>
+  <rect x="492" y="290" width="40" height="470" rx="20" fill="url(#brass)"/>
+  <!-- Base pedestal -->
+  <path d="M352,796 Q352,732 418,732 L606,732 Q672,732 672,796 Z" fill="#011A14" opacity="0.3" transform="translate(0 10)"/>
+  <path d="M352,794 Q352,732 418,732 L606,732 Q672,732 672,794 Z" fill="url(#brass)"/>
+  <rect x="318" y="778" width="388" height="36" rx="18" fill="#B45309"/>
+
+  <!-- Left & right suspension rods -->
+  <g stroke="#FEF08A" stroke-width="14" stroke-linecap="round" opacity="0.9">
+    <line x1="252" y1="316" x2="152" y2="574"/>
+    <line x1="252" y1="316" x2="352" y2="574"/>
+    <line x1="772" y1="316" x2="672" y2="574"/>
+    <line x1="772" y1="316" x2="872" y2="574"/>
+  </g>
+
+  <!-- Classic bodega arched balance crossbar beam -->
+  <path d="M214,322 Q512,248 810,322" fill="none" stroke="#011A14" stroke-width="46" stroke-linecap="round" opacity="0.32" transform="translate(0 12)"/>
+  <path d="M214,322 Q512,248 810,322" fill="none" stroke="url(#brass)" stroke-width="42" stroke-linecap="round"/>
+
+  <!-- Beam end finials -->
+  <circle cx="252" cy="314" r="24" fill="#FEF08A"/>
+  <circle cx="772" cy="314" r="24" fill="#FEF08A"/>
+
+  <!-- Central pivot collar & needle -->
+  <circle cx="512" cy="296" r="38" fill="#92400E"/>
+  <circle cx="512" cy="296" r="28" fill="#FEF08A"/>
+  <circle cx="512" cy="296" r="12" fill="#047857"/>
+
+  <!-- Left pan item: classic crisp scale weight -->
+  <g transform="translate(252 574)">
+    <circle cx="0" cy="-120" r="22" fill="url(#weightBody)"/>
+    <path d="M-46,-96 L46,-96 L68,-8 L-68,-8 Z" fill="url(#weightBody)"/>
+    <rect x="-24" y="-64" width="48" height="14" rx="7" fill="#047857" opacity="0.35"/>
+  </g>
+
+  <!-- Right pan item: bright warm orange produce / parcel sphere -->
+  <g transform="translate(772 574)">
+    <circle cx="0" cy="-64" r="64" fill="url(#bundle)"/>
+    <ellipse cx="-20" cy="-86" rx="18" ry="12" transform="rotate(-30 -20 -86)" fill="#FFFFFF" opacity="0.58"/>
+    <path d="M0,-124 C10,-144 28,-146 34,-132 C16,-126 6,-116 0,-108 Z" fill="#86EFAC"/>
+  </g>
+
+  <!-- Left hanging brass pan bowl -->
+  <path d="M126,574 L378,574 C362,648 310,680 252,680 C194,680 142,648 126,574 Z" fill="url(#brassPan)"/>
+  <rect x="116" y="562" width="272" height="24" rx="12" fill="#FEF08A"/>
+
+  <!-- Right hanging brass pan bowl -->
+  <path d="M646,574 L898,574 C882,648 830,680 772,680 C714,680 662,648 646,574 Z" fill="url(#brassPan)"/>
+  <rect x="636" y="562" width="272" height="24" rx="12" fill="#FEF08A"/>
+</svg>

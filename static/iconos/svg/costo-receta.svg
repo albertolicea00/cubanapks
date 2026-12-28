@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D6541D"/>
+      <stop offset="55%" stop-color="#BC4110"/>
+      <stop offset="100%" stop-color="#8F2E09"/>
+    </linearGradient>
+    <pattern id="diag-stripes" width="112" height="112" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <rect x="0" y="0" width="48" height="112" fill="#FFD28A" opacity="0.09"/>
+    </pattern>
+  </defs>
+  <!-- Warm kitchen gradient + subtle diagonal awning stripes -->
+  <rect width="1024" height="1024" fill="url(#bg-grad)"/>
+  <rect width="1024" height="1024" fill="url(#diag-stripes)"/>
+
+  <!-- Calculator body (left) -->
+  <rect x="210" y="210" width="388" height="604" rx="56" fill="#FFF1D7"/>
+  <!-- Display screen -->
+  <rect x="262" y="268" width="284" height="122" rx="24" fill="#823113"/>
+  <!-- Screen accent bar -->
+  <rect x="424" y="310" width="90" height="38" rx="10" fill="#FFD28A"/>
+
+  <!-- Keypad buttons (3x3 crisp grid, bottom-right is tall equals) -->
+  <rect x="262" y="440" width="76" height="76" rx="18" fill="#823113"/>
+  <rect x="366" y="440" width="76" height="76" rx="18" fill="#823113"/>
+  <rect x="470" y="440" width="76" height="76" rx="18" fill="#823113"/>
+
+  <rect x="262" y="544" width="76" height="76" rx="18" fill="#823113"/>
+  <rect x="366" y="544" width="76" height="76" rx="18" fill="#823113"/>
+
+  <rect x="262" y="648" width="180" height="76" rx="18" fill="#823113"/>
+
+  <!-- Tall equals button -->
+  <rect x="470" y="544" width="76" height="180" rx="18" fill="#FFD28A"/>
+
+  <!-- Cooking spoon (right) -->
+  <path d="M726,220 C782,220 818,284 818,358 C818,418 790,466 750,480 L758,770 C758,798 742,814 726,814 C710,814 694,798 694,770 L702,480 C662,466 634,418 634,358 C634,284 670,220 726,220 Z" fill="#FFD28A"/>
+  <!-- Spoon bowl inner highlight -->
+  <path d="M684,334 C686,296 704,268 726,268" fill="none" stroke="#FFF1D7" stroke-width="22" stroke-linecap="round"/>
+</svg>

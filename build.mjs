@@ -14,11 +14,15 @@ const { clarity } = site;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const fold = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const icon = (name, cls = '') => `<svg class="icon ${cls}" aria-hidden="true"><use href="/icons.svg#${name}"/></svg>`;
+// Con static/iconos/<slug>.svg se ve el icono real de la app; sin él, un símbolo de icons.svg.
+const ownIcons = new Set((await readdir(join(root, 'static/iconos'))).map((f) => f.replace(/\.svg$/, '')));
+const appIcon = (app, cls = '') => (ownIcons.has(app.slug) ? `<img class="app-icon is-own ${cls}" src="/iconos/${app.slug}.svg" alt="">` : `<span class="app-icon ${cls}">${icon(app.icon)}</span>`);
 const price = (app) => (app.freeFor ? `Gratis o ${app.price} CUP` : app.price ? `${app.price} CUP` : 'Gratis');
-const internet = (app) => [app.online && `Opcional, para ${app.online.purpose}`, app.price && (app.online ? 'también para la licencia' : 'Solo para la licencia')].filter(Boolean).join('; ') || 'No necesita';
+const internet = (app) => app.internet || [app.online && `Opcional, para ${app.online.purpose}`, app.price && (app.online ? 'también para la licencia' : 'Solo para la licencia')].filter(Boolean).join('; ') || 'No necesita';
 const available = (app) => app.status === 'available';
 const status = (app) => (available(app) ? 'Disponible en Apklis' : 'Próximamente');
 const accent = (app) => `style="--accent:${app.accent}"`;
+const legalUrl = (app, kind) => app.legal?.[kind] || `/apps/${app.slug}/${kind}`;
 const store = (app) => `https://www.apklis.cu/application/${app.package}`;
 
 await rm(dist, { recursive: true, force: true });
@@ -114,7 +118,7 @@ ${app && site.newsletter ? '<label class="check"><input type="checkbox" name="ne
 
 const card = (app) => `<li data-card data-cat="${app.category}" data-text="${esc(fold([app.name, app.summary, app.category, ...app.does].join(' ')))}">
 <a class="card" href="/apps/${app.slug}" ${accent(app)}>
-<span class="app-icon">${icon(app.icon)}</span>
+${appIcon(app)}
 <span class="card-text"><strong class="title">${esc(app.name)}</strong><span>${esc(app.summary)}</span></span>
 <span class="card-foot"><span class="price">${price(app)}</span><span class="status${available(app) ? ' is-live' : ''}">${status(app)}</span></span>
 </a></li>`;
@@ -128,7 +132,7 @@ await page('/', {
   body: `<section class="hero">
 ${tendedera}
 <div><h1>${many} apps cubanas para resolver</h1>
-<p class="lead">Gratis o de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? '' : ' Las estoy preparando: elige la tuya y únete a su lista de espera.'}</p></div>
+<p class="lead">Gratis o de pago único en CUP. Ligeras, para teléfonos modestos y casi todas sin internet.${live ? ' Las primeras ya se pueden descargar; para las demás, únete a su lista de espera.' : ' Las estoy preparando: elige la tuya y únete a su lista de espera.'}</p></div>
 <div class="search"><label class="only-reader" for="buscador">Encuentra lo que necesitas</label>
 <div class="search-box">${icon('search')}<input id="buscador" type="search" placeholder="Billetes, medicinas, dominó…" autocomplete="off" enterkeyhint="search"></div></div>
 <div class="chips" role="group" aria-label="Categorías">${site.categories.map((c) => `<button class="chip" type="button" data-chip="${c}" aria-pressed="false">${c}</button>`).join('')}</div>
@@ -145,7 +149,7 @@ const list = (items, name) => `<ul class="marks marks-${name}">${items.map((t) =
 for (const app of apps) {
   const related = [...apps.filter((a) => a !== app && a.category === app.category), ...apps.filter((a) => a.category !== app.category)];
   // Empieza después de la propia app para que no salgan siempre las mismas tres.
-  const same = related.filter((a) => a.category === app.category);
+  const same = related.filter((a) => a.category === app.category).sort((a, b) => (a.slug < b.slug ? -1 : 1));
   const start = same.findIndex((a) => a.slug > app.slug);
   const three = (same.length >= 3 ? [...same.slice(Math.max(start, 0)), ...same] : related).slice(0, 3);
   const permissions = app.permissions?.join('. ') || 'Ninguno especial';
@@ -155,7 +159,7 @@ for (const app of apps) {
     attrs: `class="app-page" ${accent(app)}`,
     body: `<p class="crumb"><a href="/">${icon('arrow_back')}Todas las apps</a></p>
 <div class="detail"><div class="col">
-<section class="app-head"><span class="app-icon big">${icon(app.icon)}</span>
+<section class="app-head">${appIcon(app, 'big')}
 <div><h1>${esc(app.name)}</h1><p class="lead">${esc(app.summary)}</p>
 <p class="tags"><span class="price">${price(app)}</span><span class="status${available(app) ? ' is-live' : ''}">${status(app)}</span></p></div></section>
 ${shots[app.slug] ? `<section class="shots" aria-labelledby="capturas"><h2 class="only-reader" id="capturas">Capturas de pantalla</h2>
@@ -169,23 +173,24 @@ ${available(app) ? '' : '<p class="note">Esto es lo previsto para la primera ver
 </div><div class="col">
 <section class="panel action" aria-labelledby="accion">
 ${available(app)
-    ? `<h2 id="accion">Ya está en Apklis</h2><p>${app.freeFor ? `Es gratis para ${app.freeFor}. La licencia para ${app.paidFor} se compra dentro de la app, una sola vez.` : app.price ? 'La licencia se compra dentro de la app, una sola vez.' : 'Es gratis, sin anuncios ni compras.'}</p><a class="btn btn-main" href="${store(app)}" rel="noopener">Ver en Apklis</a>`
+    ? `<h2 id="accion">Ya está en Apklis</h2><p>${app.freeFor ? `Es gratis para ${app.freeFor}. La licencia para ${app.paidFor} se compra dentro de la app, una sola vez.` : app.price ? 'La licencia se compra dentro de la app, una sola vez.' : app.github ? 'Es gratis. Si quieres, puedes apoyar el proyecto desde la versión de Apklis; no desbloquea nada.' : 'Es gratis, sin anuncios ni compras.'}</p><a class="btn btn-apklis" href="${store(app)}" rel="noopener"><img src="/apklis.png" alt="" width="24" height="20">Ver en Apklis</a>${app.github ? `<a class="btn btn-github" href="${app.github}/releases/latest" rel="noopener">${icon('github')}Descargar de GitHub</a>` : ''}${app.web ? `<p class="links"><a href="${app.web}" rel="noopener">Visitar su web</a></p>` : ''}${app.github ? '<p class="small">Actualízala siempre desde el mismo sitio. Para cambiar de uno a otro tendrías que desinstalarla y perderías sus datos.</p>' : ''}`
     : `<h2 id="accion">Lista de espera</h2><p>Apúntate si te interesa ${esc(app.name)}. Por ahora no envío correos: cuando salga, lo verás en esta página.</p>${form({ app, id: 'correo' })}`}
 </section>
 <div class="side">
 <section class="panel"><h2>Datos de la app</h2>
-<dl><div><dt>Android</dt><dd>8.0 o superior</dd></div><div><dt>Internet</dt><dd>${esc(internet(app))}</dd></div><div><dt>Permisos</dt><dd>${esc(permissions)}</dd></div><div><dt>Tus datos</dt><dd>${app.online ? 'En tu teléfono, salvo lo que uses en línea' : 'Se quedan en tu teléfono'}</dd></div></dl>
-<p class="links"><a href="/apps/${app.slug}/terminos">Términos</a><a href="/apps/${app.slug}/privacidad">Privacidad</a></p></section>
-<section><h2>También te puede servir</h2><ul class="related">${three.map((a) => `<li><a href="/apps/${a.slug}" ${accent(a)}><span class="app-icon">${icon(a.icon)}</span><span class="title">${esc(a.name)}</span><span class="price">${price(a)}</span></a></li>`).join('')}</ul></section>
+<dl><div><dt>Android</dt><dd>${app.android || '8.0 o superior'}</dd></div><div><dt>Internet</dt><dd>${esc(internet(app))}</dd></div><div><dt>Permisos</dt><dd>${esc(permissions)}</dd></div><div><dt>Tus datos</dt><dd>${app.data ? esc(app.data) : app.online ? 'En tu teléfono, salvo lo que uses en línea' : 'Se quedan en tu teléfono'}</dd></div></dl>
+<p class="links"><a href="${legalUrl(app, 'terminos')}">Términos</a><a href="${legalUrl(app, 'privacidad')}">Privacidad</a></p></section>
+<section><h2>También te puede servir</h2><ul class="related">${three.map((a) => `<li><a href="/apps/${a.slug}" ${accent(a)}>${appIcon(a)}<span class="title">${esc(a.name)}</span><span class="price">${price(a)}</span></a></li>`).join('')}</ul></section>
 </div></div></div>`,
   });
+  if (app.legal) continue; // Sus textos legales están en su propia web.
   for (const [kind, label, doc] of [['privacidad', 'Privacidad', appPrivacy(app)], ['terminos', 'Términos de uso', appTerms(app)]]) {
     await page(`/apps/${app.slug}/${kind}`, {
       title: `${label} de ${app.name} | ${site.name}`,
       description: doc.summary,
       analytics: false,
       attrs: `class="app-page" ${accent(app)}`,
-      body: legal({ doc, label, kind, base: `/apps/${app.slug}`, name: app.name, back: [`/apps/${app.slug}`, `Volver a ${app.name}`], mark: `<span class="app-icon">${icon(app.icon)}</span>`, draft: !available(app) }),
+      body: legal({ doc, label, kind, base: `/apps/${app.slug}`, name: app.name, back: [`/apps/${app.slug}`, `Volver a ${app.name}`], mark: appIcon(app), draft: !available(app) }),
     });
   }
 }

@@ -23,7 +23,39 @@ const note = (app) => {
 
 const updates = 'Si cambia algo importante, actualizaremos esta página y su fecha antes de publicar la versión de la app que lo incluya.';
 
+// Apps ya publicadas que no encajan en los textos comunes.
+const OWN = {
+  doodleshooter: {
+    privacy: {
+      summary: 'El juego guarda tu progreso en tu teléfono. No tiene cuentas, publicidad ni analítica. Solo usa internet si juegas en línea, buscas actualizaciones o decides apoyar el port.',
+      sections: [
+        ['Qué datos guarda el juego', ['Guarda en su espacio privado tu progreso, tu apodo, tus ajustes y la repetición de la última partida.', 'No pide permisos especiales, no crea una cuenta y no incluye herramientas de seguimiento.']],
+        ['Cuándo salen datos del teléfono', ['Solo cuando usas una de estas funciones:', [
+          'Partidas por wifi o en línea: tu apodo y lo que haces en la partida llegan al teléfono que la crea o al servidor cuya dirección escribas, y a los demás jugadores. No tenemos ningún servidor público. Usa un apodo que no te identifique.',
+          'Buscar actualizaciones: el juego consulta GitHub, que recibe datos técnicos como tu dirección IP.',
+          'Apoyar el port, solo en la versión de Apklis: se explica a continuación.',
+        ]]],
+        ['Aportes con Apklis', ['Si decides aportar, el juego usa la librería oficial de Apklis. Esa librería lee de la aplicación Apklis los datos de tu sesión, como el usuario, el identificador del dispositivo y la credencial de acceso, y consulta los servidores de Apklis.', 'El pago se completa en Transfermóvil. El juego no ve ni guarda tus datos bancarios.']],
+        ['Cómo borrar tus datos', ['Borra el almacenamiento del juego en los ajustes de Android o desinstálalo. No podemos recuperar esos datos.']],
+        ['Cambios y contacto', [updates, contact]],
+      ],
+    },
+    terms: {
+      summary: 'Doodleshooter Port es gratis y es un port no oficial de Doodle District. Aportar es voluntario y no desbloquea nada.',
+      sections: [
+        ['Qué es el juego', ['Es una adaptación no oficial de <a href="https://doodleshooter.vercel.app/" rel="noopener">Doodle District</a> para Android 7.0 o superior. El concepto, los mapas originales, las armas y el estilo son de sus creadores. No estamos afiliados a ellos ni nos respaldan.']],
+        ['Precio y aportes', ['El juego es gratis. En la versión de Apklis puedes hacer un aporte voluntario: no desbloquea nada y va a @albertolicea00, que hizo este port, no a los creadores del juego original.', 'Los aportes se hacen en Apklis y se pagan con Transfermóvil. Cada uno aparece allí como una licencia de un día. Las devoluciones dependen también de las reglas de Apklis.', 'Si pagaste y el juego no lo confirma, no vuelvas a pagar. Escríbenos con la fecha y tu usuario de Apklis, nunca con contraseñas ni datos de tarjeta.']],
+        ['Jugar con otras personas', ['El juego en línea es experimental y puede fallar. Las partidas dependen de quien las crea, y no controlamos lo que hacen los demás jugadores.']],
+        ['Responsabilidad', ['El juego puede tener errores y no garantizamos que esté siempre disponible. Si pierdes el teléfono o borras el juego, no podemos recuperar tu progreso. Nada de esto limita los derechos que la ley te reconoce.']],
+        ['Relación con Apklis', ['Apklis distribuye la app, pero no la desarrolla. CubanApks es un proyecto independiente y no representa a Apklis, Transfermóvil ni ETECSA.']],
+        ['Cambios y contacto', [updates, contact]],
+      ],
+    },
+  },
+};
+
 export function appPrivacy(app) {
+  if (OWN[app.slug]) return OWN[app.slug].privacy;
   const paid = app.price > 0;
   const permissions = [...(app.permissions || []), ...(app.online ? [`Internet, para ${app.online.purpose}`] : []), ...(paid ? ['Internet, para comprar o comprobar la licencia'] : [])];
   return {
@@ -66,6 +98,7 @@ export function appPrivacy(app) {
 }
 
 export function appTerms(app) {
+  if (OWN[app.slug]) return OWN[app.slug].terms;
   const paid = app.price > 0;
   return {
     summary: app.freeFor
@@ -120,7 +153,7 @@ export const sitePrivacy = {
 };
 
 export const siteTerms = {
-  summary: 'Esta web presenta nuestras apps y permite apuntarte a su lista de espera. Las descargas y los pagos se hacen en Apklis.',
+  summary: 'Esta web presenta nuestras apps y permite apuntarte a su lista de espera. Las descargas se hacen en Apklis o GitHub, y los pagos, en Apklis.',
   sections: [
     ['Qué ofrece la web', ['CubanApks muestra apps publicadas o en preparación. Una app marcada como «Próximamente» todavía no se puede descargar. Sus funciones, precio y fecha pueden cambiar.']],
     ['Precios', ['Los precios en CUP son orientativos. El precio válido es el que muestre Apklis en el momento de la compra. En esta web no se cobra nada.']],

@@ -8,20 +8,34 @@ const apps = JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.ur
 const files = readdirSync(dist, { recursive: true }).filter((f) => f.endsWith('.html'));
 const read = (f) => readFileSync(dist + f, 'utf8');
 
-test('hay 104 apps y cada una tiene página, términos y privacidad', () => {
-  assert.equal(apps.length, 104);
-  assert.equal(new Set(apps.map((a) => a.package)).size, 104);
+test('hay 108 apps y cada una tiene página, términos y privacidad', () => {
+  assert.equal(apps.length, 108);
+  assert.equal(new Set(apps.map((a) => a.package)).size, 108);
   const home = read('index.html');
-  for (const { slug } of apps) {
+  for (const { slug, legal } of apps) {
     assert.ok(home.includes(`href="/apps/${slug}"`), slug);
-    for (const f of [`apps/${slug}.html`, `apps/${slug}/terminos.html`, `apps/${slug}/privacidad.html`]) assert.ok(existsSync(dist + f), f);
+    assert.ok(existsSync(`${dist}apps/${slug}.html`), slug);
+    for (const kind of ['terminos', 'privacidad']) {
+      if (legal) assert.ok(read(`apps/${slug}.html`).includes(`href="${legal[kind]}"`), slug);
+      else assert.ok(existsSync(`${dist}apps/${slug}/${kind}.html`), slug);
+    }
   }
 });
 
 test('las apps con función en línea no prometen que nada sale del teléfono', () => {
-  for (const { slug, online } of apps) {
+  for (const { slug, online } of apps.filter((a) => !a.github && !a.legal)) {
     const page = read(`apps/${slug}/privacidad.html`);
     assert.equal(/no recibimos lo que escribes|no tiene servidor propio|no envía tus datos a ninguna parte/.test(page), !online, slug);
+  }
+});
+
+test('las apps publicadas salen primero y enlazan a sus descargas', () => {
+  assert.deepEqual(apps.slice(0, 4).map((a) => a.slug), ['qvacell', 'doodleshooter', 'llama-con-99', 'casero']);
+  for (const { slug, package: id, github, web } of apps.filter((a) => a.status === 'available')) {
+    const html = read(`apps/${slug}.html`);
+    assert.ok(html.includes(`href="https://www.apklis.cu/application/${id}"`) && html.includes('/releases/latest"') === Boolean(github), slug);
+    if (github) assert.ok(html.includes(`href="${github}/releases/latest"`), slug);
+    if (web) assert.ok(html.includes(`href="${web}"`), slug);
   }
 });
 

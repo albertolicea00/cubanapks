@@ -24,25 +24,25 @@ beforeEach(() => {
 test('guarda la app en la lista 17 y el boletín solo si se pide', async () => {
   assert.deepEqual(await result(await send({ email: ' Ana@Nauta.cu ', app: 'mi-moto' })), [200, 'saved']);
   assert.deepEqual(calls.map(([url]) => new URL(url).host), ['api.brevo.com', 'api.brevo.com']);
-  assert.deepEqual(saved(), { email: 'ana@nauta.cu', listIds: [17], attributes: { CUBANAPKS: '|mi-moto|' }, updateEnabled: true });
+  assert.deepEqual(saved(), { email: 'ana@nauta.cu', listIds: [17], attributes: { APPS: '|mi-moto|' }, updateEnabled: true });
   await send({ email: 'ana@nauta.cu', app: 'mi-moto', newsletter: true });
-  assert.equal(saved().attributes.CUBANAPKS, '|mi-moto|boletin|');
+  assert.equal(saved().attributes.APPS, '|mi-moto|boletin|');
   await send({ email: 'ana@nauta.cu' });
-  assert.equal(saved().attributes.CUBANAPKS, '|boletin|');
+  assert.equal(saved().attributes.APPS, '|boletin|');
 });
 
 test('conserva las apps que la persona ya había elegido', async () => {
-  brevo(() => Response.json({ attributes: { CUBANAPKS: '|el-fiado|mi-moto|' } }), () => new Response(null, { status: 204 }));
+  brevo(() => Response.json({ attributes: { APPS: '|el-fiado|mi-moto|' } }), () => new Response(null, { status: 204 }));
   assert.deepEqual(await result(await send({ email: 'ana@nauta.cu', app: 'colores' })), [200, 'saved']);
-  assert.equal(saved().attributes.CUBANAPKS, '|el-fiado|mi-moto|colores|');
+  assert.equal(saved().attributes.APPS, '|el-fiado|mi-moto|colores|');
 });
 
 test('guarda la zona horaria válida e ignora la que falta o no lo es', async () => {
   await send({ email: 'ana@nauta.cu', app: 'mi-moto', timezone: 'America/Havana' });
-  assert.deepEqual(saved().attributes, { CUBANAPKS: '|mi-moto|', CONTACT_TIMEZONE: 'America/Havana' });
+  assert.deepEqual(saved().attributes, { APPS: '|mi-moto|', CONTACT_TIMEZONE: 'America/Havana' });
   for (const timezone of [undefined, null, '', 5, {}, 'Cuba/NoExiste', '+05:00', 'x'.repeat(65)]) {
     assert.deepEqual(await result(await send({ email: 'ana@nauta.cu', app: 'mi-moto', timezone })), [200, 'saved']);
-    assert.deepEqual(saved().attributes, { CUBANAPKS: '|mi-moto|' });
+    assert.deepEqual(saved().attributes, { APPS: '|mi-moto|' });
   }
 });
 

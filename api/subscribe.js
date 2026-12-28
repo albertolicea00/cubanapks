@@ -42,10 +42,10 @@ export async function POST(request) {
   }
 
   try {
-    // El campo CUBANAPKS acumula lo elegido: |mi-moto|boletin|
+    // El campo APPS acumula lo elegido: |mi-moto|boletin|
     const found = await brevo(`/contacts/${encodeURIComponent(email)}?identifierType=email_id`);
     if (!found.ok && found.status !== 404) return await failed(found);
-    const before = found.ok ? (await found.json()).attributes?.CUBANAPKS || '' : '';
+    const before = found.ok ? (await found.json()).attributes?.APPS || '' : '';
     const chosen = new Set(before.split('|').filter(Boolean));
     if (body.app) chosen.add(body.app);
     if (!body.app || body.newsletter === true) chosen.add('boletin');
@@ -54,7 +54,7 @@ export async function POST(request) {
     const saved = await brevo('/contacts', {
       email,
       listIds: [list],
-      attributes: { CUBANAPKS: `|${[...chosen].join('|')}|`, ...(timezone && { CONTACT_TIMEZONE: timezone }) },
+      attributes: { APPS: `|${[...chosen].join('|')}|`, ...(timezone && { CONTACT_TIMEZONE: timezone }) },
       updateEnabled: true,
     });
     return saved.ok ? reply(200, 'saved') : await failed(saved);

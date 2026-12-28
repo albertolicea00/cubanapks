@@ -14,7 +14,7 @@ npm run build   # genera dist/
 
 ## Correos y analítica
 
-- Todos los correos van a una sola lista de Brevo, la que indique `BREVO_LIST_ID` (ahora la #17, `cubanapks`). El campo de texto `CUBANAPKS` del contacto dice qué eligió, por ejemplo `|mi-moto|boletin|`. Para ver a quien espera una app, filtra en Brevo los contactos cuyo `CUBANAPKS` contenga `|mi-moto|`.
+- Todos los correos van a una sola lista de Brevo, la que indique `BREVO_LIST_ID` (ahora la #17, `cubanapks`). El campo de texto `APPS` del contacto dice qué eligió, por ejemplo `|mi-moto|boletin|`. Para ver a quien espera una app, filtra en Brevo los contactos cuyo `APPS` contenga `|mi-moto|`.
 - El campo de texto `CONTACT_TIMEZONE`, que ya existe en Brevo, guarda la zona horaria del dispositivo, por ejemplo `America/Havana`. Si el navegador no la da, el contacto se guarda sin ella.
 - No se envía ningún mensaje ni se confirma el correo, así que puede haber direcciones mal escritas o de otra persona.
 - `BREVO_API_KEY` y `BREVO_LIST_ID` van en `.env` para probar en local y en las variables de entorno de Vercel para la web pública. Si las cambias en Vercel, vuelve a desplegar. La clave nunca va en Git.

@@ -2,6 +2,11 @@ import { readFileSync } from 'node:fs';
 
 const slugs = new Set(JSON.parse(readFileSync(new URL('../data/apps.json', import.meta.url))).map((a) => a.slug));
 const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i;
+// Zona IANA, como America/Havana. Si falta o no es válida, se ignora: no impide apuntarse.
+const zone = (value) => {
+  if (typeof value !== 'string' || value.length > 64 || !/^[A-Z]/i.test(value)) return '';
+  try { new Intl.DateTimeFormat('es', { timeZone: value }); return value; } catch { return ''; }
+};
 const reply = (status, code) => Response.json({ code }, { status, headers: { 'Cache-Control': 'no-store' } });
 
 const brevo = (path, body) => fetch(`https://api.brevo.com/v3${path}`, {
@@ -45,8 +50,12 @@ export async function POST(request) {
     if (body.app) chosen.add(body.app);
     if (!body.app || body.newsletter === true) chosen.add('boletin');
 
+    const timezone = zone(body.timezone);
     const saved = await brevo('/contacts', {
-      email, listIds: [list], attributes: { CUBANAPKS: `|${[...chosen].join('|')}|` }, updateEnabled: true,
+      email,
+      listIds: [list],
+      attributes: { CUBANAPKS: `|${[...chosen].join('|')}|`, ...(timezone && { CONTACT_TIMEZONE: timezone }) },
+      updateEnabled: true,
     });
     return saved.ok ? reply(200, 'saved') : await failed(saved);
   } catch (error) {

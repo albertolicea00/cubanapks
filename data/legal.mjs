@@ -102,7 +102,7 @@ export const sitePrivacy = {
   sections: [
     ['Quién es responsable', [`CubanApks es un proyecto independiente de ${site.owner}. ${contact}`]],
     ['Tu correo', [
-      'Si te apuntas a una lista de espera, guardamos tu correo y las apps que te interesan. Solo te añadimos al boletín si lo pides.',
+      'Si te apuntas a una lista de espera, guardamos tu correo, las apps que te interesan y la zona horaria de tu dispositivo, para escribirte a una hora adecuada. Solo te añadimos al boletín si lo pides.',
       'Por ahora no enviamos correos. Si empezamos, serán solo sobre las apps o el boletín que elegiste. No vendemos tu correo.',
       'El servicio que guarda las listas es <a href="https://www.brevo.com/legal/privacypolicy/" rel="noopener">Brevo</a>. Puede procesar datos fuera de Cuba.',
     ]],

@@ -37,6 +37,15 @@ test('conserva las apps que la persona ya había elegido', async () => {
   assert.equal(saved().attributes.CUBANAPKS, '|el-fiado|mi-moto|colores|');
 });
 
+test('guarda la zona horaria válida e ignora la que falta o no lo es', async () => {
+  await send({ email: 'ana@nauta.cu', app: 'mi-moto', timezone: 'America/Havana' });
+  assert.deepEqual(saved().attributes, { CUBANAPKS: '|mi-moto|', CONTACT_TIMEZONE: 'America/Havana' });
+  for (const timezone of [undefined, null, '', 5, {}, 'Cuba/NoExiste', '+05:00', 'x'.repeat(65)]) {
+    assert.deepEqual(await result(await send({ email: 'ana@nauta.cu', app: 'mi-moto', timezone })), [200, 'saved']);
+    assert.deepEqual(saved().attributes, { CUBANAPKS: '|mi-moto|' });
+  }
+});
+
 test('rechaza entradas no válidas sin llamar a Brevo', async () => {
   for (const email of ['', 'ana', 'ana@nauta', 'a b@nauta.cu', null, {}]) assert.deepEqual(await result(await send({ email })), [400, 'email']);
   for (const app of ['no-existe', 'constructor', {}, 'mi-moto|x']) assert.deepEqual(await result(await send({ email: 'ana@nauta.cu', app })), [400, 'app']);

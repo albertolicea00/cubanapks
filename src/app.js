@@ -64,6 +64,7 @@ const TEXT = {
   network: 'No pudimos conectar. Revisa tu conexión e inténtalo otra vez.',
   server: 'No pudimos apuntarte ahora mismo. Inténtalo más tarde.',
 };
+const timezone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return undefined; } };
 for (const form of $$('[data-signup]')) {
   const { app, name } = form.dataset;
   const key = `aviso:${app || 'boletin'}`;
@@ -103,7 +104,7 @@ for (const form of $$('[data-signup]')) {
       const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email, app, newsletter: Boolean(form.elements.newsletter?.checked), website: form.elements.website.value }),
+        body: JSON.stringify({ email, app, newsletter: Boolean(form.elements.newsletter?.checked), website: form.elements.website.value, timezone: timezone() }),
         signal: AbortSignal.timeout?.(20000),
       });
       const { code } = await response.json().catch(() => ({}));

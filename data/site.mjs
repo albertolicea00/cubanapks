@@ -14,7 +14,7 @@ export default {
   ],
   // Con true vuelven la sección del boletín, su enlace del menú y la casilla de cada app.
   newsletter: false,
-  updated: '27 de diciembre de 2026',
+  updated: '28 de diciembre de 2026',
   // ID del proyecto de Clarity. No es secreto.
   clarity: 'zzcw9c8g4h',
   // Orden de los botones de la portada.

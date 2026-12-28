@@ -98,7 +98,7 @@ export function appTerms(app) {
 }
 
 export const sitePrivacy = {
-  summary: 'Puedes ver toda la web sin darnos datos. Guardamos tu correo solo si te apuntas a una lista, y medimos el uso de la web solo si lo aceptas.',
+  summary: 'Puedes ver toda la web sin registrarte. Guardamos tu correo solo si te apuntas a una lista, y medimos cómo se usa la web con Microsoft Clarity.',
   sections: [
     ['Quién es responsable', [`CubanApks es un proyecto independiente de ${site.owner}. ${contact}`]],
     ['Tu correo', [
@@ -108,12 +108,11 @@ export const sitePrivacy = {
     ]],
     ['Tus ideas', ['La página de ideas no guarda ni envía lo que escribes: abre Telegram o tu correo con el texto preparado. Si lo envías, recibimos el mensaje y tu usuario de Telegram o tu dirección, como en cualquier otro mensaje.']],
     ['Cómo darte de baja', [`Pídelo y borraremos tu correo. ${contact}`]],
-    ['Analítica opcional', [
-      'Si pulsas «Aceptar», cargamos Microsoft Clarity. Registra clics, desplazamientos, páginas vistas y datos del dispositivo, y puede reproducir cómo se usó una página. Nos ayuda a encontrar lo que no se entiende.',
+    ['Analítica', [
+      'Usamos Microsoft Clarity para saber cómo se usa la web. Registra clics, desplazamientos, páginas vistas y datos del dispositivo, y puede reproducir cómo se usó una página. Nos ayuda a encontrar lo que no se entiende.',
       'Pedimos a Clarity que oculte los formularios, y no lo cargamos en los documentos legales. Clarity usa cookies como _clck y _clsk. Microsoft trata esos datos según su <a href="https://privacy.microsoft.com/es-es/privacystatement" rel="noopener">declaración de privacidad</a>.',
-      'Si pulsas «Rechazar», no se carga. Puedes cambiar de idea cuando quieras: <button type="button" class="link" data-consent-reset>cambiar mi elección</button>.',
     ]],
-    ['Lo que se guarda en tu navegador', ['Recordamos tu elección sobre la analítica y las apps a cuya lista ya te apuntaste. Puedes borrarlo desde los ajustes del navegador.']],
+    ['Lo que se guarda en tu navegador', ['Recordamos las apps a cuya lista ya te apuntaste, y Clarity guarda sus cookies. Si antes rechazaste la analítica, también recordamos esa elección y no la cargamos. Puedes borrarlo desde los ajustes del navegador.']],
     ['Alojamiento', ['La web está alojada en <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel</a>, que puede registrar datos técnicos como la dirección IP para servir las páginas y protegerlas.']],
     ['Privacidad de cada app', ['Cada app tiene su propio documento, enlazado en su página.']],
     ['Cambios', ['Si cambia algo importante, actualizaremos esta página y su fecha.']],

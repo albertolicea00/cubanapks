@@ -3,7 +3,6 @@ const $$ = (selector, from = document) => [...from.querySelectorAll(selector)];
 const memory = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch { /* sin almacenamiento */ } },
-  remove(key) { try { localStorage.removeItem(key); } catch { /* sin almacenamiento */ } },
 };
 
 // Buscador
@@ -255,39 +254,16 @@ if (idea) {
   }
 }
 
-// Analítica: Clarity solo se carga si la persona acepta.
-// Y solo en el dominio público: ni localhost ni las vistas previas cuentan como visitas.
+// Analítica: solo en el dominio público, ni localhost ni las vistas previas cuentan como visitas.
+// Quien la rechazó cuando existía el aviso sigue sin ella.
 const project = location.hostname === document.body.dataset.host && document.body.dataset.clarity;
-function loadClarity() {
+if (project && memory.get('analitica') !== 'denied') {
   window.clarity = window.clarity || function queue(...args) { (window.clarity.q = window.clarity.q || []).push(args); };
-  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.clarity.ms/tag/${project}`;
   document.head.append(script);
 }
-if (project) {
-  const banner = $('.consent');
-  const choice = memory.get('analitica');
-  const room = () => document.documentElement.style.setProperty('--aviso', `${banner.offsetHeight}px`);
-  if (choice === 'granted') loadClarity();
-  else if (choice !== 'denied') { banner.hidden = false; room(); addEventListener('resize', room); }
-  for (const option of $$('[data-consent]')) {
-    option.addEventListener('click', () => {
-      memory.set('analitica', option.dataset.consent);
-      banner.hidden = true;
-      room();
-      if (option.dataset.consent === 'granted') loadClarity();
-    });
-  }
-}
-$('[data-consent-reset]')?.addEventListener('click', (event) => {
-  memory.remove('analitica');
-  for (const name of ['_clck', '_clsk']) {
-    for (const domain of ['', `;domain=${location.hostname}`, `;domain=.${location.hostname}`]) document.cookie = `${name}=;path=/;max-age=0${domain}`;
-  }
-  event.target.replaceWith('listo, te lo preguntaremos otra vez en la página principal');
-});
 
 // Balcones: en cada visita se sortea quién vive en cada uno. En los dos del centro (.is-habla) siempre hay gente chismeando.
 const floors = $$('.chismosas .piso');

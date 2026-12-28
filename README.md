@@ -18,7 +18,7 @@ npm run build   # genera dist/
 - No se envía ningún mensaje ni se confirma el correo, así que puede haber direcciones mal escritas o de otra persona.
 - `BREVO_API_KEY` y `BREVO_LIST_ID` van en `.env` para probar en local y en las variables de entorno de Vercel para la web pública. Si las cambias en Vercel, vuelve a desplegar. La clave nunca va en Git.
 - En Vercel, añade en Firewall un límite de peticiones para `/api/subscribe`.
-- Clarity solo se carga en el dominio de `data/site.mjs`, si la persona acepta y fuera de los documentos legales. En localhost no aparece ni el aviso.
+- Clarity solo se carga en el dominio de `data/site.mjs` y fuera de los documentos legales, sin aviso: se explica en `/privacidad`. En localhost no se carga.
 
 Los filtros de la portada van en la dirección, por ejemplo `/?categoria=juegos` o `/?categoria=negocio&q=pdf`, para compartirlos.
 

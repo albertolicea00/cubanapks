@@ -90,10 +90,6 @@ ${brand}
 <p>${site.slogan}.</p>
 <nav aria-label="Legal"><a href="/terminos">Términos y condiciones</a><a href="/privacidad">Privacidad</a></nav>
 </div></footer>
-${analytics && clarity ? `<aside class="consent" aria-label="Aviso de analítica" hidden><div class="wrap">
-<p>¿Me ayudas a mejorar? Con tu permiso, Microsoft Clarity registra cómo se usa esta web. <a href="/privacidad">Más detalles</a></p>
-<div class="consent-actions"><button class="btn" type="button" data-consent="denied">Rechazar</button><button class="btn" type="button" data-consent="granted">Aceptar</button></div>
-</div></aside>` : ''}
 </body>
 </html>
 `;
